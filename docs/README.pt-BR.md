@@ -35,7 +35,7 @@ Se você nunca ouviu falar em Obsidian ou escreveu uma nota em Markdown, sem pro
 - **Sem lock-in de dados** — seus dados são arquivos `.md` puros, legíveis em qualquer editor
 - **Sem lock-in de modelo** — o mesmo vault funciona com Claude, Codex e qualquer agente compatível com `AGENTS.md`; troque de ferramenta sem migrar notas
 - **Privacidade por padrão** — tudo fica na sua pasta, no seu computador
-- **Nativo no Obsidian** — graph view, backlinks, busca e tags funcionam de fábrica
+- **Nativo no Obsidian** — properties tipadas, views prontas do **Bases** (reuniões, decisões, ideias, por cliente), templates e tarefas no formato do **Tasks/Dataview**; graph view e backlinks funcionam de fábrica
 - **IA processa, humano confirma** — nada é movido ou apagado sem a sua aprovação
 - **Proativo, não reativo** — traz à tona tarefas vencidas e clientes sem contato sem você perguntar
 - **Multilíngue** — funciona no idioma em que você escreve
@@ -231,7 +231,7 @@ clients/{cliente}/      ← uma pasta por cliente
 products/{produto}/     ← seus próprios produtos (se tiver)
 operational/            ← trabalho interno, equipe, config
 personal/               ← projetos pessoais, metas, notas
-shared/                 ← templates, prompts, anexos
+shared/                 ← templates, views do Bases (.base), prompts, anexos
 inbox/                  ← itens sem destino — triagem com process-inbox
 archive/                ← itens encerrados — movidos para cá, nunca deletados
 ```

@@ -52,7 +52,7 @@ If you've never heard of Obsidian or written a Markdown note, don't worry. Here'
 - **No vendor lock-in** — your data is plain `.md` files, readable in any text editor, anywhere
 - **No model lock-in** — the same vault works with Claude, Codex, and any `AGENTS.md`-compatible agent; switch tools without migrating notes
 - **Privacy by default** — everything stays in your folder, on your computer
-- **Obsidian-native** — graph view, backlinks, search, and tags work out of the box
+- **Obsidian-native** — typed properties, ready-made **Bases** views (meetings, decisions, ideas, per-client), templates, and tasks in the **Tasks/Dataview** format; graph view and backlinks work out of the box
 - **AI-powered, human-verified** — the agent processes; you confirm before anything is moved or deleted
 - **Proactive, not reactive** — surfaces overdue tasks and silent clients without being asked
 - **Multilingual** — works in any language you write in; the agent adapts to you
@@ -263,7 +263,7 @@ clients/{client}/       ← one folder per client
 products/{product}/     ← your own products (if any)
 operational/            ← internal company work, team, config
 personal/               ← personal projects, goals, notes
-shared/                 ← templates, prompts, attachments
+shared/                 ← templates, Bases views (.base), prompts, attachments
 inbox/                  ← uncertain items — triage with process-inbox
 archive/                ← closed items — moved here, never deleted
 ```

@@ -53,6 +53,8 @@ Save to: `clients/{context}/meetings/YYYY-MM-DD Descriptive Title.md`
 ---
 title: YYYY-MM-DD Descriptive Title
 date: YYYY-MM-DD
+type: meeting
+client: "[[{Context}]]"
 tags:
   - meeting
   - {context-tag}
@@ -72,7 +74,7 @@ participants:
 ## Notes
 ## Decisions
 ## Next steps
-- [ ] Action — due YYYY-MM-DD — owner: Name
+- [ ] Action [owner:: Name] 📅 YYYY-MM-DD
 ```
 
 Use wikilinks `[[]]` to reference contexts, task files, and other vault notes.
@@ -87,12 +89,16 @@ Open `Tasks {Context}.md` and:
 - Own action → `## Open (our side)` with due date and wikilink to the note
 - Waiting on the other side → `## Waiting on others` with a follow-up date
 
-**Close** items resolved during the meeting → move to `## Completed (last 30 days)` with date.
+**Close** items resolved during the meeting → check them (`- [x]`), append `✅ YYYY-MM-DD`, and move them to `## Completed (last 30 days)`.
 
 **Format:**
 ```
-- [ ] Action — due YYYY-MM-DD — from [[YYYY-MM-DD Title]] — owner: Name
+- [ ] Action [owner:: Name] ([[YYYY-MM-DD Title]]) 📅 YYYY-MM-DD
 ```
+
+This is the Obsidian **Tasks** / **Dataview** format: the due date `📅` goes last.
+Existing lines in the legacy format (`— due YYYY-MM-DD — owner: Name`) stay as they
+are; only new or edited lines use the format above.
 
 ---
 

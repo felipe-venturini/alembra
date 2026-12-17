@@ -62,7 +62,9 @@ Template:
 ---
 title: {Title}
 date: {YYYY-MM-DD}
+type: decision
 status: {Accepted|Proposed|Deprecated|Superseded}
+client: "[[{Context}]]"   # omit for organizational or personal decisions
 tags:
   - adr
   - decision
@@ -115,7 +117,7 @@ Use the user's preferred vault language (read `.auto-memory/user_profile.md` if 
 After writing the ADR:
 
 1. **Dashboard** — if there is a dashboard for the scope (`{Context}.md`), add a line under a "Recent decisions" section linking to the new ADR. Do not rewrite the dashboard wholesale.
-2. **Superseded ADRs** — if this ADR replaces an older one, open the old file and set `status: Superseded by [[{NNN} {Title}]]`.
+2. **Superseded ADRs** — if this ADR replaces an older one, open the old file and set `status: Superseded` plus `superseded_by: "[[{NNN} {Title}]]"` (keep the link in its own property so Obsidian Bases can filter on `status`).
 3. **No tasks auto-created** — if the decision implies follow-up actions, mention them in chat and offer to add them to the relevant tasks file. Do not add silently.
 
 ---

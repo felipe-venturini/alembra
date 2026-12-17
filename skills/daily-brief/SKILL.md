@@ -31,7 +31,9 @@ Dynamically discover all task files in the vault:
 - `operational/tasks/Operational Tasks.md`
 
 For each file, extract:
-- Items `- [ ]` with `due` ≤ today → **overdue / due today**
+- Items `- [ ]` with a due date ≤ today → **overdue / due today**. The due date is
+  `📅 YYYY-MM-DD` (current format) or `due YYYY-MM-DD` (legacy) — read both; owner
+  is `[owner:: Name]` or `owner: Name`
 - Items in `## Waiting on others` with a follow-up date ≤ today → **overdue chase**
 
 ---

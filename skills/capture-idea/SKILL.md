@@ -54,6 +54,9 @@ Use standard frontmatter:
 ---
 title: {short title}
 date: {YYYY-MM-DD}
+type: idea
+status: open
+client: "[[{Context}]]"   # only when the idea belongs to a client/product
 tags:
   - idea
   - {context tag if applicable}

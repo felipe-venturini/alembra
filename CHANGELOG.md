@@ -55,6 +55,20 @@ have `CLAUDE.md` keep working.
   JSON-LD and richer SEO metadata on the GitHub Pages site, whose home page now
   renders the README instead of a redirect.
 
+- **Deeper Obsidian integration** (new notes; existing notes keep working):
+  - **Obsidian Bases:** setup creates `shared/bases/Meetings.base`,
+    `Decisions.base`, `Ideas.base` and `Context.base` (embedded in each client
+    dashboard). Filters also match pre-1.3.0 notes by tag and folder.
+  - **Typed properties:** meetings, decisions, ideas, dashboards and task files get
+    a `type` property and a `client: "[[…]]"` link property; ADRs keep `status` as
+    a plain value and move the replacing ADR to `superseded_by`.
+  - **Tasks in Obsidian Tasks / Dataview format:**
+    `- [ ] Action [owner:: Name] ([[source]]) 📅 YYYY-MM-DD`, with `✅ YYYY-MM-DD`
+    when done. Every reader (briefs, reviews, auditor) accepts the legacy
+    `— due YYYY-MM-DD —` format too; legacy lines are never rewritten silently.
+  - **Templates** for hand-made notes in `shared/templates/` (meeting, ADR, idea,
+    client dashboard) and an opt-in to set Obsidian's attachments/templates folders.
+
 ### Changed
 
 - **Model-agnostic wording** across skills, agents and docs ("Mind++ for Claude" →

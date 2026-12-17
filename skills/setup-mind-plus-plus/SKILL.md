@@ -71,7 +71,8 @@ personal/
   daily/
   projects/
 shared/
-  templates/
+  templates/        # Obsidian templates (Step 4b)
+  bases/            # Obsidian Bases views (Step 4b)
   prompts/
   attachments/
 inbox/              # Inbox — triage with process-inbox skill
@@ -81,7 +82,7 @@ archive/            # Closed items — move here, never delete
 For each client mentioned in Step 2, create:
 ```
 clients/{client-slug}/
-  {Client}.md           # Dashboard (using template)
+  {Client}.md           # Dashboard (template: shared/templates/Client dashboard.md)
   meetings/
   references/
   decisions/
@@ -119,6 +120,26 @@ internal: []
 
 ### `operational/tasks/Open Tasks.md`
 Create the aggregate file with the identified clients listed.
+
+---
+
+## Step 4b — Obsidian integration (Bases, templates, settings)
+
+Follow `references/obsidian.md` (next to this file). In short — creating only
+files that don't exist yet:
+
+1. **Bases** — `shared/bases/Meetings.base`, `Decisions.base`, `Ideas.base` and
+   `Context.base` (embedded as `![[Context.base]]` in each dashboard).
+2. **Templates** — `shared/templates/Meeting.md`, `Decision (ADR).md`, `Idea.md`,
+   `Client dashboard.md`; use the dashboard template for every client created in
+   Step 3.
+3. **Settings** — if `.obsidian/` exists, *offer* to set the attachments and
+   templates folders and wikilink format (only keys the user hasn't set).
+4. **Plugins** — recommend the community **Tasks** plugin (and optionally
+   **Dataview**) for the task format; Bases and Templates are core plugins.
+
+On a reconfiguration, offer these as an upgrade; existing notes keep working
+(Bases match them by tag and folder) and are never rewritten without asking.
 
 ---
 
@@ -227,7 +248,8 @@ computer is running; missed runs may be skipped or queued until the next session
 ## Step 7 — Confirm and guide next steps
 
 At the end, inform the user:
-- What was created (folders, configs, `AGENTS.md` + `CLAUDE.md` bridge, scheduled tasks)
+- What was created (folders, configs, `AGENTS.md` + `CLAUDE.md` bridge, Bases, templates, scheduled tasks)
+- That opening `shared/bases/Meetings.base` in Obsidian shows every meeting as a table, and that the **Tasks** community plugin makes due dates clickable
 - How to add new clients (`clients/{name}/`)
 - How `new-meeting` will capture meetings
 - How to set up GitHub sync (optional, for mobile access via Obsidian Git)
@@ -282,4 +304,9 @@ Personal and professional knowledge management system.
 - Frontmatter: title, date, tags (YAML list)
 - Tags: always as a list — never inline
 - Confidence threshold for auto-classification: 80%
+- Properties: every note has `type` (meeting, decision, idea, client, product,
+  tasks); link properties are quoted wikilinks, e.g. `client: "[[ACME]]"`
+- Tasks: `- [ ] Action [owner:: Name] ([[source note]]) 📅 YYYY-MM-DD`, done adds
+  `✅ YYYY-MM-DD` (Obsidian Tasks / Dataview). Read legacy `— due YYYY-MM-DD —` too
+- Views: Obsidian Bases in `shared/bases/`; templates in `shared/templates/`
 ```
