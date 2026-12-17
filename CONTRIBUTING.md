@@ -201,10 +201,14 @@ Routing keys off the `domain:` frontmatter field: you invoke `/specialist <domai
 1. Bump `version` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and
    `plugin.json` (the validator fails if they differ) and in `docs/index.md`'s JSON-LD.
 2. Move `[Unreleased]` notes in `CHANGELOG.md` under the new version.
-3. Merge to `main`, then push a tag matching the version (`git tag v1.3.0 && git push origin v1.3.0`).
-   The **Release** workflow validates, builds `mind-plus-plus.plugin`
-   (`.claude-plugin`, `agents`, `skills`, `README.md`, `LICENSE`) and publishes the
-   GitHub release with the CHANGELOG notes.
+3. Merge the PR into `main`. That's it: the **Release** workflow sees a version with no
+   release yet, validates, builds `mind-plus-plus.plugin` (`.claude-plugin`, `agents`,
+   `skills`, `README.md`, `LICENSE`), creates the `vX.Y.Z` tag on the merge commit and
+   publishes the GitHub release with the CHANGELOG notes.
+
+PRs that don't change the version (docs, fixes waiting for the next release, Dependabot
+bumps) publish nothing: the workflow finds the release already exists and stops.
+Pushing a `vX.Y.Z` tag by hand, or **Actions → Release → Run workflow**, also works.
 
 ---
 
