@@ -22,6 +22,7 @@ Mind++ is a pure Markdown + JSON plugin: **13 skills** (`skills/<name>/SKILL.md`
 | `.codex-plugin/plugin.json` | Codex (compatibility manifest) | |
 | `.agents/plugins/marketplace.json` | Codex | |
 | `plugin.json` | Agent Plugins 1.0 hosts (portable manifest) | Holds OpenAI settings under `extensions.com.openai`. |
+| `integrations/codex/agents/*.toml` | Codex custom agents (copied into a vault's `.codex/agents/` by setup) | **Generated** from `agents/*.md` — run `python3 .github/scripts/build_codex_agents.py` after editing any agent; CI checks they are in sync. |
 | `docs/` | GitHub Pages site | English README + translations, `llms.txt`. |
 
 ## Rules
@@ -47,6 +48,7 @@ Mind++ is a pure Markdown + JSON plugin: **13 skills** (`skills/<name>/SKILL.md`
 
 ```bash
 python3 .github/scripts/validate.py
+python3 .github/scripts/build_codex_agents.py --check   # after editing agents/*.md, run without --check
 ```
 
 It checks JSON manifests, version sync, skill registration and frontmatter, agent

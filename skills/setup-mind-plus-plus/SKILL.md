@@ -167,6 +167,22 @@ The vault already works — do not change anything without asking. Offer once:
 - **If the user declines:** leave `CLAUDE.md` untouched and only add missing
   sections to it. Every skill keeps reading it as the fallback.
 
+### Codex: install the specialist agents (optional)
+
+If the user runs Mind++ in **Codex**, offer once:
+
+> "Want me to install Mind++'s 68 read-only specialist agents for Codex, so
+> `specialist` and `knowledge-search` can call them by name?"
+
+If yes, copy every `*.toml` from the Mind++ plugin's `integrations/codex/agents/`
+folder (two levels above this skill: `../../integrations/codex/agents/`) into the
+vault's `.codex/agents/` (create it). Overwrite only files whose name starts with a
+Mind++ prefix (`core__`, `marketing__`, `tech__`, `finance__`, `hr__`, `dp__`,
+`legal__`, `admin__`); never touch other files there. Mention that the user can
+copy them to `~/.codex/agents/` instead to use them in every project, and that
+re-running setup after a plugin update refreshes them. Without them, Codex still
+works through the `specialist` skill's portable dispatch.
+
 ### Optional bridges for other agents
 
 Most agents read `AGENTS.md` natively. Gemini CLI reads `GEMINI.md` by default —

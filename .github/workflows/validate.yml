@@ -19,6 +19,8 @@ jobs:
       - run: pip install pyyaml
       - name: Validate manifests, skills and agents
         run: python3 .github/scripts/validate.py
+      - name: Codex agents in sync with agents/*.md
+        run: python3 .github/scripts/build_codex_agents.py --check
       - uses: actions/setup-node@v5
         with:
           node-version: "22"

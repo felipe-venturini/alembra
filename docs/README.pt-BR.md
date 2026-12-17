@@ -48,7 +48,7 @@ Se você nunca ouviu falar em Obsidian ou escreveu uma nota em Markdown, sem pro
 |------|--------------------|------------|
 | **App desktop do Claude** | Plugin (skills + 68 subagentes) | [arquivo `.plugin`](#app-desktop-do-claude) |
 | **Claude Code** (CLI, IDE, web) | Plugin via marketplace (skills + subagentes) | [`claude plugins install`](#claude-code-cli) |
-| **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Plugin via marketplace (skills; especialistas via despacho portátil) | [`codex plugin marketplace add`](#codex) |
+| **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Plugin via marketplace (skills) + 68 agentes nativos do Codex instalados pelo setup | [`codex plugin marketplace add`](#codex) |
 | **Cursor, GitHub Copilot, Gemini CLI e outros** | Agent Skills + `AGENTS.md` | [copiar `skills/`](#cursor-copilot-gemini-cli-e-outros-agentes) |
 
 O vault é configurado com um arquivo **`AGENTS.md`** — o padrão aberto que a maioria dos agentes lê — mais um `CLAUDE.md` de uma linha que o importa, para que todo produto Claude carregue as mesmas instruções.
@@ -162,7 +162,7 @@ As skills seguem o formato aberto [Agent Skills](https://agentskills.io) (`skill
 
 ### 68 agentes
 
-Agentes são subprocessos autônomos e somente leitura, que rodam isolados e devolvem um resultado limpo. No Claude Code eles rodam como subagentes nativos; em hosts sem subagentes nomeados (Codex, Cursor, …) as skills `specialist` e `knowledge-search` usam as mesmas definições via **despacho portátil** — como subagentes genéricos, ou inline quando o host não tem subagentes.
+Agentes são subprocessos autônomos e somente leitura, que rodam isolados e devolvem um resultado limpo. No Claude Code eles rodam como subagentes nativos. No Codex, cada agente também vem como agente nativo do Codex (`integrations/codex/agents/`), que o setup instala no `.codex/agents/` do vault. Nos demais hosts as skills `specialist` e `knowledge-search` usam as mesmas definições via **despacho portátil** — como subagentes genéricos, ou inline quando o host não tem subagentes.
 
 | Agente | O que faz | Quando roda |
 |--------|-----------|-------------|

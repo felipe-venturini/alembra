@@ -35,6 +35,12 @@ have `CLAUDE.md` keep working.
   has them (Claude Code), generic subagents elsewhere (Codex, Cursor, …), or inline
   sequential execution when the host has no subagents. `knowledge-search` gained
   the same fallback for `vault-researcher`.
+- **Native Codex agents:** the 68 agents are also generated as Codex custom
+  agents (`integrations/codex/agents/*.toml`, read-only, same `name:`) by
+  `.github/scripts/build_codex_agents.py`; CI fails if they drift from
+  `agents/*.md`. On Codex, setup offers to install them into the vault's
+  `.codex/agents/`, so `specialist` dispatches them by name there too. Verified:
+  Codex CLI 0.178 registers all 68 as agent roles.
 - **Repository `AGENTS.md`** — rules for AI coding agents and contributors.
 - **CI is back:** `.github/workflows/validate.yml` runs
   `.github/scripts/validate.py` (manifests, version sync, skill registration and

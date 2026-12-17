@@ -65,7 +65,7 @@ If you've never heard of Obsidian or written a Markdown note, don't worry. Here'
 |------|-----------------|---------|
 | **Claude desktop app** | Plugin (skills + 68 subagents) | [`.plugin` file](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | Plugin via marketplace (skills + subagents) | [`claude plugins install`](#claude-code-cli) |
-| **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Plugin via marketplace (skills; specialists run through portable dispatch) | [`codex plugin marketplace add`](#codex) |
+| **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Plugin via marketplace (skills) + 68 native Codex agents that setup installs | [`codex plugin marketplace add`](#codex) |
 | **Cursor, GitHub Copilot, Gemini CLI, others** | Agent Skills + `AGENTS.md` | [copy `skills/`](#cursor-copilot-gemini-cli-and-other-agents) |
 
 The vault itself is configured with an **`AGENTS.md`** file — the open standard most agents read — plus a one-line `CLAUDE.md` bridge so every Claude surface loads the same instructions.
@@ -187,7 +187,7 @@ Skills follow the open [Agent Skills](https://agentskills.io) format (`skills/<n
 
 ### 68 agents
 
-Agents are autonomous, read-only subprocesses that run in isolation and return a clean result. Claude Code runs them as native subagents; on hosts without named subagents (Codex, Cursor, …) the `specialist` and `knowledge-search` skills run the same agent definitions through **portable dispatch** — as generic subagents, or inline when the host has none.
+Agents are autonomous, read-only subprocesses that run in isolation and return a clean result. Claude Code runs them as native subagents. For Codex, every agent also ships as a native Codex custom agent (`integrations/codex/agents/`), which setup installs into your vault's `.codex/agents/`. On other hosts the `specialist` and `knowledge-search` skills run the same definitions through **portable dispatch** — as generic subagents, or inline when the host has none.
 
 | Agent | What it does | When it runs |
 |-------|-------------|-------------|

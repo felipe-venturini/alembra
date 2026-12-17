@@ -111,6 +111,7 @@ mind-plus-plus/
 │   │   ├── SKILL.md
 │   │   └── references/          # (optional)
 │   └── specialist/              # Orchestrator: routes requests to specialist agents
+├── integrations/codex/agents/   # GENERATED Codex custom agents (TOML) — do not edit
 ├── agents/                      # FLAT — auto-discovered; files named {domain}__{discipline}__{role}.md
 │   ├── core__vault_researcher.md    # name: vault-researcher — deep multi-file research
 │   ├── core__vault_auditor.md       # name: vault-auditor — vault health check
@@ -123,6 +124,7 @@ mind-plus-plus/
 │   ├── ISSUE_TEMPLATE/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   ├── scripts/validate.py      # Manifest / skill / agent validator (run by CI)
+│   ├── scripts/build_codex_agents.py  # agents/*.md → integrations/codex/agents/*.toml
 │   └── workflows/validate.yml
 ├── CONNECTORS.md
 ├── CONTRIBUTING.md
@@ -188,7 +190,8 @@ Routing keys off the `domain:` frontmatter field: you invoke `/specialist <domai
 
 **Adding a new agent — one step:** drop the `.md` file at
 `agents/<domain>__<discipline>__<role>.md` with a fully-qualified `name:` and
-`domain:`/`discipline:` frontmatter fields. Claude Code auto-discovers it (no
+`domain:`/`discipline:` frontmatter fields, then regenerate the Codex copy with
+`python3 .github/scripts/build_codex_agents.py`. Claude Code auto-discovers it (no
 `plugin.json` edit needed) and the `specialist` skill routes to it by `domain`.
 
 ---

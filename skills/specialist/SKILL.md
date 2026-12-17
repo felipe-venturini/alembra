@@ -97,7 +97,8 @@ For example, the `marketing` domain's `bi` discipline returns:
 Steps 5–8 "invoke" or "dispatch" agents. Use the best mechanism the current host
 offers, in this order — the result must be the same either way:
 
-1. **Named subagents** (e.g. Claude Code): dispatch the agent by its `name:`.
+1. **Named subagents** (Claude Code; Codex once setup installed the agents into
+   `.codex/agents/`): dispatch the agent by its `name:`.
 2. **Generic subagents** (e.g. Codex, Cursor, Copilot): spawn a subagent whose
    prompt is the agent file's body (everything after the frontmatter) followed by
    the task. Keep it read-only.
