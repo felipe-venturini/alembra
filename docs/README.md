@@ -98,9 +98,13 @@ Pick a folder on your computer. This is where every note, meeting, and decision 
 
 #### Claude desktop app
 
+**Option 1 — from the file:**
+
 1. Download the latest [`mind-plus-plus.plugin`](https://github.com/felipe-venturini/mind-plus-plus/releases/latest) file
 2. Open Claude → **Settings** → **Plugins**
 3. Drag the `.plugin` file into the plugins panel (or click **Install from file**)
+
+**Option 2 — from the marketplace (gets updates):** in Claude → **Settings** → **Plugins**, add a marketplace with the URL `https://github.com/felipe-venturini/mind-plus-plus` and install **mind-plus-plus** from it.
 
 #### Claude Code (CLI)
 
@@ -126,7 +130,29 @@ codex plugin marketplace add felipe-venturini/mind-plus-plus
 codex plugin add mind-plus-plus@felipe-venturini
 ```
 
-Or, after adding the marketplace, install it from `/plugins` in the Codex CLI or **Plugins** in the ChatGPT desktop app. Invoke skills in natural language ("set up my second brain") or with an `@mind-plus-plus` mention.
+Or, after adding the marketplace, install it from `/plugins` in the Codex CLI.
+
+**Codex desktop app (ChatGPT / Codex app):** the app shares its plugin settings (`~/.codex`) with the CLI, so run the two commands above once in a terminal, restart the app, and Mind++ appears under **Plugins**. If you don't have the CLI, add the marketplace `felipe-venturini/mind-plus-plus` from the app's **Plugins** screen. Invoke skills in natural language ("set up my second brain") or with an `@mind-plus-plus` mention.
+
+##### Install the 68 specialist agents in Codex (recommended)
+
+Codex plugins install skills but not agents, so Mind++ ships its agents as native Codex custom agents in [`integrations/codex/agents/`](https://github.com/felipe-venturini/mind-plus-plus/tree/main/integrations/codex/agents). Pick one way:
+
+- **Automatic:** in your vault, tell Codex **"set up my second brain"** (or run it again on an existing vault) and accept the offer to install the agents. Setup copies them to the vault's `.codex/agents/`.
+- **Manual — this vault only** (macOS / Linux):
+  ```bash
+  cd ~/Documents/Mind++            # your vault folder
+  mkdir -p .codex/agents
+  cp ~/.codex/plugins/cache/felipe-venturini/mind-plus-plus/*/integrations/codex/agents/*.toml .codex/agents/
+  ```
+- **Manual — every project** (global): copy the same files to `~/.codex/agents/` instead.
+- **Windows (PowerShell):**
+  ```powershell
+  New-Item -ItemType Directory -Force "$HOME\.codex\agents" | Out-Null
+  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\mind-plus-plus\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
+  ```
+
+No plugin cache (e.g. you use the skills without the plugin)? `git clone https://github.com/felipe-venturini/mind-plus-plus.git` and copy from `mind-plus-plus/integrations/codex/agents/`. Restart Codex, then check: ask *"which Mind++ agents can you spawn?"* — you should see names like `vault-researcher` and `marketing-bi-insights`. After a plugin update, repeat the copy (or re-run setup) to refresh them. Without these files Mind++ still works in Codex — the skills fall back to generic subagents.
 
 #### Cursor, Copilot, Gemini CLI and other agents
 

@@ -46,6 +46,10 @@ have `CLAUDE.md` keep working.
   `.github/scripts/validate.py` (manifests, version sync, skill registration and
   frontmatter, agent naming and uniqueness) and `claude plugin validate --strict`. Also added Dependabot for GitHub
   Actions, `CODEOWNERS`, `.editorconfig` and `.gitattributes`.
+- **Release workflow:** pushing a `v*` tag validates, builds `mind-plus-plus.plugin` and
+  publishes the GitHub release with the CHANGELOG notes.
+- **Install docs** for all four surfaces (Claude desktop, Claude Code, Codex CLI,
+  Codex desktop) plus a step-by-step for installing the Codex agents.
 - **Plugin icon** (`.claude-plugin/icon.png`), also used as the Codex logo.
 - **Discoverability:** `llms.txt` (repo root and website), sitemap, schema.org
   JSON-LD and richer SEO metadata on the GitHub Pages site, whose home page now

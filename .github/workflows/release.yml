@@ -1,0 +1,35 @@
+name: Release
+
+# Push a tag like v1.3.0 to build the Claude desktop bundle and publish a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Validate
+        run: |
+          python3 .github/scripts/validate.py
+          python3 .github/scripts/build_codex_agents.py --check
+      - name: Check tag matches plugin version
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME != plugin version v$v"; exit 1; }
+      - name: Build Claude desktop bundle
+        run: zip -r mind-plus-plus.plugin .claude-plugin agents skills README.md LICENSE
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" mind-plus-plus.plugin --title "Mind++ $GITHUB_REF_NAME" --notes "$notes"
