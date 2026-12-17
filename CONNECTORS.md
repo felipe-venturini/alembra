@@ -6,8 +6,10 @@ Plugin files use `~~category` as a placeholder for whatever tool the user
 connects in that category. Plugins are tool-agnostic — they describe
 workflows in terms of categories rather than specific products.
 
-When you install a connector in Claude (e.g., connect your Google Calendar),
-Claude automatically maps `~~calendar` to that service.
+A "connector" is whatever gives your agent access to that service — a Claude
+connector, a Codex/ChatGPT app, or any [MCP](https://modelcontextprotocol.io)
+server you configure. When one is available (e.g., your Google Calendar), the
+agent uses it wherever a skill says `~~calendar`.
 
 ## Connectors for this plugin
 
@@ -31,7 +33,14 @@ reading local vault files only. Connectors unlock the full pipeline experience.
 
 ## Setup
 
-1. In Claude, open **Settings → Connectors**
-2. Connect the services you use (Google Calendar, Gmail, etc.)
-3. Run the `setup-mind-plus-plus` skill to configure your vault
-4. Done — Claude will route `~~category` calls to your connected services automatically
+Connect the services you use in your agent, then run the `setup-mind-plus-plus`
+skill ("set up my second brain"):
+
+| Host | Where to connect services |
+|------|---------------------------|
+| Claude desktop / claude.ai | **Settings → Connectors** |
+| Claude Code | `claude mcp add …` or **/mcp** ([docs](https://code.claude.com/docs/en/mcp)) |
+| Codex | `codex mcp add …`, `[mcp_servers]` in `~/.codex/config.toml`, or apps in the ChatGPT desktop app ([docs](https://developers.openai.com/codex/mcp)) |
+| Other agents | Their MCP server settings |
+
+The agent routes `~~category` references to whatever connected service fits.

@@ -1,9 +1,94 @@
 # Changelog
 
-All notable changes to Mind++ for Claude are documented in this file.
+All notable changes to Mind++ are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.3.0] - 2026-12-17
+
+Mind++ now works with any AI agent — Claude (desktop and Claude Code), OpenAI
+Codex, and any agent that reads `AGENTS.md` and Agent Skills (Cursor, GitHub
+Copilot, Gemini CLI, …). **Nothing breaks for existing users:** the plugin name,
+marketplace name and every skill/agent `name:` are unchanged, and vaults that only
+have `CLAUDE.md` keep working.
+
+### Added
+
+- **`AGENTS.md` as the vault instructions file.** `setup-mind-plus-plus` now writes
+  the vault's instructions to `AGENTS.md` (read natively by Codex, Cursor, Copilot,
+  Gemini CLI and Claude Code v2.1.277+) and a one-line `CLAUDE.md` bridge
+  (`@AGENTS.md`) for the Claude desktop app and older Claude Code versions.
+- **Opt-in migration for legacy vaults.** Re-running setup on a vault that only has
+  `CLAUDE.md` offers to move its content verbatim to `AGENTS.md`, replace
+  `CLAUDE.md` with the bridge, and back up the original to
+  `archive/CLAUDE.pre-1.3.0.md`. Declining leaves the vault untouched.
+- **Optional `GEMINI.md` bridge** offered to Gemini CLI users.
+- **Codex support:** `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`
+  — install with `codex plugin marketplace add felipe-venturini/mind-plus-plus` and
+  `codex plugin add mind-plus-plus@felipe-venturini`. Verified with Codex CLI 0.178.
+- **Portable Agent Plugins 1.0 manifest** (`plugin.json`) with OpenAI interface
+  metadata under `extensions.com.openai`.
+- **Portable dispatch** in the `specialist` skill: named subagents where the host
+  has them (Claude Code), generic subagents elsewhere (Codex, Cursor, …), or inline
+  sequential execution when the host has no subagents. `knowledge-search` gained
+  the same fallback for `vault-researcher`.
+- **Native Codex agents:** the 68 agents are also generated as Codex custom
+  agents (`integrations/codex/agents/*.toml`, read-only, same `name:`) by
+  `.github/scripts/build_codex_agents.py`; CI fails if they drift from
+  `agents/*.md`. On Codex, setup offers to install them into the vault's
+  `.codex/agents/`, so `specialist` dispatches them by name there too. Verified:
+  Codex CLI 0.178 registers all 68 as agent roles.
+- **Repository `AGENTS.md`** — rules for AI coding agents and contributors.
+- **CI is back:** `.github/workflows/validate.yml` runs
+  `.github/scripts/validate.py` (manifests, version sync, skill registration and
+  frontmatter, agent naming and uniqueness) and `claude plugin validate --strict`. Also added Dependabot for GitHub
+  Actions, `CODEOWNERS`, `.editorconfig` and `.gitattributes`.
+- **Release workflow:** pushing a `v*` tag validates, builds `mind-plus-plus.plugin` and
+  publishes the GitHub release with the CHANGELOG notes.
+- **Install docs** for all four surfaces (Claude desktop, Claude Code, Codex CLI,
+  Codex desktop) plus a step-by-step for installing the Codex agents.
+- **Plugin icon** (`.claude-plugin/icon.png`), also used as the Codex logo.
+- **Discoverability:** `llms.txt` (repo root and website), sitemap, schema.org
+  JSON-LD and richer SEO metadata on the GitHub Pages site, whose home page now
+  renders the README instead of a redirect.
+
+- **Deeper Obsidian integration** (new notes; existing notes keep working):
+  - **Obsidian Bases:** setup creates `shared/bases/Meetings.base`,
+    `Decisions.base`, `Ideas.base` and `Context.base` (embedded in each client
+    dashboard). Filters also match pre-1.3.0 notes by tag and folder.
+  - **Typed properties:** meetings, decisions, ideas, dashboards and task files get
+    a `type` property and a `client: "[[…]]"` link property; ADRs keep `status` as
+    a plain value and move the replacing ADR to `superseded_by`.
+  - **Tasks in Obsidian Tasks / Dataview format:**
+    `- [ ] Action [owner:: Name] ([[source]]) 📅 YYYY-MM-DD`, with `✅ YYYY-MM-DD`
+    when done. Every reader (briefs, reviews, auditor) accepts the legacy
+    `— due YYYY-MM-DD —` format too; legacy lines are never rewritten silently.
+  - **Templates** for hand-made notes in `shared/templates/` (meeting, ADR, idea,
+    client dashboard) and an opt-in to set Obsidian's attachments/templates folders.
+
+### Changed
+
+- **Model-agnostic wording** across skills, agents and docs ("Mind++ for Claude" →
+  "Mind++"; instructions address "the agent", not a specific product).
+- **Scheduling** no longer depends on a Claude-only tool: setup uses the host's
+  scheduler when one exists, otherwise it offers a ready-to-paste cron line for
+  headless mode (`claude -p` / `codex exec`).
+- **`specialist`** asks open questions with a structured-question tool when the
+  host has one, or in a single numbered message otherwise; its description and
+  docs now list all seven domains (it previously said only `marketing`).
+- **README rewritten** for every host (install paths for Claude desktop, Claude
+  Code, Codex and other agents, a "Works with" table, an upgrade guide and an
+  expanded FAQ). `CONNECTORS.md`, `CONTRIBUTING.md`, `SECURITY.md` and the issue /
+  PR templates updated accordingly; translations updated for the new install
+  paths and the `AGENTS.md` file.
+
+### Removed
+
+- Internal planning docs under `docs/superpowers/` — they were being published on
+  the public website (`.planning/` stays the local-only home for them).
 
 ## [1.2.5] - 2026-07-14
 

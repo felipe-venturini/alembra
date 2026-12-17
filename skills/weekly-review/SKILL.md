@@ -28,6 +28,8 @@ Calculate Monday through Friday of the current week (or the week the user specif
 Dynamically discover all `Tasks *.md` files in the vault (`clients/`, `products/`, `operational/tasks/`).
 
 For each file:
+- Due dates are `📅 YYYY-MM-DD` (current) or `due YYYY-MM-DD` (legacy); done dates
+  are `✅ YYYY-MM-DD` or a plain date on legacy lines — read both
 - `[x]` items with a date from this week → **completed**
 - `[ ]` items with due date < today → **overdue**
 - `[ ]` items with due date in the next 3 business days → **at risk**

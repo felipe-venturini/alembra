@@ -1,220 +1,347 @@
-# Mind++ for Claude
+<p align="center">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/mind-plus-plus/main/.claude-plugin/icon.png" alt="Mind++ logo" width="120">
+</p>
 
-**আপনার দ্বিতীয় মস্তিষ্ক, Claude দ্বারা চালিত — Obsidian-এর ভেতরে।**
+# Mind++ — Obsidian-এর জন্য AI সেকেন্ড ব্রেইন (Claude Code, Codex এবং যেকোনো AGENTS.md এজেন্ট)
 
-> 🌍 উপলব্ধ ভাষাগুলি: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
+**আপনার AI এজেন্টকে একটি সক্রিয় সেকেন্ড ব্রেইনে পরিণত করুন: মিটিং নোট, কাজ, প্রতিদিনের ব্রিফিং আর সিদ্ধান্ত, সব আপনার নিজের Obsidian vault-এ সাধারণ Markdown হিসেবে সংরক্ষিত।**
+
+[![Latest release](https://img.shields.io/github/v/release/felipe-venturini/mind-plus-plus?label=release)](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-code-cli)
+[![Codex](https://img.shields.io/badge/Codex-plugin-10a37f)](#codex)
+[![AGENTS.md](https://img.shields.io/badge/AGENTS.md-compatible-4f46e5)](https://agents.md)
+
+> 🌍 যেসব ভাষায় পাওয়া যায়: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
-> 📖 **সম্পূর্ণ ডকুমেন্টেশন এবং গাইড** → [GitHub Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki) · 🌐 **ওয়েবসাইট** → [felipe-venturini.github.io/mind-plus-plus](https://felipe-venturini.github.io/mind-plus-plus)
+> 📖 **ডকুমেন্টেশন ও গাইড** → [GitHub Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki) · 🌐 **ওয়েবসাইট** → [felipe-venturini.github.io/mind-plus-plus](https://felipe-venturini.github.io/mind-plus-plus)
 
-Mind++ হল [Claude](https://claude.ai/download)-এর জন্য একটি ফ্রি, ওপেন-সোর্স প্লাগইন যা Claude-কে একটি সক্রিয় জ্ঞান অংশীদারে রূপান্তরিত করে। এটি মিটিং ক্যাপচার করে, প্রতিশ্রুতি ট্র্যাক করে, দৈনিক ব্রিফিং সরবরাহ করে এবং আপনার পেশাগত ও ব্যক্তিগত জীবনের জন্য একটি জীবন্ত জ্ঞান ভিত্তি বজায় রাখে — সব কিছু [Obsidian](https://obsidian.md) ভল্টের ভেতরে সাধারণ Markdown হিসেবে সংরক্ষিত।
+**Mind++ হলো Obsidian-এর জন্য একটি বিনামূল্যের, ওপেন-সোর্স AI সেকেন্ড ব্রেইন প্লাগইন।** এটি [Claude](https://claude.ai/download) (ডেস্কটপ অ্যাপ ও Claude Code), [OpenAI Codex](https://developers.openai.com/codex) এবং [`AGENTS.md`](https://agents.md) ও [Agent Skills](https://agentskills.io) পড়ে এমন যেকোনো এজেন্টের সঙ্গে কাজ করে: Cursor, GitHub Copilot, Gemini CLI এবং আরও অনেক। এটি মিটিংকে গোছানো নোটে পরিণত করে, প্রতিটি ক্লায়েন্ট ও প্রজেক্টে আপনার প্রতিশ্রুতির হিসাব রাখে, প্রতিদিন সকালে ব্রিফিং আর প্রতি সপ্তাহে রিভিউ দেয়, সিদ্ধান্তগুলো ADR হিসেবে লিখে রাখে এবং ব্যবসায়িক প্রশ্ন 68 জন শুধু-পড়া বিশেষজ্ঞের কাছে পাঠায়। সবকিছু আপনার নিজের [Obsidian](https://obsidian.md) vault-এ Markdown হিসেবে থাকে: কোনো ডেটাবেস নেই, কোনো কোম্পানির ওপর নির্ভরতা নেই, আর প্লাগইন আপনার ডেটা কোথাও পাঠায় না।
 
-**প্লাগইন ডাউনলোড করুন → [সর্বশেষ রিলিজ](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)**
+**ডাউনলোড → [সর্বশেষ রিলিজ](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)** · **যেখানে ইনস্টল করবেন → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [অন্যান্য এজেন্ট](#other-agents)**
 
 ---
 
-## কখনও ব্যবহার করেননি? এখান থেকে শুরু করুন।
+## আগে কখনো ব্যবহার করেননি? এখান থেকে শুরু করুন।
 
-যদি আপনি কখনও Obsidian-এর কথা না শুনে থাকেন বা Markdown নোট না লিখে থাকেন, চিন্তা নেই। এক অনুচ্ছেদে:
+**Obsidian** একটি বিনামূল্যের অ্যাপ ([obsidian.md](https://obsidian.md)), যা আপনার কম্পিউটারে `.md` (Markdown) টেক্সট ফাইলের একটি ফোল্ডার পড়ে সুন্দর, পরস্পর-সংযুক্ত নোটবুকের মতো দেখায়। সবকিছু সাধারণ টেক্সট বলে **আপনার নোট চিরকাল আপনারই থাকে**: কোনো সাবস্ক্রিপশন নেই, হারিয়ে যেতে পারে এমন কোনো কোম্পানিও নেই।
 
-**Obsidian** একটি ফ্রি অ্যাপ ([obsidian.md](https://obsidian.md)) যা আপনার কম্পিউটারে `.md` ফাইলের (Markdown, সাধারণ টেক্সট) একটি ফোল্ডার পড়ে এবং একটি সুন্দর, আন্তঃসংযুক্ত নোটবুক হিসেবে প্রদর্শন করে। যেহেতু সবকিছু সাধারণ টেক্সট, **আপনার নোটগুলি চিরকাল আপনারই** — কোনও ক্লাউড লক-ইন নেই, কোনও পেইড সাবস্ক্রিপশন নেই, কোনও ভেন্ডর নেই যে অদৃশ্য হয়ে যেতে পারে। Mind++ Obsidian-এর কাঠামোকে ভিত্তি হিসেবে ব্যবহার করে কারণ এটি আজ বিদ্যমান ব্যক্তিগত জ্ঞানের সবচেয়ে টেকসই এবং গোপনীয় ফর্ম্যাট।
+**AI এজেন্ট** (Claude: [claude.ai/download](https://claude.ai/download) বা কমান্ড লাইন `claude`; Codex: ChatGPT ডেস্কটপ অ্যাপ বা কমান্ড লাইন `codex`; বা অন্য কোনো) আপনার কম্পিউটারে ফাইল পড়তে ও লিখতে পারে। Mind++ ইনস্টল করলে এজেন্ট ওই ফোল্ডারে নোট সাজানোর একটি নির্দিষ্ট পদ্ধতি শিখে নেয়: আপনি যখন বলেন "রাহুলের সঙ্গে আমার একটা মিটিং হয়েছে", তখন সে মিটিং নোট লেখে, কাজগুলো আলাদা করে এবং আপনার কাজের তালিকা আপডেট করে।
 
-**Claude** ([claude.ai/download](https://claude.ai/download) বা `claude` CLI) হল ডেস্কটপ অ্যাপ বা CLI যা আপনার কম্পিউটারে ফাইল পড়তে ও লিখতে পারে। যখন আপনি Mind++ ইনস্টল করেন, Claude সেই ফোল্ডারে আপনার নোটগুলি সংগঠিত করার একটি নির্দিষ্ট উপায় শেখে — যাতে যখন আপনি বলেন "আমার রাহুলের সাথে একটি মিটিং হয়েছে", সে নোটটি লেখে, অ্যাকশন আইটেম বের করে এবং স্বয়ংক্রিয়ভাবে আপনার কাজের তালিকা আপডেট করে।
+**ডেভেলপার হওয়ার দরকার নেই।** Git বা YAML জানার দরকার নেই। কাঠামো Mind++ সামলায়; আপনি শুধু এজেন্টের সঙ্গে কথা বলেন।
 
-**আপনাকে ডেভেলপার হওয়ার দরকার নেই।** Git জানার দরকার নেই। YAML জানার দরকার নেই। Mind++ কাঠামো সামলায়; আপনি শুধু Claude-এর সাথে কথা বলেন।
+> 💡 **"টার্মিনাল" কী?** এটি সেই অ্যাপ যেখানে কমান্ড টাইপ করা হয়: macOS-এ **Terminal**, Windows-এ **PowerShell**। নিচে কোনো কোড ব্লক দেখলে সেটি কপি করে টার্মিনালে পেস্ট করুন এবং Enter চাপুন। আপনি যদি শুধু ডেস্কটপ অ্যাপ (Claude বা ChatGPT) ব্যবহার করেন, তাহলে এটি খুব কমই লাগবে।
 
 ---
 
 ## কেন Mind++?
 
-- **কোনও ভেন্ডর লক-ইন নেই** — আপনার ডেটা সাধারণ `.md` ফাইল, যে কোনও জায়গায় যে কোনও এডিটরে পঠনযোগ্য
-- **ডিফল্টভাবে গোপনীয়তা** — সবকিছু আপনার ফোল্ডারে, আপনার মেশিনে থাকে
-- **Obsidian-নেটিভ** — গ্রাফ ভিউ, ব্যাকলিঙ্ক, সার্চ এবং ট্যাগ বাক্সের বাইরে কাজ করে
-- **AI প্রসেস করে, মানুষ নিশ্চিত করে** — Claude প্রসেস করে; যে কোনও সরানো বা মোছার আগে আপনি নিশ্চিত করেন
-- **সক্রিয়, প্রতিক্রিয়াশীল নয়** — অনুরোধ ছাড়াই মেয়াদোত্তীর্ণ কাজ এবং নীরব ক্লায়েন্টদের সামনে আনে
-- **বহুভাষিক** — আপনি যে ভাষায় লেখেন প্লাগইন সেই ভাষায় কাজ করে; Claude আপনার সাথে মানিয়ে নেয়
+- **কোনো কোম্পানির ওপর নির্ভরতা নেই**: আপনার ডেটা `.md` ফাইল, যেকোনো এডিটরে খোলা যায়
+- **কোনো মডেলের ওপর নির্ভরতা নেই**: একই vault Claude, Codex এবং যেকোনো `AGENTS.md`-সামঞ্জস্যপূর্ণ এজেন্টে চলে
+- **ডিফল্টভাবে ব্যক্তিগত**: সবকিছু আপনার কম্পিউটারে, আপনার ফোল্ডারে থাকে
+- **Obsidian-এর উপযোগী**: টাইপ করা প্রপার্টি, তৈরি **Bases** ভিউ (মিটিং, সিদ্ধান্ত, আইডিয়া, ক্লায়েন্ট অনুযায়ী), টেমপ্লেট এবং **Tasks/Dataview** ফরম্যাটে কাজ
+- **AI কাজ করে, আপনি নিশ্চিত করেন**: আপনার অনুমতি ছাড়া কিছুই সরানো বা মোছা হয় না
+- **সক্রিয়**: না জিজ্ঞেস করলেও দেরি হওয়া কাজ আর যোগাযোগহীন ক্লায়েন্টের কথা জানায়
+- **বহুভাষিক**: আপনি যে ভাষায় লেখেন, সেই ভাষায় কাজ করে
 
 ---
 
-## 5 মিনিটের দ্রুত শুরু
+## যেগুলোর সঙ্গে কাজ করে
 
-> 👉 **বিস্তারিত ধাপে ধাপে গাইড চান?** → [Wiki-তে ইনস্টলেশন গাইড](https://github.com/felipe-venturini/mind-plus-plus/wiki/Installation-Guide)
+| প্ল্যাটফর্ম | কীভাবে কাজ করে | ইনস্টল |
+|------|------|------|
+| **Claude desktop** | প্লাগইন (13টি স্কিল + 68টি সাব-এজেন্ট) | [`.plugin`](#claude-desktop-app) |
+| **Claude Code** (CLI, IDE, web) | মার্কেটপ্লেস থেকে প্লাগইন (স্কিল + সাব-এজেন্ট) | [`claude plugins install`](#claude-code-cli) |
+| **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | মার্কেটপ্লেস থেকে প্লাগইন (স্কিল) + 68টি নেটিভ Codex এজেন্ট | [`codex plugin add`](#codex) |
+| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`skills/`](#other-agents) |
 
-### 1. তিনটি টুল ইনস্টল করুন
+vault সেট করা হয় একটি **`AGENTS.md`** ফাইল দিয়ে, যা বেশিরভাগ এজেন্টের পড়া উন্মুক্ত মান; সঙ্গে থাকে এক লাইনের একটি `CLAUDE.md`, যা সেটি ইমপোর্ট করে যাতে Claude-ও একই নির্দেশনা লোড করে।
 
-| টুল | এটি কী করে | লিঙ্ক |
-|-----|------------|------|
-| **Claude** (প্রয়োজনীয়) | ডেস্কটপ অ্যাপ বা CLI — প্লাগইন চালায় | [claude.ai/download](https://claude.ai/download) · [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code/overview) |
-| **Obsidian** (দৃঢ়ভাবে প্রস্তাবিত) | আপনার নোটের ভিজ্যুয়াল নেভিগেটর | [obsidian.md](https://obsidian.md) |
-| **আপনার সিঙ্ক পছন্দ** (ঐচ্ছিক) | যে কোনও জায়গায় ব্যাকআপ এবং অ্যাক্সেস — একটি বেছে নিন: [Obsidian Git](https://github.com/Vinzent03/obsidian-git), Google Drive, iCloud Drive, OneDrive বা Dropbox | দেখুন [Sync Strategies](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) |
+---
 
-### 2. আপনার ভল্ট কোথায় থাকবে তা বেছে নিন
+## কাজ করতে দেখুন
 
-আপনার কম্পিউটারে একটি ফোল্ডার বেছে নিন। প্রতিটি নোট, মিটিং এবং সিদ্ধান্ত সেখানে সংরক্ষিত থাকবে।
+আপনি একটি ট্রান্সক্রিপ্ট পেস্ট করেন (বা শুধু বলেন *"ACME-র সঙ্গে Q1 লঞ্চ নিয়ে আমার মিটিং হয়েছে: বাজেট অনুমোদিত, Ana শুক্রবারের মধ্যে সংশোধিত পরিকল্পনা পাঠাবে"*)। Mind++ তিনটি জিনিস লেখে:
 
-- **সবচেয়ে সহজ** — `~/Documents/Mind++`-এর মতো একটি ফোল্ডার তৈরি করুন
-- **ক্লাউডে স্বয়ংক্রিয় ব্যাকআপ** — ক্লাউড-সিঙ্ক করা অবস্থানের ভেতরে ফোল্ডার তৈরি করুন: `~/Google Drive/Mind++`, `~/OneDrive/Mind++`, `~/Dropbox/Mind++` বা `~/Library/Mobile Documents/com~apple~CloudDocs/Mind++` (iCloud)। Obsidian এবং Claude একই ফাইল পড়বে, এবং ক্লাউড সার্ভিস সেগুলি সংস্করণ করবে এবং আপনার সমস্ত ডিভাইসে সিঙ্ক করবে।
-- **পাওয়ার-ইউজার পথ** — আপনার ভল্টকে একটি ব্যক্তিগত GitHub রিপোতে সংস্করণ করতে [Obsidian Git প্লাগইন](https://github.com/Vinzent03/obsidian-git) ব্যবহার করুন (কমিট ইতিহাস, রোলব্যাক এবং Obsidian মোবাইল অ্যাপের মাধ্যমে Android/iOS সিঙ্ক দেয়)
+**1. মিটিং নোট** — `clients/acme/meetings/2026-12-17 Q1 launch kickoff.md`
 
-> ট্রেড-অফ এবং প্রতিটি ইউজ কেসের জন্য সুপারিশের জন্য [Wiki-তে Sync Strategies পৃষ্ঠা](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) দেখুন।
+```markdown
+---
+title: 2026-12-17 Q1 launch kickoff
+date: 2026-12-17
+type: meeting
+client: "[[ACME]]"
+tags: [meeting, acme]
+participants: [Me, Ana Souza (ACME)]
+---
+# 2026-12-17 — Q1 launch kickoff
+> Meeting with [[ACME]]. [[Tasks ACME]] updated with 1 action.
 
-### ৩. Mind++ প্লাগইন ইনস্টল করুন
+## Decisions
+- Q1 launch budget approved.
+## Next steps
+- [ ] Send the revised launch plan [owner:: Ana] 📅 2026-12-19
+```
 
-আপনি Claude কীভাবে ব্যবহার করেন তার উপর ভিত্তি করে পথ বেছে নিন:
+**2. কাজের তালিকা** — `Tasks ACME.md`-এ যোগ হয় `- [ ] Send the revised launch plan [owner:: Ana] ([[2026-12-17 Q1 launch kickoff]]) 📅 2026-12-19`, সেই ফরম্যাটে যা Obsidian-এর **Tasks** প্লাগইন বোঝে।
 
-**পথ A — Claude ডেস্কটপ অ্যাপ** ([claude.ai/download](https://claude.ai/download))
+**3. ক্লায়েন্ট ড্যাশবোর্ড** — `ACME.md`-এ লেখা হয় *শেষ মিটিং: [[2026-12-17 Q1 launch kickoff]]*, আর এর ভেতরের **Bases** টেবিল ACME-র সব মিটিং ও সিদ্ধান্ত দেখায়।
 
-1. সর্বশেষ [`mind-plus-plus.plugin`](https://github.com/felipe-venturini/mind-plus-plus/releases/latest) ফাইল ডাউনলোড করুন
+পরদিন সকালে *"brief"* সূচি, দেরি হওয়া কাজ এবং Ana-র পরিকল্পনা যে শুক্রবার আসার কথা, তা দেখায়।
+
+---
+
+## ৫ মিনিটে শুরু
+
+### 1. টুলগুলো ইনস্টল করুন
+
+| টুল | কাজ | Link |
+|------|------|------|
+| **একটি AI এজেন্ট (আবশ্যক)** | প্লাগইন চালায়; যেকোনো একটি বেছে নিন | [Claude](https://claude.ai/download) · [Claude Code](https://code.claude.com/docs) · [Codex](https://developers.openai.com/codex) |
+| **Obsidian** | আপনার নোট দেখার ভিজ্যুয়াল ব্রাউজার (জোরালোভাবে সুপারিশকৃত) | [obsidian.md](https://obsidian.md) |
+| **সিঙ্ক (ঐচ্ছিক)** | ব্যাকআপ এবং যেকোনো জায়গা থেকে অ্যাক্সেস: [Obsidian Git](https://github.com/Vinzent03/obsidian-git), Google Drive, iCloud, OneDrive বা Dropbox | [Sync Strategies](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) |
+
+### 2. vault কোথায় থাকবে তা ঠিক করুন
+
+আপনার কম্পিউটারে একটি ফোল্ডার বেছে নিন। সব নোট, মিটিং আর সিদ্ধান্ত এখানেই সংরক্ষিত হবে।
+
+- **সবচেয়ে সহজ**: `~/Documents/Mind++`-এর মতো একটি ফোল্ডার তৈরি করুন
+- **স্বয়ংক্রিয় ক্লাউড ব্যাকআপসহ**: এটি একটি সিঙ্ক ফোল্ডারের ভেতরে তৈরি করুন (`~/Google Drive/Mind++`, `~/OneDrive/Mind++`, `~/Dropbox/Mind++` বা iCloud Drive)
+- **অভিজ্ঞ ব্যবহারকারী**: ব্যক্তিগত GitHub রিপোজিটরিতে vault-এর সংস্করণ রাখতে [Obsidian Git](https://github.com/Vinzent03/obsidian-git) ব্যবহার করুন
+
+### 3. Mind++ প্লাগইন ইনস্টল করুন
+
+<a id="claude-desktop-app"></a>
+#### Claude ডেস্কটপ অ্যাপ
+
+**বিকল্প ১: ফাইল থেকে**
+
+1. ফাইলটি ডাউনলোড করুন [`mind-plus-plus.plugin`](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
 2. Claude খুলুন → **Settings** → **Plugins**
-3. `.plugin` ফাইলটি plugins প্যানেলে টেনে আনুন (অথবা **Install from file** এ ক্লিক করুন)
+3. `.plugin` ফাইলটি প্যানেলে টেনে আনুন (বা **Install from file**-এ ক্লিক করুন)
 
-**পথ B — Claude Code (CLI)**
+**বিকল্প ২: মার্কেটপ্লেস থেকে (আপডেট পাবেন):** Claude → **Settings** → **Plugins**-এ এই URL দিয়ে একটি মার্কেটপ্লেস যোগ করুন `https://github.com/felipe-venturini/mind-plus-plus`
 
-1. একবার Mind++ মার্কেটপ্লেস যোগ করুন:
-   ```bash
-   claude plugins marketplace add https://github.com/felipe-venturini/mind-plus-plus.git
-   ```
-2. প্লাগইন ইনস্টল করুন:
-   ```bash
-   claude plugins install mind-plus-plus@felipe-venturini
-   ```
-3. Claude Code পুনরায় চালু করুন (`/quit`, তারপর আবার খুলুন)।
+<a id="claude-code-cli"></a>
+#### Claude Code (CLI)
 
-### ৪. Claude-কে আপনার vault ফোল্ডারে নির্দেশ করুন
+Claude Code (v2.1.275+)-এর ভেতরে, এক ধাপে:
 
-**ডেস্কটপ অ্যাপ:** Claude → **Settings**-এ, ধাপ ২-তে বেছে নেওয়া ফোল্ডারটি আপনার workspace হিসেবে নির্বাচন করুন। Claude সরাসরি সেখানে পড়বে এবং লিখবে।
+```
+/plugin install mind-plus-plus --marketplace felipe-venturini/mind-plus-plus
+```
 
-**Claude Code (CLI):** আপনার vault ফোল্ডারের ভেতরে একটি টার্মিনাল সেশন খুলুন, অথবা সেই ডিরেক্টরি থেকে Claude Code চালু করুন। Claude Code বর্তমান কার্যকারী ডিরেক্টরিকে প্রজেক্ট রুট হিসেবে ব্যবহার করে।
+অথবা টার্মিনাল থেকে:
+
+```bash
+claude plugins marketplace add https://github.com/felipe-venturini/mind-plus-plus.git
+claude plugins install mind-plus-plus@felipe-venturini
+```
+
+Claude Code আবার চালু করুন (`/quit` করে আবার খুলুন)।
+
+<a id="codex"></a>
+#### Codex (CLI)
+
+টার্মিনালে পেস্ট করুন:
+
+```bash
+codex plugin marketplace add felipe-venturini/mind-plus-plus
+codex plugin add mind-plus-plus@felipe-venturini
+```
+
+অথবা মার্কেটপ্লেস যোগ করার পর Codex-এর ভেতরে `/plugins` দিয়ে ইনস্টল করুন।
+
+**Codex ডেস্কটপ অ্যাপ (ChatGPT / Codex):** অ্যাপ আর কমান্ড লাইন একই প্লাগইন কনফিগারেশন (`~/.codex`) ব্যবহার করে। ওপরের দুটি কমান্ড একবার টার্মিনালে চালান, অ্যাপ আবার চালু করুন, তাহলে Mind++ **Plugins**-এ দেখা যাবে। স্কিলগুলো সাধারণ ভাষায় বা `@mind-plus-plus` উল্লেখ করে ব্যবহার করুন।
+
+<a id="codex-agents"></a>
+##### Codex-এ 68 জন বিশেষজ্ঞ এজেন্ট ইনস্টল করুন (সুপারিশকৃত)
+
+Codex প্লাগইন স্কিল ইনস্টল করে, কিন্তু এজেন্ট নয়; তাই Mind++ তার এজেন্টগুলো Codex-এর নেটিভ ফরম্যাটে [`integrations/codex/agents/`](https://github.com/felipe-venturini/mind-plus-plus/tree/main/integrations/codex/agents)-এ দেয়। একটি উপায় বেছে নিন:
+
+- **স্বয়ংক্রিয়ভাবে:** আপনার vault-এ Codex-কে বলুন **"আমার সেকেন্ড ব্রেইন সেট আপ করো"** এবং এজেন্ট ইনস্টল করার প্রস্তাবে রাজি হন। সেটআপ সেগুলো vault-এর `.codex/agents/`-এ কপি করে দেয়।
+- **হাতে, শুধু এই vault-এর জন্য** (macOS / Linux):
+  ```bash
+  cd ~/Documents/Mind++
+  mkdir -p .codex/agents
+  cp ~/.codex/plugins/cache/felipe-venturini/mind-plus-plus/*/integrations/codex/agents/*.toml .codex/agents/
+  ```
+- **হাতে, সব প্রজেক্টের জন্য:** একই ফাইলগুলো `~/.codex/agents/`-এ কপি করুন।
+- **Windows (PowerShell):**
+  ```powershell
+  New-Item -ItemType Directory -Force "$HOME\.codex\agents" | Out-Null
+  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\mind-plus-plus\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
+  ```
+
+প্লাগইন ক্যাশ নেই? `git clone https://github.com/felipe-venturini/mind-plus-plus.git` চালান এবং `mind-plus-plus/integrations/codex/agents/` থেকে কপি করুন। Codex আবার চালু করে জিজ্ঞেস করুন *"তুমি Mind++-এর কোন কোন এজেন্ট ব্যবহার করতে পারো?"*: `vault-researcher`-এর মতো নাম দেখতে পাওয়া উচিত। এই ফাইলগুলো ছাড়াও Mind++ Codex-এ সাধারণ সাব-এজেন্ট দিয়ে কাজ করে।
+
+<a id="other-agents"></a>
+#### Cursor, Copilot, Gemini CLI এবং অন্যান্য এজেন্ট
+
+যেকোনো [Agent Skills](https://agentskills.io)-সামঞ্জস্যপূর্ণ এজেন্ট সরাসরি Mind++-এর স্কিল ব্যবহার করে:
+
+```bash
+git clone https://github.com/felipe-venturini/mind-plus-plus.git
+cp -R mind-plus-plus/skills/* ~/.agents/skills/
+```
+
+স্কিল ফোল্ডার কোথায়, তা আপনার এজেন্টের ডকুমেন্টেশনে দেখুন।
+
+### 4. vault ফোল্ডারে আপনার এজেন্ট খুলুন
+
+- **ডেস্কটপ অ্যাপ (Claude, ChatGPT/Codex):** ধাপ ২-এর ফোল্ডারটি প্রজেক্ট ফোল্ডার হিসেবে বেছে নিন।
+- **কমান্ড লাইন (`claude`, `codex`):** ফোল্ডারে যান (`cd ~/Documents/Mind++`) এবং সেখান থেকে `claude` বা `codex` চালান।
 
 ### 5. সেটআপ চালান
 
-Claude-কে বলুন:
+আপনার এজেন্টকে বলুন:
 
-> **"আমার দ্বিতীয় মস্তিষ্ক সেটআপ করো"**
+> **"আমার সেকেন্ড ব্রেইন সেট আপ করো"**
 
-সেটআপ আপনার কাজের প্রসঙ্গ সম্পর্কে জিজ্ঞাসা করবে (ক্লায়েন্ট, পণ্য, টুল), ফোল্ডার কাঠামো তৈরি করবে, একটি ব্যক্তিগতকৃত `CLAUDE.md` লিখবে এবং দৈনিক ব্রিফ ও সাপ্তাহিক পর্যালোচনা নির্ধারণ করার প্রস্তাব দেবে।
+সেটআপ আপনার প্রেক্ষাপট (ক্লায়েন্ট, প্রোডাক্ট, টুল) জানতে চায়, ফোল্ডার তৈরি করে, আপনার জন্য একটি **`AGENTS.md`** (এবং `CLAUDE.md` ব্রিজ) লেখে, Obsidian Bases ভিউ ও টেমপ্লেট তৈরি করে এবং দৈনিক ব্রিফিং ও সাপ্তাহিক রিভিউ শিডিউল করার প্রস্তাব দেয়।
 
 ### 6. ব্যবহার শুরু করুন
 
-- প্রতি সকালে **"brief"** বলুন → Claude আজকের এজেন্ডা, মেয়াদোত্তীর্ণ কাজ এবং ফলো-আপ দেখাবে
-- প্রতিটি কলের পরে **"আমি X-এর সাথে একটি মিটিং করেছি"** বলুন → Claude নোটটি লিখবে এবং আপনার কাজ আপডেট করবে
-- প্রতি শুক্রবার **"weekly review"** বলুন → Claude সপ্তাহটি একত্রিত করে
-
-ব্যস। আপনি যত বেশি ব্যবহার করবেন, আপনার ভল্ট তত বেশি একটি প্রকৃত দ্বিতীয় মস্তিষ্কে পরিণত হবে।
+- প্রতিদিন সকালে বলুন **"brief"** → আজকের সূচি, দেরি হওয়া কাজ আর ফলো-আপ
+- প্রতিটি কলের পর বলুন **"X-এর সঙ্গে আমার একটা মিটিং হয়েছে"** → এজেন্ট নোট লেখে আর আপনার কাজ আপডেট করে
+- প্রতি শুক্রবার বলুন **"weekly review"** → এজেন্ট সপ্তাহের সারসংক্ষেপ দেয়
 
 ---
 
 ## প্লাগইনে কী আছে
 
-### 12টি স্কিল (skills)
+### 13টি স্কিল
 
-| স্কিল | এটি কী করে | উদাহরণ ট্রিগার |
-|-------|------------|----------------|
-| `setup-mind-plus-plus` | শূন্য থেকে ভল্ট বুটস্ট্র্যাপ | "আমার দ্বিতীয় মস্তিষ্ক সেটআপ করো" |
-| `user-profile` | আপনার পেশাগত এবং ব্যক্তিগত প্রোফাইল ক্যাপচার | "আমার প্রোফাইল আপডেট করো" |
-| `new-meeting` | ট্রান্সক্রিপ্ট বা নোটকে অ্যাকশন সহ কাঠামোবদ্ধ মিটিং রেকর্ডে রূপান্তর | "আমার X-এর সাথে মিটিং হয়েছে" |
-| `meeting-prep` | মিটিং-পূর্ব ব্রিফিং — সাম্প্রতিক মিটিং, খোলা কাজ, আলোচনার বিষয় | "X-এর সাথে মিটিংয়ের জন্য প্রস্তুতি" |
-| `capture-idea` | কম ঘর্ষণে দ্রুত ধারণা ক্যাপচার, স্বয়ংক্রিয়ভাবে শ্রেণীবদ্ধ | "নোট করো: …" |
-| `new-decision` | সঠিক স্কোপে একটি আর্কিটেকচার ডিসিশন রেকর্ড (ADR) রেকর্ড | "একটি সিদ্ধান্ত রেকর্ড করো" |
-| `knowledge-search` | সংশ্লেষণ এবং উৎস লিঙ্ক সহ ভল্ট জুড়ে সিমান্টিক সার্চ | "X সম্পর্কে আমি কী জানি" |
-| `stakeholder-update` | ক্লায়েন্ট, পণ্য বা প্রকল্পের জন্য বাহ্যিক স্ট্যাটাস রিপোর্ট | "X-এর স্ট্যাটাস আপডেট" |
-| `daily-brief` | সকালের ব্রিফিং: এজেন্ডা, মেয়াদোত্তীর্ণ কাজ, ফলো-আপ | "brief" |
-| `weekly-review` | শুক্রবারের একত্রীকরণ: কী করা হয়েছে, কী ঝুঁকিতে, কী আসছে | "weekly review" |
-| `process-inbox` | গন্তব্যহীন ফাইলগুলির ট্রায়েজ, একটি গন্তব্য প্রস্তাব করে, নিশ্চিতকরণের অপেক্ষা করে | "ইনবক্স প্রসেস করো" |
-| `process-meeting-emails` | স্বয়ংক্রিয় পাইপলাইন: Gemini / Fireflies / Otter ইমেল → কাঠামোবদ্ধ নোট | "মিটিং পাইপলাইন চালাও" |
+স্কিলগুলো উন্মুক্ত [Agent Skills](https://agentskills.io) ফরম্যাট মেনে চলে এবং ওপরের সব প্ল্যাটফর্মে কাজ করে।
 
-### 2টি এজেন্ট (agents)
+| Skill | কাজ | উদাহরণ |
+|------|------|------|
+| `setup-mind-plus-plus` | শূন্য থেকে vault তৈরি করে (বা পুরোনোটি আপডেট করে) | "আমার সেকেন্ড ব্রেইন সেট আপ করো" |
+| `user-profile` | আপনার পেশাগত ও ব্যক্তিগত প্রোফাইল সংরক্ষণ করে | "আমার প্রোফাইল আপডেট করো" |
+| `new-meeting` | ট্রান্সক্রিপ্ট বা নোটকে কাজসহ মিটিং নোটে পরিণত করে | "X-এর সঙ্গে আমার একটা মিটিং হয়েছে" |
+| `meeting-prep` | মিটিংয়ের প্রস্তুতি: আগের নোট, কাজ, বিষয় | "X-এর সঙ্গে মিটিংয়ের প্রস্তুতি নাও" |
+| `capture-idea` | দ্রুত আইডিয়া লিখে রাখে, নিজে থেকেই সাজিয়ে | "এটা লিখে রাখো: …" |
+| `new-decision` | একটি সিদ্ধান্ত (ADR) লিখে রাখে | "একটা সিদ্ধান্ত লিখে রাখো" |
+| `knowledge-search` | vault-এ খোঁজে, সারসংক্ষেপ ও উৎসসহ | "X সম্পর্কে আমি কী জানি?" |
+| `stakeholder-update` | ক্লায়েন্ট বা প্রজেক্টের স্ট্যাটাস রিপোর্ট | "X-এর অবস্থা" |
+| `daily-brief` | সকালের ব্রিফিং: সূচি, দেরি, ফলো-আপ | "brief" |
+| `weekly-review` | শুক্রবারের সারাংশ: শেষ হয়েছে, ঝুঁকিতে, পরবর্তী | "weekly review" |
+| `process-inbox` | গন্তব্যহীন ফাইল আপনার নিশ্চিতকরণসহ সাজায় | "ইনবক্স প্রসেস করো" |
+| `process-meeting-emails` | Gemini / Fireflies / Otter ইমেইল → মিটিং নোট | "মিটিং ইমেইল প্রসেস করো" |
+| `specialist` | প্রশ্ন বিশেষজ্ঞদের কাছে পাঠায়, একজন বিচারক মীমাংসা করে | "/specialist marketing …" |
 
-এজেন্ট হল স্বায়ত্তশাসিত সাব-প্রসেস যা বিচ্ছিন্ন প্রসঙ্গে চলে এবং একটি পরিষ্কার ফলাফল ফেরত দেয়।
+### 68টি এজেন্ট
 
-| এজেন্ট | এটি কী করে | কখন চলে |
-|--------|------------|---------|
-| `vault-researcher` | মূল কথোপকথনকে ওভারলোড না করে অনেক ফাইল জুড়ে গভীর পঠন | স্বয়ংক্রিয়ভাবে, যখন `knowledge-search` >15 ফাইল মেলে |
-| `vault-auditor` | সম্পূর্ণ ভল্ট স্বাস্থ্য পরীক্ষা: মেয়াদোত্তীর্ণ কাজ, নীরব ক্লায়েন্ট, অনাথ ফাইল, পুরানো সিদ্ধান্ত | অনুরোধে ("আমার ভল্ট অডিট করো") বা সাপ্তাহিকভাবে নির্ধারিত |
+এজেন্টগুলো স্বাধীন, শুধু-পড়া উপ-প্রক্রিয়া। Claude Code এগুলোকে নেটিভ সাব-এজেন্ট হিসেবে চালায়; Codex-এ এগুলো নেটিভ এজেন্ট হিসেবে ইনস্টল হয় (ওপরে দেখুন); অন্য প্ল্যাটফর্মে `specialist` ও `knowledge-search` স্কিল এগুলোকে সাধারণ সাব-এজেন্ট হিসেবে বা কথোপকথনের ভেতরেই চালায়।
+
+| এজেন্ট | কাজ | কখন |
+|------|------|------|
+| `vault-researcher` | কথোপকথন ভারী না করে অনেক ফাইল পড়ে | যখন `knowledge-search` ১৫টির বেশি ফাইল পায় |
+| `vault-auditor` | vault-এর স্বাস্থ্য পরীক্ষা | চাইলে বা সাপ্তাহিক |
+| `specialist-judge` | বিচারক: বিশেষজ্ঞ বাছাই করে ও তাদের রিপোর্ট মেলায় | `specialist`-এর মাধ্যমে |
+| `marketing-*` | BI, মিডিয়া, SEO, সোশ্যাল, পরিকল্পনা, ক্লায়েন্ট সার্ভিস, ক্রিয়েটিভ, প্রোডাকশন, অপারেশনস | `specialist marketing` |
+| `tech-*` | ইঞ্জিনিয়ারিং ও ইনফ্রাস্ট্রাকচার | `specialist tech` |
+| `finance-*` | কন্ট্রোলারশিপ ও আর্থিক কার্যক্রম | `specialist finance` |
+| `hr-*` | মানবসম্পদ: CHRO, বিজনেস পার্টনার, নিয়োগ, প্রশিক্ষণ, সংস্কৃতি | `specialist hr` |
+| `dp-*` | কর্মী প্রশাসন: বেতন, সুবিধা | `specialist dp` |
+| `legal-*` | আইনি পরামর্শ ও কমপ্লায়েন্স (DPO/LGPD) | `specialist legal` |
+| `admin-*` | প্রশাসন ও সুবিধা ব্যবস্থাপনা | `specialist admin` |
 
 ### নির্ধারিত কাজ
 
-Claude যে কোনও স্কিল একটি সময়সূচীতে চালাতে পারে। সেটআপ এগুলি তৈরি করার প্রস্তাব দেয়:
+সেটআপ এগুলো আপনার প্ল্যাটফর্মের শিডিউলার দিয়ে বা একটি তৈরি cron লাইন (`claude -p` / `codex exec`) দিয়ে শিডিউল করার প্রস্তাব দেয়:
 
-| কাজ | ডিফল্ট সময়সূচী | স্কিল |
-|-----|----------------|-------|
-| দৈনিক ব্রিফ | সকাল 8:00, কর্মদিবস | `daily-brief` |
-| সাপ্তাহিক পর্যালোচনা | বিকাল 5:00, শুক্রবার | `weekly-review` |
-| ইমেল পাইপলাইন | প্রতি 2 ঘন্টায় | `process-meeting-emails` |
-| ভল্ট অডিট | সকাল 9:00, সোমবার | এজেন্ট `vault-auditor` |
-
-আপনি পরে সময়সূচী তৈরি, সম্পাদনা বা মুছতে পারেন — শুধু Claude-কে বলুন।
+| কাজ | কখন | Skill |
+|------|------|------|
+| Daily brief | সকাল ৮টা, কর্মদিবস | `daily-brief` |
+| Weekly review | বিকেল ৫টা, শুক্রবার | `weekly-review` |
+| মিটিং ইমেইল | প্রতি ২ ঘণ্টায় | `process-meeting-emails` |
+| vault অডিট | সকাল ৯টা, সোমবার | `vault-auditor` |
 
 ---
 
-## আপনার ভল্ট কীভাবে সংগঠিত হয়
+## আপনার vault কীভাবে সাজানো
 
-Mind++ এই কাঠামো তৈরি করে এবং বজায় রাখে। আপনাকে এটি মুখস্থ করতে হবে না — Claude জানে কোথায় কী যায়।
+Mind++ এই কাঠামো তৈরি করে ও বজায় রাখে; আপনার এজেন্ট জানে কোন জিনিস কোথায় যাবে।
 
 ```
-clients/{client}/       ← প্রতি ক্লায়েন্টে একটি ফোল্ডার
-  {Client}.md           ← পরিচিতি, সক্রিয় প্রকল্প, স্ট্যাটাস সহ ড্যাশবোর্ড
-  meetings/             ← YYYY-MM-DD শিরোনাম.md
-  decisions/            ← ADRs — NNN শিরোনাম.md
-  references/           ← ব্রিফিং, স্প্রেডশিট, সাপোর্ট ডক
-  Tasks {Client}.md     ← খোলা কাজের ট্র্যাকার
-
-products/{product}/     ← আপনার নিজস্ব পণ্য (যদি থাকে)
-operational/            ← অভ্যন্তরীণ কাজ, দল, কনফিগ
-personal/               ← ব্যক্তিগত প্রকল্প, লক্ষ্য, নোট
-shared/                 ← টেমপ্লেট, প্রম্পট, সংযুক্তি
-inbox/                  ← অনিশ্চিত আইটেম — process-inbox দিয়ে ট্রায়েজ
-archive/                ← বন্ধ আইটেম — এখানে সরানো, কখনও মুছে ফেলা হয় না
+AGENTS.md               ← vault-এর নির্দেশনা, যেকোনো এজেন্ট পড়ে
+CLAUDE.md               ← Claude-এর জন্য এক লাইনের ব্রিজ (@AGENTS.md)
+clients/{client}/       ← প্রতিটি ক্লায়েন্টের একটি ফোল্ডার
+  {Client}.md           ← ড্যাশবোর্ড: যোগাযোগ, প্রজেক্ট, অবস্থা (+ Bases ভিউ)
+  meetings/             ← YYYY-MM-DD ….md
+  decisions/            ← ADRs — NNN ….md
+  references/           ← সহায়ক নথি
+  Tasks {Client}.md     ← খোলা কাজ
+products/               ← আপনার প্রোডাক্ট (যদি থাকে)
+operational/            ← অভ্যন্তরীণ কাজ, সেটআপ
+personal/               ← ব্যক্তিগত প্রজেক্ট ও লক্ষ্য
+shared/                 ← টেমপ্লেট, Bases ভিউ (.base), সংযুক্তি
+inbox/                  ← গন্তব্যহীন জিনিস
+archive/                ← শেষ হওয়া জিনিস: এখানে সরানো হয়, কখনো মোছা হয় না
 ```
 
-আরও বিবরণ [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki)-তে।
+> 💡 **Obsidian-এ:** সব মিটিং টেবিল আকারে দেখতে `shared/bases/Meetings.base` খুলুন। কাজের `📅` তারিখগুলো ফিল্টার ও রিমাইন্ডার হিসেবে কাজ করাতে কমিউনিটি প্লাগইন **Tasks** ইনস্টল করুন।
+
+---
+
+<a id="upgrading"></a>
+## 1.2.x থেকে আপগ্রেড (CLAUDE.md → AGENTS.md)
+
+**কিছুই ভাঙবে না।** v1.3.0-এর আগে তৈরি vault তাদের নির্দেশনা `CLAUDE.md`-তে রাখে, এবং সব স্কিল সেটি পড়তে থাকে। Codex ও অন্যান্য এজেন্টও যাতে আপনার vault ব্যবহার করতে পারে, তার জন্য প্লাগইন আপডেট করুন এবং আবার বলুন **"আমার সেকেন্ড ব্রেইন সেট আপ করো"**। সেটআপ *প্রস্তাব দেয়* (কখনো জোর করে না) আপনার `CLAUDE.md` একটি নতুন `AGENTS.md`-তে কপি করার, `CLAUDE.md`-কে `@AGENTS.md` ব্রিজ হিসেবে রাখার এবং `archive/CLAUDE.pre-1.3.0.md`-এ একটি ব্যাকআপ রাখার।
 
 ---
 
 ## গোপনীয়তা
 
-সবকিছু আপনার কম্পিউটারে থাকে। Mind++ কোথাও আপনার ডেটা পাঠায় না। একমাত্র বাহ্যিক পরিষেবাগুলি জড়িত যা আপনি স্পষ্টভাবে Claude-এ সংযুক্ত করেন (উদাহরণস্বরূপ, মিটিং পাইপলাইনের জন্য Gmail, দৈনিক ব্রিফের জন্য Google Calendar) — এবং সেগুলি অপ্ট-ইন।
-
-যদি আপনি Obsidian Git বা একটি ক্লাউড-সিঙ্ক করা ফোল্ডার (Drive, OneDrive, Dropbox, iCloud) ব্যবহার করেন, আপনার নোটগুলি সেই পরিষেবাতে প্রতিলিপি হয় — কিন্তু আপনি এটি বেছে নিয়েছেন এবং আপনি এটি নিয়ন্ত্রণ করেন।
-
-আপনার ইউজার প্রোফাইল এবং স্মৃতি ভল্টের ভেতরে একটি লুকানো `.auto-memory/` ফোল্ডারে স্থানীয়ভাবে বাস করে।
+সবকিছু আপনার কম্পিউটারে থাকে। Mind++ আপনার ডেটা কোথাও পাঠায় না। শুধু আপনার বেছে নেওয়া মডেল প্রোভাইডার এবং আপনার চালু করা কানেক্টর (যেমন Gmail বা Google Calendar) জড়িত থাকে, আর সেগুলো ঐচ্ছিক। আপনার প্রোফাইল vault-এর লুকানো ফোল্ডার `.auto-memory/`-এ থাকে।
 
 ---
 
-## প্রায়শই জিজ্ঞাসিত প্রশ্ন
+## প্রায়শ জিজ্ঞাসিত প্রশ্ন
 
-সংক্ষিপ্ত তালিকা — সম্পূর্ণ FAQ [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/FAQ)-তে।
+**এটি কি Codex/ChatGPT-এ চলে, নাকি শুধু Claude-এ?** দুটোতেই, এবং Cursor, Copilot, Gemini CLI ও অন্যান্য `AGENTS.md`-সামঞ্জস্যপূর্ণ এজেন্টেও।
 
-**আমাকে কি Markdown জানতে হবে?** না। Claude আপনার জন্য Markdown লিখবে। আপনি স্বাভাবিক ভাষায় কথা বলেন।
+**এটি কি বিনামূল্যে?** হ্যাঁ, MIT লাইসেন্স। আপনি শুধু যে AI এজেন্ট আগে থেকে ব্যবহার করছেন তার জন্য টাকা দেন।
 
-**আমি কি Obsidian ছাড়া ব্যবহার করতে পারি?** হ্যাঁ — প্লাগইনের শুধু ফোল্ডার দরকার। Obsidian দৃঢ়ভাবে প্রস্তাবিত কারণ গ্রাফ ভিউ এবং ব্যাকলিঙ্ক ভল্টকে নেভিগেবল করে, কিন্তু প্রযুক্তিগতভাবে আপনি যে কোনও এডিটরে ফাইল খুলতে পারেন।
+**Markdown জানা কি দরকার?** না। এজেন্ট আপনার হয়ে লেখে।
 
-**আমি কি ইংরেজি ছাড়া অন্য ভাষায় ব্যবহার করতে পারি?** হ্যাঁ। সেটআপের সময় (বা যে কোনও সময়) Claude-কে আপনার পছন্দের ভাষা বলুন, এবং সে সেই ভাষায় নোট, ব্রিফ এবং পর্যালোচনা লিখবে। প্লাগইনের ফোল্ডার কাঠামো ডিজাইন অনুসারে ইংরেজি নাম ব্যবহার করে (পোর্টেবিলিটির জন্য), কিন্তু আপনার বিষয়বস্তু আপনার ভাষায়।
+**Obsidian ছাড়া কি চলবে?** হ্যাঁ, শুধু ফোল্ডারটাই লাগে, তবে Obsidian জোরালোভাবে সুপারিশকৃত।
 
-**যদি আমার ইতিমধ্যে Obsidian-এ নোট থাকে?** Mind++-কে আপনার বিদ্যমান ভল্টে নির্দেশ করুন। সেটআপ বিদ্যমান ফাইলগুলি সনাক্ত করে এবং একত্রিত করে, ওভাররাইট করে না।
+**এটি কি বাংলায় কাজ করে?** হ্যাঁ। সেটআপে আপনার ভাষা জানান, এজেন্ট সেই ভাষায় লিখবে। বহনযোগ্যতার জন্য ফোল্ডারের নাম ইংরেজিতে থাকে।
 
-**আমি কীভাবে মোবাইলে আমার নোট অ্যাক্সেস করব?** Obsidian Git ব্যবহার করুন (একটি ব্যক্তিগত GitHub রিপোতে সিঙ্ক করে যা আপনি Obsidian মোবাইল অ্যাপের মাধ্যমে অ্যাক্সেস করেন), অথবা আপনার ভল্টকে একটি ক্লাউড ফোল্ডারে (Drive / OneDrive / Dropbox / iCloud) রাখুন এবং আপনার ফোনে খুলুন।
+**আমি আগে থেকেই Claude-এ Mind++ ব্যবহার করি। আপডেটে কি আমার vault ভেঙে যাবে?** না। দেখুন [1.2.x থেকে আপগ্রেড](#upgrading)।
 
----
-
-## ক্রেডিট
-
-**সহ-রচিত** [Felipe Venturini](https://github.com/felipe-venturini) এবং [sioux1to1](https://github.com/sioux1to1) দ্বারা।
-
-Anthropic-এর [Claude](https://claude.ai) দিয়ে নির্মিত। Powered by [Claude](https://claude.ai/download) এবং [Obsidian](https://obsidian.md) কমিউনিটি দ্বারা অনুপ্রাণিত।
+আরও প্রশ্ন [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/FAQ)-তে।
 
 ---
 
-## অবদান
+## কৃতজ্ঞতা
 
-Mind++ MIT লাইসেন্সের অধীনে ওপেন সোর্স। অবদান স্বাগত।
+**সহ-লেখক:** [Felipe Venturini](https://github.com/felipe-venturini) ও [sioux1to1](https://github.com/sioux1to1)। [Obsidian](https://obsidian.md) কমিউনিটি থেকে অনুপ্রাণিত এবং উন্মুক্ত মানের ওপর তৈরি: [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) ও [Agent Plugins](https://agent-plugins.org)।
 
-- **বাগ রিপোর্ট এবং ফিচার অনুরোধ** → [একটি issue খুলুন](https://github.com/felipe-venturini/mind-plus-plus/issues)
-- **কোড অবদান** → [CONTRIBUTING.md](CONTRIBUTING.md) দেখুন
-- **অনুবাদ** → একটি `README.{ভাষা}.md` ফাইল যোগ করুন এবং একটি PR খুলুন
-- **নতুন স্কিল** → `skills/*/SKILL.md`-এ ফর্ম্যাট অনুসরণ করুন এবং একটি PR খুলুন
+---
+
+## রোডম্যাপ
+
+- ডেমো ভিডিও এবং Obsidian-এ vault-এর স্ক্রিনশট
+- BI বিশেষজ্ঞদের জন্য লাইভ ডেটা (`~~analytics` কানেক্টর)
+- আরও বিশেষজ্ঞ ক্ষেত্র ও অনুবাদ: [একটি প্রস্তাব করুন](https://github.com/felipe-venturini/mind-plus-plus/issues/new/choose)
+
+কী রিলিজ হয়েছে তা দেখতে [খোলা issue](https://github.com/felipe-venturini/mind-plus-plus/issues) ও [CHANGELOG](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CHANGELOG.md) দেখুন।
+
+---
+
+## অবদান রাখুন
+
+Mind++ ওপেন সোর্স (MIT)। বাগ ও আইডিয়া → [issue খুলুন](https://github.com/felipe-venturini/mind-plus-plus/issues)। কোড → [CONTRIBUTING.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CONTRIBUTING.md)। Mind++ কাজে লাগলে GitHub-এ একটি ⭐ অন্যদের এটি খুঁজে পেতে সাহায্য করে।
+
+<a href="https://github.com/felipe-venturini/mind-plus-plus/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/mind-plus-plus" alt="Contributors"></a>
+
+[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/mind-plus-plus&type=Date)](https://star-history.com/#felipe-venturini/mind-plus-plus&Date)
 
 ---
 
 ## লাইসেন্স
 
-MIT — ব্যবহার, পরিবর্তন, বিতরণ এবং বাণিজ্যিকীকরণের জন্য বিনামূল্যে। [LICENSE](LICENSE) দেখুন।
+MIT: ব্যবহার, পরিবর্তন, বিতরণ ও বাণিজ্যিক ব্যবহারের জন্য মুক্ত। দেখুন [LICENSE](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE)।

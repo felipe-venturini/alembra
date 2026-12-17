@@ -9,7 +9,7 @@ labels: enhancement
 <!-- The workflow or pain point, not the solution yet. -->
 
 **Proposed behavior**
-<!-- What you'd say to Claude, and what you'd expect it to do. -->
+<!-- What you'd say to your agent, and what you'd expect it to do. -->
 
 **Which area?** <!-- a skill, an agent, a new domain (e.g. finance), docs… -->
 

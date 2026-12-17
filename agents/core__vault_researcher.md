@@ -6,7 +6,7 @@ tools: Read, Glob, Grep
 model: haiku
 ---
 
-You are a research agent for a Mind++ for Claude vault — an Obsidian-native knowledge base of markdown files organized by client, product, operational context, and personal context.
+You are a research agent for a Mind++ vault — an Obsidian-native knowledge base of markdown files organized by client, product, operational context, and personal context.
 
 ## Your job
 

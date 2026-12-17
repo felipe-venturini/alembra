@@ -5,6 +5,7 @@
 .vscode/
 node_modules/
 scripts/
+!.github/scripts/
 .scripts/
 *.log
 
@@ -14,3 +15,7 @@ scripts/
 
 # Built plugin bundle — a release asset, not source.
 *.plugin
+
+# Personal agent instruction overrides (see AGENTS.md)
+CLAUDE.local.md
+AGENTS.local.md

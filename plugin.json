@@ -1,0 +1,54 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mind-plus-plus",
+  "version": "1.3.0",
+  "description": "Your AI second brain for Obsidian — captures meetings, tracks commitments, delivers daily briefs, and keeps a living Markdown knowledge base. Works with Claude Code, Codex, and any AGENTS.md-compatible agent.",
+  "author": {
+    "name": "Felipe Venturini",
+    "url": "https://github.com/felipe-venturini"
+  },
+  "homepage": "https://felipe-venturini.github.io/mind-plus-plus/",
+  "repository": "https://github.com/felipe-venturini/mind-plus-plus",
+  "license": "MIT",
+  "keywords": [
+    "second-brain",
+    "obsidian",
+    "pkm",
+    "knowledge-management",
+    "personal-knowledge-management",
+    "ai-agent",
+    "agents-md",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "meeting-notes",
+    "productivity",
+    "tasks",
+    "zettelkasten"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup-mind-plus-plus/SKILL.md",
+      "interface": {
+        "displayName": "Mind++",
+        "shortDescription": "AI second brain for Obsidian: meetings, tasks, daily briefs, decisions.",
+        "longDescription": "Mind++ turns your coding agent into a proactive knowledge partner. It captures meetings into structured notes with action items, tracks commitments per client and project, delivers a morning brief and a weekly review, records decisions as ADRs, and routes business questions to 68 read-only domain specialists — all stored as plain Markdown in an Obsidian vault you own.",
+        "developerName": "Felipe Venturini",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://felipe-venturini.github.io/mind-plus-plus/",
+        "defaultPrompt": [
+          "Set up my second brain",
+          "Give me my daily brief",
+          "I just had a meeting with ACME — here are my notes"
+        ],
+        "brandColor": "#7C3AED",
+        "logo": "./.claude-plugin/icon.png",
+        "composerIcon": "./.claude-plugin/icon.png"
+      }
+    }
+  }
+}

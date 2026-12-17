@@ -1,13 +1,13 @@
 {
   "name": "felipe-venturini",
-  "description": "Felipe Venturini's plugin catalog — home of Mind++, your second brain powered by Claude",
+  "description": "Felipe Venturini's plugin catalog — home of Mind++, the AI second brain for Obsidian (Claude Code, Codex, and any AGENTS.md-compatible agent)",
   "owner": {
     "name": "Felipe Venturini"
   },
   "plugins": [
     {
       "name": "mind-plus-plus",
-      "description": "Your second brain powered by Claude — captures meetings, tracks commitments, delivers daily briefs, and maintains a living knowledge base for your professional and personal life.",
+      "description": "Your AI second brain for Obsidian — captures meetings, tracks commitments, delivers daily briefs, and keeps a living Markdown knowledge base. Works with Claude Code, Codex, and any AGENTS.md-compatible agent.",
       "source": "./"
     }
   ]

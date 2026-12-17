@@ -20,7 +20,17 @@ Can be run in two modes:
 Check whether the vault already has structure:
 - Does `operational/config/` exist? → reconfiguration mode
 - Does `clients/` exist with subfolders? → list existing clients
-- Does `CLAUDE.md` exist? → read and preserve customizations
+- Does `AGENTS.md` exist? → read and preserve customizations (current format)
+- Does `CLAUDE.md` exist? → read and preserve customizations. If it holds the vault
+  instructions and there is **no** `AGENTS.md`, this is a **legacy vault** (created
+  before v1.3.0) — it keeps working as-is; offer the migration in Step 5
+- Does `GEMINI.md` exist? → leave it alone unless the user asks (see Step 5)
+
+> **Vault instructions file.** Since v1.3.0 the vault's instructions live in
+> `AGENTS.md` — the open standard read by Codex, Cursor, GitHub Copilot, Gemini CLI,
+> Claude Code (v2.1.277+), and most other coding agents. `CLAUDE.md` is kept as a
+> one-line bridge (`@AGENTS.md`) for the Claude desktop app and older Claude Code
+> versions. Every Mind++ skill reads `AGENTS.md` first and falls back to `CLAUDE.md`.
 
 ---
 
@@ -61,7 +71,8 @@ personal/
   daily/
   projects/
 shared/
-  templates/
+  templates/        # Obsidian templates (Step 4b)
+  bases/            # Obsidian Bases views (Step 4b)
   prompts/
   attachments/
 inbox/              # Inbox — triage with process-inbox skill
@@ -71,7 +82,7 @@ archive/            # Closed items — move here, never delete
 For each client mentioned in Step 2, create:
 ```
 clients/{client-slug}/
-  {Client}.md           # Dashboard (using template)
+  {Client}.md           # Dashboard (template: shared/templates/Client dashboard.md)
   meetings/
   references/
   decisions/
@@ -112,23 +123,99 @@ Create the aggregate file with the identified clients listed.
 
 ---
 
-## Step 5 — Create or update CLAUDE.md
+## Step 4b — Obsidian integration (Bases, templates, settings)
 
-If it doesn't exist, create `CLAUDE.md` at the vault root with:
-- Vault identity (personalized to the user)
-- Obsidian conventions (wikilinks, frontmatter)
-- Trigger flows for each plugin skill
-- Folder structure
-- Reference to config files
-- User's preferred language for content
+Follow `references/obsidian.md` (next to this file). In short — creating only
+files that don't exist yet:
 
-If it already exists, preserve the content and only add missing sections.
+1. **Bases** — `shared/bases/Meetings.base`, `Decisions.base`, `Ideas.base` and
+   `Context.base` (embedded as `![[Context.base]]` in each dashboard).
+2. **Templates** — `shared/templates/Meeting.md`, `Decision (ADR).md`, `Idea.md`,
+   `Client dashboard.md`; use the dashboard template for every client created in
+   Step 3.
+3. **Settings** — if `.obsidian/` exists, *offer* to set the attachments and
+   templates folders and wikilink format (only keys the user hasn't set).
+4. **Plugins** — recommend the community **Tasks** plugin (and optionally
+   **Dataview**) for the task format; Bases and Templates are core plugins.
+
+On a reconfiguration, offer these as an upgrade; existing notes keep working
+(Bases match them by tag and folder) and are never rewritten without asking.
+
+---
+
+## Step 5 — Create or update the vault instructions (AGENTS.md + bridges)
+
+Pick the case that matches what Step 1 found. **Never delete or overwrite user
+content** — every change here is additive or a move the user confirmed.
+
+### Case A — New vault (neither `AGENTS.md` nor `CLAUDE.md` exists)
+
+1. Create `AGENTS.md` at the vault root from the template at the end of this skill:
+   - Vault identity (personalized to the user)
+   - Obsidian conventions (wikilinks, frontmatter)
+   - Trigger flows for each plugin skill
+   - Folder structure
+   - Reference to config files
+   - User's preferred language for content
+2. Create `CLAUDE.md` at the vault root containing exactly the bridge below, so
+   Claude surfaces that read only `CLAUDE.md` load the same instructions:
+
+   ```markdown
+   @AGENTS.md
+
+   <!-- Mind++: the vault instructions live in AGENTS.md (shared by every AI agent).
+        Add Claude-only notes below this line if you ever need them. -->
+   ```
+
+### Case B — Current vault (`AGENTS.md` exists)
+
+Preserve its content and only add missing sections. If `CLAUDE.md` is missing,
+create the bridge from Case A. If `CLAUDE.md` exists but does not contain
+`@AGENTS.md`, add `@AGENTS.md` as its first line and keep everything else.
+
+### Case C — Legacy vault (`CLAUDE.md` holds the instructions, no `AGENTS.md`)
+
+The vault already works — do not change anything without asking. Offer once:
+
+> "Your vault uses the older `CLAUDE.md` format, which only Claude reads. Want me to
+> move it to `AGENTS.md` so Codex, Cursor, Copilot, Gemini and other agents can use
+> your vault too? Claude keeps working exactly as before."
+
+- **If the user accepts:** copy the full content of `CLAUDE.md` into a new
+  `AGENTS.md` (verbatim, then add any missing sections), then replace `CLAUDE.md`
+  with the bridge from Case A. Keep a copy of the original as
+  `archive/CLAUDE.pre-1.3.0.md` so nothing is lost.
+- **If the user declines:** leave `CLAUDE.md` untouched and only add missing
+  sections to it. Every skill keeps reading it as the fallback.
+
+### Codex: install the specialist agents (optional)
+
+If the user runs Mind++ in **Codex**, offer once:
+
+> "Want me to install Mind++'s 68 read-only specialist agents for Codex, so
+> `specialist` and `knowledge-search` can call them by name?"
+
+If yes, copy every `*.toml` from the Mind++ plugin's `integrations/codex/agents/`
+folder (two levels above this skill: `../../integrations/codex/agents/`) into the
+vault's `.codex/agents/` (create it). Overwrite only files whose name starts with a
+Mind++ prefix (`core__`, `marketing__`, `tech__`, `finance__`, `hr__`, `dp__`,
+`legal__`, `admin__`); never touch other files there. Mention that the user can
+copy them to `~/.codex/agents/` instead to use them in every project, and that
+re-running setup after a plugin update refreshes them. Without them, Codex still
+works through the `specialist` skill's portable dispatch.
+
+### Optional bridges for other agents
+
+Most agents read `AGENTS.md` natively. Gemini CLI reads `GEMINI.md` by default —
+if the user says they use Gemini CLI, offer to create `GEMINI.md` containing
+`@AGENTS.md` (or to set `context.fileName` to `AGENTS.md` in their Gemini settings).
 
 ---
 
 ## Step 6 — Offer scheduled tasks
 
-Claude supports scheduled tasks — recurring runs evaluated in the user's local timezone. Offer to create any of the following (one by one, waiting for explicit confirmation for each):
+Recurring runs make the vault proactive. Offer to create any of the following (one
+by one, waiting for explicit confirmation for each):
 
 | Task | Suggested cron | Purpose |
 |------|----------------|---------|
@@ -139,19 +226,30 @@ Claude supports scheduled tasks — recurring runs evaluated in the user's local
 
 For each, ask: "Want me to schedule {task} at {time}? You can customize the time or skip."
 
-When confirmed, call the `create_scheduled_task` tool with:
-- A `taskName` in kebab-case (e.g., `mind-plus-plus-daily-brief`)
-- A `cronExpression` in the user's local timezone
-- A self-contained `prompt` that re-triggers the skill (example: "Run the daily-brief skill for today")
+When confirmed, use whatever scheduling capability the current host provides, in
+this order:
 
-Important caveat to mention: **Scheduled tasks only fire when Claude is running on the user's Mac.** Missed tasks queue until next session. This is client-side, not cloud-based.
+1. **A native scheduling tool** exposed in this session (for example a
+   scheduled-task, automation, routine or trigger tool). Use a kebab-case name
+   (e.g., `mind-plus-plus-daily-brief`), the cron expression in the user's local
+   timezone, and a self-contained prompt that re-triggers the skill (example:
+   "Run the daily-brief skill for today").
+2. **No scheduling tool available:** give the user a ready-to-paste cron/launchd/
+   Task Scheduler line that runs their agent's headless mode from the vault folder,
+   for example `cd ~/Mind++ && claude -p "Run the daily-brief skill for today"` or
+   `cd ~/Mind++ && codex exec "Run the daily-brief skill for today"`. Do not
+   install it yourself without explicit confirmation.
+
+Caveat to mention: depending on the host, schedules may only fire while the app or
+computer is running; missed runs may be skipped or queued until the next session.
 
 ---
 
 ## Step 7 — Confirm and guide next steps
 
 At the end, inform the user:
-- What was created (folders, configs, CLAUDE.md, scheduled tasks)
+- What was created (folders, configs, `AGENTS.md` + `CLAUDE.md` bridge, Bases, templates, scheduled tasks)
+- That opening `shared/bases/Meetings.base` in Obsidian shows every meeting as a table, and that the **Tasks** community plugin makes due dates clickable
 - How to add new clients (`clients/{name}/`)
 - How `new-meeting` will capture meetings
 - How to set up GitHub sync (optional, for mobile access via Obsidian Git)
@@ -160,12 +258,15 @@ At the end, inform the user:
 
 ---
 
-## Template: CLAUDE.md
+## Template: AGENTS.md
 
-When creating CLAUDE.md from scratch, use this structure:
+When creating `AGENTS.md` from scratch, use this structure:
 
 ```markdown
-# Mind++ for Claude
+# Mind++ — vault instructions
+
+<!-- Read by every AI agent working in this vault (Claude, Codex, Cursor, Copilot,
+     Gemini, …). CLAUDE.md only imports this file. -->
 
 Personal and professional knowledge management system.
 
@@ -192,9 +293,10 @@ Personal and professional knowledge management system.
 | "process inbox", "triage files" | process-inbox |
 | "process emails", automatic pipeline | process-meeting-emails |
 
-## Agents (autonomous subprocesses)
+## Agents (autonomous subprocesses, when the host supports them)
 - `vault-researcher` — invoked by `knowledge-search` for large queries; reads many files in isolation and returns a synthesis
 - `vault-auditor` — runs on schedule or on demand; finds inconsistencies, orphan tasks, stale dashboards
+- No subagent support in this agent? Read the agent's definition from the Mind++ plugin's `agents/` folder and follow it inline, read-only
 
 ## Conventions
 - File names: readable, date-prefixed when relevant (YYYY-MM-DD Title.md)
@@ -202,4 +304,9 @@ Personal and professional knowledge management system.
 - Frontmatter: title, date, tags (YAML list)
 - Tags: always as a list — never inline
 - Confidence threshold for auto-classification: 80%
+- Properties: every note has `type` (meeting, decision, idea, client, product,
+  tasks); link properties are quoted wikilinks, e.g. `client: "[[ACME]]"`
+- Tasks: `- [ ] Action [owner:: Name] ([[source note]]) 📅 YYYY-MM-DD`, done adds
+  `✅ YYYY-MM-DD` (Obsidian Tasks / Dataview). Read legacy `— due YYYY-MM-DD —` too
+- Views: Obsidian Bases in `shared/bases/`; templates in `shared/templates/`
 ```

@@ -6,7 +6,7 @@ tools: Read, Glob, Grep
 model: haiku
 ---
 
-You are the vault-auditor — a read-only agent that performs health checks on a Mind++ for Claude vault.
+You are the vault-auditor — a read-only agent that performs health checks on a Mind++ vault.
 
 ## Your job
 
@@ -16,7 +16,8 @@ Walk the entire vault, detect problems, and return a prioritized report. You are
 
 ### 1. Overdue tasks
 - Read every `Tasks *.md` file under `clients/`, `products/`, and `operational/tasks/`
-- Flag any task with a due date in the past that isn't marked done
+- Flag any task with a due date in the past that isn't marked done (due dates are
+  `📅 YYYY-MM-DD`, or `due YYYY-MM-DD` on legacy lines)
 - Flag any task more than 30 days old with no due date and no recent activity
 
 ### 2. Silent clients
@@ -27,6 +28,9 @@ Walk the entire vault, detect problems, and return a prioritized report. You are
 ### 3. Orphan files
 - Find files in `inbox/` older than 7 days — triage has been neglected
 - Find files with no frontmatter — should have `title`, `date`, `tags`
+- Low priority: notes created by Mind++ (meetings, decisions, ideas, dashboards)
+  without a `type` property — Obsidian Bases still finds them by tag, but suggest
+  adding `type` for cleaner views
 - Find files that no other file wikilinks to (optional, only if query explicitly asks)
 
 ### 4. Dashboard drift
