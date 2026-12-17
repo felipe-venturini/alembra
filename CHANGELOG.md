@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Releases are automatic: merging a version bump into `main` creates the tag and the GitHub release with the `.plugin` bundle. No manual tag push needed.
+
 ## [1.3.0] - 2026-12-17
 
 Mind++ now works with any AI agent — Claude (desktop and Claude Code), OpenAI
