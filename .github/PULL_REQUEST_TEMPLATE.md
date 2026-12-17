@@ -19,3 +19,5 @@
 - [ ] `name:` frontmatter is set and unchanged for existing skills/agents (renaming breaks references)
 - [ ] `CHANGELOG.md` updated under `[Unreleased]` (for user-facing changes)
 - [ ] Docs/README updated if behavior or structure changed
+- [ ] Works without host-specific tools (or names them only as examples, with a fallback) — see `AGENTS.md`
+- [ ] `python3 .github/scripts/validate.py` passes

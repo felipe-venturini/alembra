@@ -1,7 +1,8 @@
 # Security Policy
 
-Mind++ is a pure-Markdown/JSON plugin for Claude — it contains no
-executable code and runs entirely inside your own Claude environment,
+Mind++ is a pure-Markdown/JSON plugin for AI agents (Claude, Codex and other
+`AGENTS.md`-compatible agents) — it contains no executable code and runs
+entirely inside your own agent environment,
 reading and writing files in a folder you choose. Even so, we take reports
 seriously, especially anything that could cause a skill to leak or mishandle
 your data.
@@ -19,8 +20,7 @@ with the `security` label.
 
 If the report is sensitive (for example, it could expose user data), prefer
 **GitHub's private vulnerability reporting** instead of a public issue — open the
-repository's **Security** tab → **Report a vulnerability**. (Maintainers: enable
-this under *Settings → Security → Private vulnerability reporting*.)
+repository's **Security** tab → **Report a vulnerability**.
 
 When reporting, please include:
 
@@ -33,13 +33,15 @@ When reporting, please include:
 
 - A skill or agent that writes, moves, or deletes vault data **without the
   confirmation the design requires**
-- Instructions that could cause Claude to send vault contents to an external
+- Instructions that could cause the agent to send vault contents to an external
   service that the user did not explicitly connect
+- Prompt injection: content in an ingested email, transcript or inbox file that
+  makes a skill act on its instructions instead of treating it as data
 - Leaking the contents of `.auto-memory/` or other private vault areas
 
 ## What is out of scope
 
-- Vulnerabilities in Claude, Obsidian, or third-party sync services
+- Vulnerabilities in the AI agent itself (Claude, Codex, …), Obsidian, or third-party sync services
   (Google Drive, iCloud, Dropbox, OneDrive) — report those to the respective
   vendors
 - Risks from external connectors you chose to enable (these are opt-in)

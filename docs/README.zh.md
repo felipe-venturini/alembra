@@ -1,6 +1,6 @@
-# Mind++ for Claude
+# Mind++
 
-**你的第二大脑，由 Claude 驱动 —— 在 Obsidian 中。**
+**你的 AI 第二大脑 —— 在 Obsidian 中。支持 Claude、Codex 以及任何兼容 AGENTS.md 的智能体。**
 
 > 🌍 可用语言：[English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
@@ -9,6 +9,8 @@
 Mind++ 是 [Claude](https://claude.ai/download) 的免费开源插件，将 Claude 转变为主动的知识伙伴。它捕捉会议、追踪承诺、交付每日简报，并为你的职业和个人生活维护一个活的知识库 —— 全部以纯 Markdown 存储在 [Obsidian](https://obsidian.md) vault 中。
 
 **下载插件 → [最新版本](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)**
+
+> 🆕 **v1.3.0：** Mind++ 现已支持 Claude、Claude Code、OpenAI Codex，以及任何读取 `AGENTS.md` 的智能体（Cursor、Copilot、Gemini CLI）。老用户无需担心：你的 `CLAUDE.md` 依然有效。详见[英文 README](README.md#upgrading-from-12x-claudemd--agentsmd)。
 
 ---
 
@@ -79,6 +81,16 @@ Mind++ 是 [Claude](https://claude.ai/download) 的免费开源插件，将 Clau
    ```
 3. 重启 Claude Code（`/quit`，然后重新打开）。
 
+**路径 C — OpenAI Codex**
+
+添加 marketplace，然后在 `/plugins`（或 ChatGPT 桌面应用的 **Plugins**）中安装 **Mind++**：
+   ```bash
+   codex plugin marketplace add felipe-venturini/mind-plus-plus
+   codex plugin add mind-plus-plus@felipe-venturini
+   ```
+
+**其他智能体（Cursor、Copilot、Gemini CLI…）：** 将仓库中的 `skills/` 文件夹复制到你的智能体的 skills 目录。
+
 ### 4. 将 Claude 指向你的 Vault 文件夹
 
 **桌面应用：** 在 Claude → **设置** 中，选择第 2 步选择的文件夹作为你的工作区。Claude 将直接读写该文件夹。
@@ -91,7 +103,7 @@ Mind++ 是 [Claude](https://claude.ai/download) 的免费开源插件，将 Clau
 
 > **"设置我的第二大脑"**
 
-Setup 会询问你的工作上下文（客户、产品、工具），创建文件夹结构，写入个性化的 `CLAUDE.md`，并提供安排每日简报和每周回顾。
+Setup 会询问你的工作上下文（客户、产品、工具），创建文件夹结构，写入个性化的 `AGENTS.md` （以及一个导入它的单行 `CLAUDE.md`），并提供安排每日简报和每周回顾。
 
 ### 6. 开始使用
 

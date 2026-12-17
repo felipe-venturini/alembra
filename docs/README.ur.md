@@ -1,6 +1,6 @@
-# Mind++ for Claude
+# Mind++
 
-**آپ کا دوسرا دماغ، Claude سے چلنے والا — Obsidian کے اندر۔**
+**آپ کا AI دوسرا دماغ — Obsidian کے اندر۔ Claude، Codex اور کسی بھی AGENTS.md سے مطابقت رکھنے والے ایجنٹ کے ساتھ کام کرتا ہے۔**
 
 > 🌍 دستیاب زبانیں: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
@@ -9,6 +9,8 @@
 Mind++ [Claude](https://claude.ai/download) کے لیے ایک مفت، اوپن سورس پلگ ان ہے جو Claude کو ایک فعال علم کے ساتھی میں بدل دیتا ہے۔ یہ میٹنگز کو محفوظ کرتا ہے، وعدوں کی نگرانی کرتا ہے، روزانہ بریفنگ فراہم کرتا ہے، اور آپ کی پیشہ ورانہ اور ذاتی زندگی کے لیے ایک زندہ علمی بنیاد رکھتا ہے — یہ سب [Obsidian](https://obsidian.md) والٹ کے اندر سادہ Markdown کے طور پر محفوظ ہے۔
 
 **پلگ ان ڈاؤنلوڈ کریں → [تازہ ترین ریلیز](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)**
+
+> 🆕 **v1.3.0:** Mind++ اب Claude، Claude Code، OpenAI Codex اور `AGENTS.md` پڑھنے والے کسی بھی ایجنٹ (Cursor، Copilot، Gemini CLI) کے ساتھ کام کرتا ہے۔ موجودہ صارفین: کچھ نہیں ٹوٹے گا، آپ کی `CLAUDE.md` کام کرتی رہے گی۔ تفصیلات [انگریزی README](README.md#upgrading-from-12x-claudemd--agentsmd) میں۔
 
 ---
 
@@ -79,6 +81,16 @@ Mind++ [Claude](https://claude.ai/download) کے لیے ایک مفت، اوپن
    ```
 3. Claude Code دوبارہ شروع کریں (`/quit`، پھر دوبارہ کھولیں)۔
 
+**راستہ C — OpenAI Codex**
+
+marketplace شامل کریں، پھر `/plugins` (یا ChatGPT ڈیسک ٹاپ ایپ میں **Plugins**) سے **Mind++** انسٹال کریں:
+   ```bash
+   codex plugin marketplace add felipe-venturini/mind-plus-plus
+   codex plugin add mind-plus-plus@felipe-venturini
+   ```
+
+**دوسرے ایجنٹس (Cursor، Copilot، Gemini CLI…):** ریپوزٹری کا `skills/` فولڈر اپنے ایجنٹ کے skills فولڈر میں کاپی کریں۔
+
 ### ۴. Claude کو اپنے vault فولڈر کی طرف رہنمائی کریں
 
 **ڈیسک ٹاپ ایپ:** Claude → **Settings** میں، مرحلہ ۲ میں منتخب کردہ فولڈر کو اپنا workspace منتخب کریں۔ Claude براہ راست اس میں پڑھے گا اور لکھے گا۔
@@ -91,7 +103,7 @@ Claude کو بتائیں:
 
 > **"میرا دوسرا دماغ سیٹ اپ کریں"**
 
-سیٹ اپ آپ کے کام کے سیاق و سباق کے بارے میں پوچھے گا (کلائنٹس، پروڈکٹس، اوزار)، فولڈر ڈھانچہ بنائے گا، ایک ذاتی نوعیت کا `CLAUDE.md` لکھے گا، اور روزانہ بریف اور ہفتہ وار جائزہ شیڈول کرنے کی پیشکش کرے گا۔
+سیٹ اپ آپ کے کام کے سیاق و سباق کے بارے میں پوچھے گا (کلائنٹس، پروڈکٹس، اوزار)، فولڈر ڈھانچہ بنائے گا، ایک ذاتی نوعیت کا `AGENTS.md` (اور ایک سطر کی `CLAUDE.md` جو اسے import کرتی ہے) لکھے گا، اور روزانہ بریف اور ہفتہ وار جائزہ شیڈول کرنے کی پیشکش کرے گا۔
 
 ### 6. استعمال شروع کریں
 

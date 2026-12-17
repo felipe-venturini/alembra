@@ -1,14 +1,20 @@
-# Mind++ for Claude
+# Mind++ — segundo cérebro com IA para Obsidian (Claude Code, Codex e qualquer agente AGENTS.md)
 
-**Seu segundo cérebro, potencializado pelo Claude — dentro do Obsidian.**
+**Transforme seu agente de IA em um segundo cérebro proativo: atas de reunião, tarefas, briefs diários e decisões — tudo em Markdown puro, no seu próprio vault do Obsidian.**
+
+[![Última release](https://img.shields.io/github/v/release/felipe-venturini/mind-plus-plus?label=release)](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
+[![Licença: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE)
+[![Funciona com Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-code-cli)
+[![Funciona com Codex](https://img.shields.io/badge/Codex-plugin-10a37f)](#codex)
+[![AGENTS.md](https://img.shields.io/badge/AGENTS.md-compat%C3%ADvel-4f46e5)](https://agents.md)
 
 > 🌍 Disponível em: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
 > 📖 **Docs completas e guias** → [GitHub Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki) · 🌐 **Site** → [felipe-venturini.github.io/mind-plus-plus](https://felipe-venturini.github.io/mind-plus-plus)
 
-Mind++ é um plugin gratuito e open-source para o [Claude](https://claude.ai/download) que transforma o Claude em um parceiro de conhecimento proativo. Ele captura reuniões, rastreia compromissos, entrega briefings diários e mantém uma base de conhecimento viva para sua vida profissional e pessoal — tudo armazenado como Markdown simples dentro de um vault do [Obsidian](https://obsidian.md).
+**Mind++ é um plugin gratuito e open-source de segundo cérebro com IA para o Obsidian.** Funciona com o [Claude](https://claude.ai/download) (app desktop e Claude Code), com o [OpenAI Codex](https://developers.openai.com/codex) e com qualquer agente que leia [`AGENTS.md`](https://agents.md) e [Agent Skills](https://agentskills.io) — Cursor, GitHub Copilot, Gemini CLI e outros. Ele transforma reuniões em atas estruturadas, acompanha compromissos por cliente e projeto, entrega um brief matinal e uma revisão semanal, registra decisões como ADRs e encaminha perguntas de negócio para 68 especialistas de domínio (somente leitura). Tudo fica em Markdown puro, em um vault do [Obsidian](https://obsidian.md) que é seu — sem banco de dados, sem lock-in e sem o plugin enviar seus dados para lugar nenhum.
 
-**Baixar o plugin → [release mais recente](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)**
+**Baixar → [release mais recente](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)** · **Instalar no → [Claude desktop](#app-desktop-do-claude) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [outros agentes](#cursor-copilot-gemini-cli-e-outros-agentes)**
 
 ---
 
@@ -16,22 +22,36 @@ Mind++ é um plugin gratuito e open-source para o [Claude](https://claude.ai/dow
 
 Se você nunca ouviu falar em Obsidian ou escreveu uma nota em Markdown, sem problema. Em um parágrafo:
 
-**Obsidian** é um app gratuito ([obsidian.md](https://obsidian.md)) que lê uma pasta de arquivos `.md` (Markdown, texto puro) no seu computador e mostra como um caderno bonito e interconectado. Como tudo é texto simples, **suas notas são suas para sempre** — sem lock-in de nuvem, sem assinatura paga, sem fornecedor que pode desaparecer. O Mind++ usa a estrutura do Obsidian como base porque é o formato mais durável e privado para conhecimento pessoal que existe hoje.
+**Obsidian** é um app gratuito ([obsidian.md](https://obsidian.md)) que lê uma pasta de arquivos `.md` (Markdown, texto puro) no seu computador e mostra como um caderno bonito e interconectado. Como tudo é texto simples, **suas notas são suas para sempre** — sem lock-in de nuvem, sem assinatura paga, sem fornecedor que pode desaparecer.
 
-**Claude** ([claude.ai/download](https://claude.ai/download) ou o CLI `claude`) consegue ler e escrever arquivos na sua máquina. Quando você instala o Mind++, o Claude aprende um jeito específico de organizar suas notas dentro dessa pasta — assim, quando você diz "tive uma reunião com o João", ele escreve a ata, extrai os próximos passos e atualiza sua lista de pendências automaticamente.
+**Um agente de IA** — o Claude ([claude.ai/download](https://claude.ai/download) ou o CLI `claude`), o Codex (app desktop do ChatGPT ou o CLI `codex`) ou outro agente — consegue ler e escrever arquivos na sua máquina. Quando você instala o Mind++, o agente aprende um jeito específico de organizar suas notas nessa pasta. Assim, quando você diz "tive uma reunião com o João", ele escreve a ata, extrai os próximos passos e atualiza sua lista de pendências automaticamente.
 
-**Você não precisa ser desenvolvedor.** Não precisa saber Git. Não precisa saber YAML. O Mind++ cuida da estrutura; você só conversa com o Claude.
+**Você não precisa ser desenvolvedor.** Não precisa saber Git nem YAML. O Mind++ cuida da estrutura; você só conversa com o seu agente.
 
 ---
 
 ## Por que Mind++?
 
-- **Sem lock-in** — seus dados são arquivos `.md` puros, legíveis em qualquer editor, em qualquer lugar
+- **Sem lock-in de dados** — seus dados são arquivos `.md` puros, legíveis em qualquer editor
+- **Sem lock-in de modelo** — o mesmo vault funciona com Claude, Codex e qualquer agente compatível com `AGENTS.md`; troque de ferramenta sem migrar notas
 - **Privacidade por padrão** — tudo fica na sua pasta, no seu computador
 - **Nativo no Obsidian** — graph view, backlinks, busca e tags funcionam de fábrica
-- **IA processa, humano confirma** — o Claude processa, você aprova antes de qualquer movimentação ou exclusão
-- **Proativo, não reativo** — traz à tona tarefas vencidas e clientes sem contato sem precisar perguntar
-- **Multilíngue** — o plugin funciona em qualquer idioma que você escreva; o Claude se adapta a você
+- **IA processa, humano confirma** — nada é movido ou apagado sem a sua aprovação
+- **Proativo, não reativo** — traz à tona tarefas vencidas e clientes sem contato sem você perguntar
+- **Multilíngue** — funciona no idioma em que você escreve
+
+---
+
+## Funciona com
+
+| Host | Como o Mind++ roda | Instalação |
+|------|--------------------|------------|
+| **App desktop do Claude** | Plugin (skills + 68 subagentes) | [arquivo `.plugin`](#app-desktop-do-claude) |
+| **Claude Code** (CLI, IDE, web) | Plugin via marketplace (skills + subagentes) | [`claude plugins install`](#claude-code-cli) |
+| **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Plugin via marketplace (skills; especialistas via despacho portátil) | [`codex plugin marketplace add`](#codex) |
+| **Cursor, GitHub Copilot, Gemini CLI e outros** | Agent Skills + `AGENTS.md` | [copiar `skills/`](#cursor-copilot-gemini-cli-e-outros-agentes) |
+
+O vault é configurado com um arquivo **`AGENTS.md`** — o padrão aberto que a maioria dos agentes lê — mais um `CLAUDE.md` de uma linha que o importa, para que todo produto Claude carregue as mesmas instruções.
 
 ---
 
@@ -39,118 +59,142 @@ Se você nunca ouviu falar em Obsidian ou escreveu uma nota em Markdown, sem pro
 
 > 👉 **Prefere um passo a passo detalhado?** → [Guia de Instalação no Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/Installation-Guide)
 
-### 1. Instale as três ferramentas
+### 1. Instale as ferramentas
 
 | Ferramenta | O que faz | Link |
 |------------|-----------|------|
-| **Claude** (obrigatório) | App desktop ou CLI — roda o plugin | [claude.ai/download](https://claude.ai/download) · [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code/overview) |
+| **Um agente de IA** (obrigatório) | Roda o plugin — escolha um | [Claude](https://claude.ai/download) · [Claude Code](https://code.claude.com/docs) · [Codex](https://developers.openai.com/codex) |
 | **Obsidian** (fortemente recomendado) | Navegador visual das suas notas | [obsidian.md](https://obsidian.md) |
-| **Sua opção de sync** (opcional) | Backup e acesso em qualquer lugar — escolha uma: [Obsidian Git](https://github.com/Vinzent03/obsidian-git), Google Drive, iCloud Drive, OneDrive ou Dropbox | veja [Sync Strategies](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) |
+| **Sua opção de sync** (opcional) | Backup e acesso em qualquer lugar — [Obsidian Git](https://github.com/Vinzent03/obsidian-git), Google Drive, iCloud Drive, OneDrive ou Dropbox | veja [Sync Strategies](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) |
 
 ### 2. Escolha onde o vault vai morar
 
-Escolha uma pasta no seu computador. É aí que toda nota, reunião e decisão será guardada.
-
 - **Mais simples** — crie uma pasta tipo `~/Documents/Mind++`
-- **Com backup automático na nuvem** — crie a pasta dentro de um local sincronizado: `~/Google Drive/Mind++`, `~/OneDrive/Mind++`, `~/Dropbox/Mind++` ou `~/Library/Mobile Documents/com~apple~CloudDocs/Mind++` (iCloud). O Obsidian e o Claude vão ler os mesmos arquivos, e o serviço de nuvem versiona e sincroniza para todos os seus dispositivos.
-- **Caminho para usuário avançado** — use o [plugin Obsidian Git](https://github.com/Vinzent03/obsidian-git) para versionar seu vault em um repo privado no GitHub (te dá histórico de commits, rollback e sync Android/iOS via o app mobile do Obsidian)
-
-> Veja a [página Sync Strategies no Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) para trade-offs e recomendação por perfil de uso.
+- **Com backup automático na nuvem** — crie a pasta dentro de um local sincronizado: `~/Google Drive/Mind++`, `~/OneDrive/Mind++`, `~/Dropbox/Mind++` ou `~/Library/Mobile Documents/com~apple~CloudDocs/Mind++` (iCloud)
+- **Usuário avançado** — use o [plugin Obsidian Git](https://github.com/Vinzent03/obsidian-git) para versionar o vault em um repo privado no GitHub (histórico, rollback e sync no celular pelo app do Obsidian)
 
 ### 3. Instale o plugin Mind++
 
-Escolha o caminho que corresponde a como você usa o Claude:
-
-**Opção A — App desktop do Claude** ([claude.ai/download](https://claude.ai/download))
+#### App desktop do Claude
 
 1. Baixe o arquivo [`mind-plus-plus.plugin`](https://github.com/felipe-venturini/mind-plus-plus/releases/latest) mais recente
 2. Abra o Claude → **Configurações** → **Plugins**
-3. Arraste o arquivo `.plugin` para o painel de plugins (ou clique em **Instalar a partir de arquivo**)
+3. Arraste o arquivo `.plugin` para o painel (ou clique em **Instalar a partir de arquivo**)
 
-**Opção B — Claude Code (CLI)**
+#### Claude Code (CLI)
 
-1. Adicione o marketplace do Mind++ uma vez:
-   ```bash
-   claude plugins marketplace add https://github.com/felipe-venturini/mind-plus-plus.git
-   ```
-2. Instale o plugin:
-   ```bash
-   claude plugins install mind-plus-plus@felipe-venturini
-   ```
-3. Reinicie o Claude Code (`/quit`, depois reabra).
+Dentro do Claude Code (v2.1.275+), em um passo:
 
-### 4. Aponte o Claude para a pasta do vault
+```
+/plugin install mind-plus-plus --marketplace felipe-venturini/mind-plus-plus
+```
 
-**App desktop:** No Claude → **Configurações**, selecione a pasta que você escolheu no passo 2 como seu workspace. O Claude vai ler e escrever diretamente nela.
+Ou pelo terminal:
 
-**Claude Code (CLI):** Abra uma sessão no terminal dentro da pasta do vault, ou inicie o Claude Code a partir dessa pasta. O Claude Code usa o diretório de trabalho atual como raiz do projeto.
+```bash
+claude plugins marketplace add https://github.com/felipe-venturini/mind-plus-plus.git
+claude plugins install mind-plus-plus@felipe-venturini
+```
+
+Reinicie o Claude Code (`/quit`, depois reabra).
+
+#### Codex
+
+```bash
+codex plugin marketplace add felipe-venturini/mind-plus-plus
+codex plugin add mind-plus-plus@felipe-venturini
+```
+
+Ou, depois de adicionar o marketplace, instale pelo `/plugins` no Codex CLI ou em **Plugins** no app desktop do ChatGPT. Chame as skills em linguagem natural ("configurar meu segundo cérebro") ou com uma menção `@mind-plus-plus`.
+
+#### Cursor, Copilot, Gemini CLI e outros agentes
+
+Qualquer agente compatível com [Agent Skills](https://agentskills.io) usa as skills do Mind++ diretamente:
+
+```bash
+git clone https://github.com/felipe-venturini/mind-plus-plus.git
+# copie (ou crie um symlink) das skills para a pasta de skills do seu agente, por exemplo:
+cp -R mind-plus-plus/skills/* ~/.agents/skills/
+```
+
+### 4. Aponte o agente para a pasta do vault
+
+- **Apps desktop (Claude, ChatGPT/Codex):** selecione a pasta do passo 2 como pasta de projeto/workspace.
+- **CLIs (`claude`, `codex`, …):** abra o agente de dentro da pasta do vault — ele usa o diretório atual como raiz do projeto.
 
 ### 5. Rode o setup
 
-Diga ao Claude:
+Diga ao seu agente:
 
 > **"configurar meu segundo cérebro"**
 
-O setup vai perguntar sobre seu contexto de trabalho (clientes, produtos, ferramentas), criar a estrutura de pastas, escrever um `CLAUDE.md` personalizado e oferecer agendar o daily brief e o weekly review.
+O setup pergunta sobre seu contexto (clientes, produtos, ferramentas), cria a estrutura de pastas, escreve um **`AGENTS.md`** personalizado (mais a ponte `CLAUDE.md`) e oferece agendar o daily brief e a weekly review.
 
 ### 6. Comece a usar
 
-- Diga **"brief"** toda manhã → o Claude mostra a agenda do dia, pendências vencidas e follow-ups
-- Diga **"tive uma reunião com X"** depois de qualquer call → o Claude escreve a ata e atualiza suas pendências
-- Diga **"weekly review"** toda sexta → o Claude consolida a semana
-
-É isso. Quanto mais você usa, mais o vault vira um verdadeiro segundo cérebro.
+- Diga **"brief"** toda manhã → agenda do dia, tarefas vencidas e follow-ups
+- Diga **"tive uma reunião com X"** depois de cada call → o agente escreve a ata e atualiza suas tarefas
+- Diga **"weekly review"** toda sexta → o agente consolida a semana
 
 ---
 
 ## O que vem dentro do plugin
 
-### 12 skills
+### 13 skills
+
+As skills seguem o formato aberto [Agent Skills](https://agentskills.io) (`skills/<nome>/SKILL.md`) e funcionam em todos os hosts acima.
 
 | Skill | O que faz | Exemplo de gatilho |
 |-------|-----------|--------------------|
-| `setup-mind-plus-plus` | Faz o bootstrap do vault do zero | "configurar meu segundo cérebro" |
+| `setup-mind-plus-plus` | Cria o vault do zero (ou atualiza um existente) | "configurar meu segundo cérebro" |
 | `user-profile` | Captura seu perfil profissional e pessoal | "atualizar meu perfil" |
-| `new-meeting` | Transforma transcrições ou notas em atas estruturadas com ações | "tive uma reunião com X" |
+| `new-meeting` | Transforma transcrições ou notas em atas com próximos passos | "tive uma reunião com X" |
 | `meeting-prep` | Briefing pré-reunião — últimas atas, tarefas abertas, pautas | "prep para reunião com X" |
-| `capture-idea` | Captura rápida de ideia com baixa fricção, auto-classificada | "anota isso: …" |
+| `capture-idea` | Captura rápida de ideia, auto-classificada | "anota isso: …" |
 | `new-decision` | Registra um ADR (Architecture Decision Record) no escopo certo | "registrar decisão" |
-| `knowledge-search` | Busca semântica no vault com síntese e links das fontes | "o que eu sei sobre X" |
+| `knowledge-search` | Busca no vault com síntese e links das fontes | "o que eu sei sobre X" |
 | `stakeholder-update` | Status report externo para cliente, produto ou projeto | "update do cliente X" |
-| `daily-brief` | Briefing matinal: agenda, tarefas vencidas, follow-ups | "brief" |
-| `weekly-review` | Consolidação de sexta: o que foi feito, o que está em risco, o que vem | "weekly review" |
-| `process-inbox` | Triagem de arquivos sem destino, propõe onde vai, espera confirmação | "processar inbox" |
-| `process-meeting-emails` | Pipeline automático: emails Gemini / Fireflies / Otter → notas estruturadas | "pipeline de reuniões" |
+| `daily-brief` | Brief matinal: agenda, tarefas vencidas, follow-ups | "brief" |
+| `weekly-review` | Consolidação de sexta: feito, em risco, próximo | "weekly review" |
+| `process-inbox` | Triagem de arquivos sem destino, com confirmação | "processar inbox" |
+| `process-meeting-emails` | Pipeline: emails do Gemini / Fireflies / Otter → atas estruturadas | "pipeline de reuniões" |
+| `specialist` | Encaminha o pedido ao juiz universal, que escolhe especialistas, arbitra os relatórios e propõe um entregável | "/specialist marketing …" |
 
-### 2 agents
+### 68 agentes
 
-Agents são subprocessos autônomos que rodam em contexto isolado e devolvem um resultado limpo.
+Agentes são subprocessos autônomos e somente leitura, que rodam isolados e devolvem um resultado limpo. No Claude Code eles rodam como subagentes nativos; em hosts sem subagentes nomeados (Codex, Cursor, …) as skills `specialist` e `knowledge-search` usam as mesmas definições via **despacho portátil** — como subagentes genéricos, ou inline quando o host não tem subagentes.
 
-| Agent | O que faz | Quando roda |
-|-------|-----------|-------------|
-| `vault-researcher` | Leitura profunda de vários arquivos sem sobrecarregar a conversa principal | Automaticamente, quando `knowledge-search` casa com >15 arquivos |
-| `vault-auditor` | Health check completo: tarefas vencidas, clientes silenciosos, arquivos órfãos, decisões antigas | Sob demanda ("audita meu vault") ou agendado semanalmente |
+| Agente | O que faz | Quando roda |
+|--------|-----------|-------------|
+| `vault-researcher` | Leitura profunda de muitos arquivos sem poluir a conversa | Quando `knowledge-search` encontra >15 arquivos |
+| `vault-auditor` | Health check: tarefas vencidas, clientes silenciosos, arquivos órfãos | Sob demanda ("audita meu vault") ou semanal |
+| `specialist-judge` | Árbitro universal: triagem, reconciliação e decisões sobre dúvidas | Via `specialist` |
+| `marketing-*` | BI, mídia, SEO, social, planejamento, atendimento, criação, produção, operações | `specialist marketing` |
+| `tech-*` | Engenharia (CTO, front/back, CRM, QA) e infraestrutura | `specialist tech` |
+| `finance-*` | Controladoria (CFO, controller) e operações (pagar, receber, tesouraria) | `specialist finance` |
+| `hr-*` | Pessoas: CHRO, business partner, recrutamento, treinamento, cultura | `specialist hr` |
+| `dp-*` | Departamento Pessoal: coordenação, folha, benefícios, assistente | `specialist dp` |
+| `legal-*` | Jurídico consultivo (geral, societário, trabalhista, PI) e compliance (DPO/LGPD) | `specialist legal` |
+| `admin-*` | Administrativo e facilities | `specialist admin` |
 
 ### Tarefas agendadas
 
-O Claude pode rodar qualquer skill em um schedule. O setup oferece criar:
+O setup oferece agendar estas tarefas usando o agendador do seu host (tarefas agendadas do Claude, automações do Codex, …) ou uma linha de cron pronta para o modo headless (`claude -p` / `codex exec`):
 
 | Tarefa | Horário padrão | Skill |
 |--------|----------------|-------|
 | Daily brief | 8:00, dias úteis | `daily-brief` |
 | Weekly review | 17:00, sexta | `weekly-review` |
 | Pipeline de emails | A cada 2 horas | `process-meeting-emails` |
-| Auditoria do vault | 9:00, segunda | agent `vault-auditor` |
-
-Você pode criar, editar ou remover schedules depois — é só pedir ao Claude.
+| Auditoria do vault | 9:00, segunda | agente `vault-auditor` |
 
 ---
 
 ## Como seu vault fica organizado
 
-Mind++ cria e mantém esta estrutura. Você não precisa decorar — o Claude sabe onde cada coisa vai.
-
 ```
+AGENTS.md               ← instruções do vault, lidas por qualquer agente de IA
+CLAUDE.md               ← ponte de uma linha (@AGENTS.md) para o Claude
 clients/{cliente}/      ← uma pasta por cliente
   {Cliente}.md          ← dashboard com contatos, projetos ativos, status
   meetings/             ← YYYY-MM-DD Título.md
@@ -166,15 +210,25 @@ inbox/                  ← itens sem destino — triagem com process-inbox
 archive/                ← itens encerrados — movidos para cá, nunca deletados
 ```
 
-Mais detalhes no [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki).
+---
+
+## Atualizando da 1.2.x (CLAUDE.md → AGENTS.md)
+
+**Nada quebra.** Vaults criados antes da v1.3.0 guardam as instruções no `CLAUDE.md`, e todas as skills continuam lendo esse arquivo como alternativa — o Claude segue funcionando exatamente como antes.
+
+Para que Codex, Cursor, Copilot e outros agentes também usem o seu vault, atualize o plugin e diga **"configurar meu segundo cérebro"** de novo. O setup detecta o vault antigo e *oferece* (nunca força):
+
+1. copiar o conteúdo do seu `CLAUDE.md`, sem alterações, para um novo `AGENTS.md`;
+2. trocar o `CLAUDE.md` pela ponte de uma linha `@AGENTS.md`;
+3. guardar um backup em `archive/CLAUDE.pre-1.3.0.md`.
+
+O nome do plugin (`mind-plus-plus`), do marketplace (`felipe-venturini`) e de todas as skills e agentes continuam iguais, então as instalações existentes se atualizam no lugar.
 
 ---
 
 ## Privacidade
 
-Tudo fica no seu computador. O Mind++ não envia seus dados para lugar nenhum. Os únicos serviços externos envolvidos são os que você conectar explicitamente no Claude (por exemplo, Gmail para o pipeline de reuniões, Google Calendar para o daily brief) — e são opt-in.
-
-Se você usar Obsidian Git ou uma pasta sincronizada na nuvem (Drive, OneDrive, Dropbox, iCloud), suas notas são replicadas para esse serviço — mas você escolheu e você controla.
+Tudo fica no seu computador. O Mind++ não envia seus dados para lugar nenhum. Os únicos serviços externos envolvidos são o provedor de modelo que você escolheu e os conectores/servidores MCP que você ativar (por exemplo, Gmail para o pipeline de reuniões, Google Calendar para o daily brief) — e são opt-in.
 
 Seu perfil e memórias ficam localmente em uma pasta oculta `.auto-memory/` dentro do vault.
 
@@ -182,17 +236,23 @@ Seu perfil e memórias ficam localmente em uma pasta oculta `.auto-memory/` dent
 
 ## Perguntas frequentes
 
-Lista curta — FAQ completo no [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/FAQ).
+FAQ completo no [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/FAQ).
 
-**Preciso saber Markdown?** Não. O Claude escreve o Markdown para você. Você conversa em linguagem natural.
+**O que é o Mind++?** Um plugin open-source de "segundo cérebro" que ensina um agente de IA (Claude, Codex ou qualquer agente compatível com `AGENTS.md`) a cuidar de um vault do Obsidian: atas, tarefas, briefs diários, revisões semanais, registros de decisão e busca no conhecimento, tudo em Markdown.
 
-**Posso usar sem Obsidian?** Pode — o plugin só precisa da pasta. O Obsidian é fortemente recomendado porque o graph view e os backlinks tornam o vault navegável, mas tecnicamente você pode abrir os arquivos em qualquer editor.
+**Funciona com Codex / ChatGPT ou só com o Claude?** Com os dois. O Mind++ traz manifestos para o Claude (`.claude-plugin/`), para o Codex (`.codex-plugin/`, `.agents/plugins/`) e para o formato portátil Agent Plugins (`plugin.json`). As skills usam o padrão aberto Agent Skills e o vault usa `AGENTS.md`, então Cursor, GitHub Copilot, Gemini CLI e outros também funcionam.
 
-**Posso usar em outro idioma que não o inglês?** Sim. Diga ao Claude qual idioma você prefere no setup (ou a qualquer momento), e ele vai escrever atas, briefs e reviews nesse idioma. A estrutura de pastas do plugin usa nomes em inglês por design (para portabilidade), mas seu conteúdo é na sua língua.
+**É gratuito?** Sim, licença MIT. Você só paga pelo agente de IA que já usa.
 
-**E se eu já tenho notas no Obsidian?** Aponte o Mind++ para o vault existente. O setup detecta arquivos existentes e integra, não sobrescreve.
+**Preciso saber Markdown?** Não. O agente escreve o Markdown para você.
 
-**Como tenho as notas no celular?** Use Obsidian Git (sincroniza com um repo privado do GitHub que você acessa pelo app mobile do Obsidian), ou coloque o vault numa pasta de nuvem (Drive / OneDrive / Dropbox / iCloud) e abra no celular.
+**Posso usar sem Obsidian?** Pode — o plugin só precisa da pasta. O Obsidian é recomendado por causa do graph view e dos backlinks.
+
+**Posso usar em português?** Sim. Diga o idioma preferido no setup (ou a qualquer momento) e o agente escreve atas, briefs e revisões nesse idioma. As pastas ficam em inglês por portabilidade; o conteúdo fica no seu idioma.
+
+**Já uso o Mind++ com o Claude. A atualização quebra meu vault?** Não. Veja [Atualizando da 1.2.x](#atualizando-da-12x-claudemd--agentsmd).
+
+**Como tenho as notas no celular?** Use Obsidian Git (repo privado no GitHub acessado pelo app mobile do Obsidian) ou coloque o vault numa pasta de nuvem (Drive / OneDrive / Dropbox / iCloud).
 
 ---
 
@@ -200,21 +260,22 @@ Lista curta — FAQ completo no [Wiki](https://github.com/felipe-venturini/mind-
 
 **Co-autoria** de [Felipe Venturini](https://github.com/felipe-venturini) e [sioux1to1](https://github.com/sioux1to1).
 
-Construído com [Claude](https://claude.ai) da Anthropic. Potencializado pelo [Claude](https://claude.ai/download) e inspirado pela comunidade [Obsidian](https://obsidian.md).
+Inspirado pela comunidade [Obsidian](https://obsidian.md) e construído sobre padrões abertos: [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) e [Agent Plugins](https://agent-plugins.org).
 
 ---
 
 ## Contribuindo
 
-Mind++ é open source sob licença MIT. Contribuições são bem-vindas.
+Mind++ é open source sob licença MIT. Contribuições são bem-vindas — de pessoas e de agentes de IA (comece pelo [`AGENTS.md`](https://github.com/felipe-venturini/mind-plus-plus/blob/main/AGENTS.md)).
 
 - **Bugs e sugestões** → [abra uma issue](https://github.com/felipe-venturini/mind-plus-plus/issues)
-- **Contribuições de código** → veja [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Traduções** → adicione um arquivo `README.{idioma}.md` e abra um PR
-- **Novas skills** → siga o formato em `skills/*/SKILL.md` e abra um PR
+- **Contribuições de código** → veja [CONTRIBUTING.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CONTRIBUTING.md)
+- **Traduções** → adicione um arquivo `docs/README.{idioma}.md` e abra um PR
+
+Se o Mind++ te ajuda, uma ⭐ no GitHub ajuda outras pessoas a encontrá-lo.
 
 ---
 
 ## Licença
 
-MIT — livre para usar, modificar, distribuir e comercializar. Veja [LICENSE](LICENSE).
+MIT — livre para usar, modificar, distribuir e comercializar. Veja [LICENSE](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE).

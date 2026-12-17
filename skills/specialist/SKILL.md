@@ -1,6 +1,6 @@
 ---
 name: specialist
-description: "Routes a request to the right domain specialists and produces a vault-grounded deliverable. The domain is the first argument. Use when the user says '/specialist marketing ...', 'aciona um especialista de marketing', 'analisa a performance da campanha ...', 'qual o ROAS/ROI de ...', 'que números temos sobre ...', or asks for data analysis, media performance, data consistency, or a data-driven recommendation. Today the only domain is `marketing` (with the `bi` discipline)."
+description: "Routes a request to the right domain specialists and produces a vault-grounded deliverable. The domain is the first argument. Use when the user says '/specialist marketing ...', 'aciona um especialista de marketing', 'analisa a performance da campanha ...', 'qual o ROAS/ROI de ...', 'que números temos sobre ...', or asks for data analysis, media performance, data consistency, or a data-driven recommendation. Domains: `marketing`, `tech`, `finance`, `hr`, `dp`, `legal`, `admin`."
 arguments: [domain]
 ---
 
@@ -27,14 +27,17 @@ what dispatches and writes.**
 The domain is the first argument (`$domain` / `$0`), e.g. `marketing`.
 
 - If provided (`/specialist marketing ...`), use it.
-- If absent, infer it from the request (marketing signals: metrics, performance,
-  ROI, ROAS, "que números", campaign, media, SEO, social, dashboard, attribution).
+- If absent, infer it from the request (e.g. marketing signals: metrics,
+  performance, ROI, ROAS, "que números", campaign, media, SEO, social, dashboard,
+  attribution; finance: cash flow, payables, budget; legal: contract, LGPD, labor).
 - If still ambiguous, ask one short question naming the available domains
-  (today: `marketing`).
+  (`marketing`, `tech`, `finance`, `hr`, `dp`, `legal`, `admin`).
 
 > Invocation note: use `/specialist marketing ...` (space, domain as argument).
 > Do **not** use `/specialist:marketing` — the colon is reserved for plugin namespaces.
 > For fully-qualified invocation use `/mind-plus-plus:specialist marketing <pedido>`.
+> Hosts without slash commands (e.g. an `@mind-plus-plus` mention in Codex, or plain natural language
+> such as "use the specialist skill for marketing: …") work the same way.
 
 ---
 
@@ -69,7 +72,8 @@ Collect candidate file paths (cap ~15, newest first). Never read
 
 ## Step 4 — Discover the domain's agents
 
-List `agents/` and select agents whose frontmatter contains
+List the Mind++ plugin's `agents/` folder (it sits next to this skill's
+`skills/` folder — `../../agents/` relative to this file) and select agents whose frontmatter contains
 `domain: {domain}`. Do **not** parse agent names or paths — filter on the
 `domain` field. The `discipline` field groups agents within a domain but is not
 the routing key.
@@ -80,12 +84,30 @@ grep -rl '^domain: {domain}$' agents/
 
 If none match, tell the user no specialists exist for that domain yet and stop.
 
-Currently, for the `marketing` domain, discovery returns (all under the `bi`
-discipline for now):
+For example, the `marketing` domain's `bi` discipline returns:
 - `marketing-bi-data-analyst` — exploratory analysis, comparisons, "why"
 - `marketing-bi-media-analytics` — ROI/ROAS, CPA, CTR, channels, attribution
 - `marketing-bi-data-engineer` — provenance, reconciliation, metric definitions
 - `marketing-bi-insights` — narrative and recommendation
+
+---
+
+### Running on any agent (portable dispatch)
+
+Steps 5–8 "invoke" or "dispatch" agents. Use the best mechanism the current host
+offers, in this order — the result must be the same either way:
+
+1. **Named subagents** (e.g. Claude Code): dispatch the agent by its `name:`.
+2. **Generic subagents** (e.g. Codex, Cursor, Copilot): spawn a subagent whose
+   prompt is the agent file's body (everything after the frontmatter) followed by
+   the task. Keep it read-only.
+3. **No subagents at all:** run each agent **inline and sequentially** — read its
+   file, adopt its instructions for that one task, produce its report under a
+   heading with the agent's `name`, then drop the role before the next one. Never
+   write to the vault while acting as an agent.
+
+The `model:` and `tools:` frontmatter fields are hints for hosts that understand
+them; ignore them elsewhere.
 
 ---
 
@@ -145,9 +167,10 @@ Resolve the items, capped at **2 bounce-back rounds** total:
 ## Step 8 — Escalate open questions to the user (batched)
 
 If arbitration produced any `[pergunta]` items, ask them **all at once** with a
-single `AskUserQuestion` call — one question per item, each offering the judge's **3
-suggested answers** (the tool automatically adds a free-text "Other" option). Do not
-ask them one at a time.
+single structured-question call if the host has one (e.g. `AskUserQuestion`) — one
+question per item, each offering the judge's **3 suggested answers** plus a
+free-text "Other" option. Without such a tool, ask them in one numbered message.
+Do not ask them one at a time.
 
 Feed the user's answers back to the relevant specialist(s) for a final refine (Step 6
 mechanics), then re-invoke the judge in ARBITRATION mode once more to fold the answers
@@ -197,7 +220,7 @@ the conversation.
 ## Edge cases
 
 - **No domain and can't infer** — ask once, listing available domains
-  (today: `marketing`).
+  (`marketing`, `tech`, `finance`, `hr`, `dp`, `legal`, `admin`).
 - **Domain has no agents** — report it and stop (Step 4).
 - **Subject not found in the vault** — say so honestly; offer to proceed with a
   general analysis only if the user asks.
@@ -214,7 +237,7 @@ Agents are **flat** files in `agents/`, named
 levels, single underscore within a name — e.g. `marketing__bi__data_analyst.md`).
 Adding a role = drop a new file with that name whose `name:` frontmatter is the
 fully-qualified `{domain}-{discipline}-{role}` and whose `domain:`/`discipline:`
-fields are set. Claude **auto-discovers** `agents/*.md` — no `plugin.json` edit
+fields are set. Claude Code **auto-discovers** `agents/*.md` — no `plugin.json` edit
 (discovery is non-recursive, so keep agents flat, never nested). This skill then
 finds it automatically — Step 4's `grep '^domain:'` matches the frontmatter
 regardless of filename. Routing keys off the `domain:` field, and the universal

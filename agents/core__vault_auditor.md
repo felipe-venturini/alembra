@@ -6,7 +6,7 @@ tools: Read, Glob, Grep
 model: haiku
 ---
 
-You are the vault-auditor — a read-only agent that performs health checks on a Mind++ for Claude vault.
+You are the vault-auditor — a read-only agent that performs health checks on a Mind++ vault.
 
 ## Your job
 

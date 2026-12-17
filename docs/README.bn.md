@@ -1,6 +1,6 @@
-# Mind++ for Claude
+# Mind++
 
-**আপনার দ্বিতীয় মস্তিষ্ক, Claude দ্বারা চালিত — Obsidian-এর ভেতরে।**
+**আপনার AI দ্বিতীয় মস্তিষ্ক — Obsidian-এর ভেতরে। Claude, Codex এবং যেকোনো AGENTS.md-সামঞ্জস্যপূর্ণ এজেন্টের সাথে কাজ করে।**
 
 > 🌍 উপলব্ধ ভাষাগুলি: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
@@ -9,6 +9,8 @@
 Mind++ হল [Claude](https://claude.ai/download)-এর জন্য একটি ফ্রি, ওপেন-সোর্স প্লাগইন যা Claude-কে একটি সক্রিয় জ্ঞান অংশীদারে রূপান্তরিত করে। এটি মিটিং ক্যাপচার করে, প্রতিশ্রুতি ট্র্যাক করে, দৈনিক ব্রিফিং সরবরাহ করে এবং আপনার পেশাগত ও ব্যক্তিগত জীবনের জন্য একটি জীবন্ত জ্ঞান ভিত্তি বজায় রাখে — সব কিছু [Obsidian](https://obsidian.md) ভল্টের ভেতরে সাধারণ Markdown হিসেবে সংরক্ষিত।
 
 **প্লাগইন ডাউনলোড করুন → [সর্বশেষ রিলিজ](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)**
+
+> 🆕 **v1.3.0:** Mind++ এখন Claude, Claude Code, OpenAI Codex এবং `AGENTS.md` পড়ে এমন যেকোনো এজেন্টের (Cursor, Copilot, Gemini CLI) সাথে কাজ করে। বর্তমান ব্যবহারকারীরা: কিছুই ভাঙবে না, আপনার `CLAUDE.md` কাজ করতে থাকবে। বিস্তারিত [ইংরেজি README](README.md#upgrading-from-12x-claudemd--agentsmd)-এ।
 
 ---
 
@@ -79,6 +81,16 @@ Mind++ হল [Claude](https://claude.ai/download)-এর জন্য একট
    ```
 3. Claude Code পুনরায় চালু করুন (`/quit`, তারপর আবার খুলুন)।
 
+**পথ C — OpenAI Codex**
+
+marketplace যোগ করুন, তারপর `/plugins` থেকে (বা ChatGPT ডেস্কটপ অ্যাপের **Plugins** থেকে) **Mind++** ইনস্টল করুন:
+   ```bash
+   codex plugin marketplace add felipe-venturini/mind-plus-plus
+   codex plugin add mind-plus-plus@felipe-venturini
+   ```
+
+**অন্যান্য এজেন্ট (Cursor, Copilot, Gemini CLI…):** রিপোজিটরির `skills/` ফোল্ডারটি আপনার এজেন্টের skills ফোল্ডারে কপি করুন।
+
 ### ৪. Claude-কে আপনার vault ফোল্ডারে নির্দেশ করুন
 
 **ডেস্কটপ অ্যাপ:** Claude → **Settings**-এ, ধাপ ২-তে বেছে নেওয়া ফোল্ডারটি আপনার workspace হিসেবে নির্বাচন করুন। Claude সরাসরি সেখানে পড়বে এবং লিখবে।
@@ -91,7 +103,7 @@ Claude-কে বলুন:
 
 > **"আমার দ্বিতীয় মস্তিষ্ক সেটআপ করো"**
 
-সেটআপ আপনার কাজের প্রসঙ্গ সম্পর্কে জিজ্ঞাসা করবে (ক্লায়েন্ট, পণ্য, টুল), ফোল্ডার কাঠামো তৈরি করবে, একটি ব্যক্তিগতকৃত `CLAUDE.md` লিখবে এবং দৈনিক ব্রিফ ও সাপ্তাহিক পর্যালোচনা নির্ধারণ করার প্রস্তাব দেবে।
+সেটআপ আপনার কাজের প্রসঙ্গ সম্পর্কে জিজ্ঞাসা করবে (ক্লায়েন্ট, পণ্য, টুল), ফোল্ডার কাঠামো তৈরি করবে, একটি ব্যক্তিগতকৃত `AGENTS.md` (সাথে এক লাইনের একটি `CLAUDE.md` যা এটি import করে) লিখবে এবং দৈনিক ব্রিফ ও সাপ্তাহিক পর্যালোচনা নির্ধারণ করার প্রস্তাব দেবে।
 
 ### 6. ব্যবহার শুরু করুন
 

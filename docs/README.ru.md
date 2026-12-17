@@ -1,6 +1,6 @@
-# Mind++ for Claude
+# Mind++
 
-**Ваш второй мозг, работающий на Claude — внутри Obsidian.**
+**Ваш второй мозг на базе ИИ — внутри Obsidian. Работает с Claude, Codex и любым агентом, совместимым с AGENTS.md.**
 
 > 🌍 Доступно на: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
@@ -9,6 +9,8 @@
 Mind++ — это бесплатный плагин с открытым исходным кодом для [Claude](https://claude.ai/download), который превращает Claude в проактивного партнёра по знаниям. Он фиксирует встречи, отслеживает обязательства, выдаёт ежедневные брифинги и поддерживает живую базу знаний для вашей профессиональной и личной жизни — всё хранится как обычный Markdown в хранилище (vault) [Obsidian](https://obsidian.md).
 
 **Скачать плагин → [последний релиз](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)**
+
+> 🆕 **v1.3.0:** Mind++ теперь работает с Claude, Claude Code, OpenAI Codex и любым агентом, который читает `AGENTS.md` (Cursor, Copilot, Gemini CLI). Для текущих пользователей ничего не ломается: ваш `CLAUDE.md` продолжает работать. Подробности в [README на английском](README.md#upgrading-from-12x-claudemd--agentsmd).
 
 ---
 
@@ -79,6 +81,16 @@ Mind++ — это бесплатный плагин с открытым исхо
    ```
 3. Перезапустите Claude Code (`/quit`, затем снова откройте).
 
+**Вариант C — OpenAI Codex**
+
+Добавьте marketplace, затем установите **Mind++** через `/plugins` (или **Plugins** в десктопном приложении ChatGPT):
+   ```bash
+   codex plugin marketplace add felipe-venturini/mind-plus-plus
+   codex plugin add mind-plus-plus@felipe-venturini
+   ```
+
+**Другие агенты (Cursor, Copilot, Gemini CLI…):** скопируйте папку `skills/` из репозитория в папку skills вашего агента.
+
 ### 4. Укажите Claude папку vault
 
 **Десктопное приложение:** В Claude → **Настройки** выберите папку из шага 2 в качестве рабочего пространства. Claude будет читать и писать прямо в неё.
@@ -91,7 +103,7 @@ Mind++ — это бесплатный плагин с открытым исхо
 
 > **«настрой мой второй мозг»**
 
-Setup спросит про контекст работы (клиенты, продукты, инструменты), создаст структуру папок, напишет персонализированный `CLAUDE.md` и предложит запланировать daily brief и weekly review.
+Setup спросит про контекст работы (клиенты, продукты, инструменты), создаст структуру папок, напишет персонализированный `AGENTS.md` (плюс однострочный `CLAUDE.md`, который его импортирует) и предложит запланировать daily brief и weekly review.
 
 ### 6. Начните использовать
 

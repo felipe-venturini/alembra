@@ -1,6 +1,8 @@
-# Contributing to Mind++ for Claude
+# Contributing to Mind++
 
 Thank you for your interest in contributing! Mind++ is designed to be forked, extended, and improved by the community. This document explains how.
+
+> **Using an AI coding agent?** Point it at [`AGENTS.md`](AGENTS.md) — it holds the repository rules in a format Claude Code, Codex, Cursor, Copilot and Gemini CLI read automatically.
 
 ---
 
@@ -13,14 +15,16 @@ Include:
 - What you expected to happen
 - What actually happened
 - Steps to reproduce (if a bug)
-- Your Claude version
+- Your agent and version (Claude desktop, Claude Code, Codex, Cursor, …)
 
 ### Submit a pull request
 
 1. Fork the repository
 2. Create a branch: `git checkout -b feature/your-feature-name`
 3. Make your changes (see guidelines below)
-4. Open a pull request with a clear description
+4. Run `python3 .github/scripts/validate.py` (needs `pip install pyyaml`) and, if you have
+   Claude Code, `claude plugin validate --strict .` — CI runs both
+5. Open a pull request with a clear description
 
 ### Add a translation
 
@@ -49,10 +53,18 @@ description: "Third-person description with specific trigger phrases the user wo
 **Then register it** in `.claude-plugin/plugin.json` under `"skills"` — list the
 skill's folder path explicitly (e.g. `"./skills/your-skill-name/"`).
 Listing the folder directly makes the `name:` frontmatter the authoritative
-invocation name. An unlisted skill is silently not loaded.
+invocation name. An unlisted skill is silently not loaded by Claude. Codex
+(`.codex-plugin/plugin.json` → `"skills": "./skills/"`) and Agent Plugins hosts
+(`plugin.json`) discover `skills/` automatically. The validator fails if a skill
+is not registered.
 
 **Guidelines for skill content:**
-- Write the body as instructions FOR Claude, not documentation for the user
+- Write the body as instructions FOR the agent, not documentation for the user —
+  and for *any* agent: don't depend on one host's tool names. If a host-specific
+  tool helps (e.g. a structured-question or scheduling tool), name it as an example
+  and give a fallback that works without it
+- When a skill reads the vault's instructions, read `AGENTS.md` first and fall back
+  to `CLAUDE.md` (vaults created before v1.3.0)
 - Use imperative sentences: "Read the file", not "You should read the file"
 - Keep the SKILL.md body under 3,000 words — move detail to `references/`
 - Use `~~category` placeholders for external tools (e.g., `~~email`, `~~calendar`)
@@ -73,8 +85,16 @@ invocation name. An unlisted skill is silently not loaded.
 
 ```
 mind-plus-plus/
+├── AGENTS.md                    # Rules for AI agents & contributors (no root CLAUDE.md: see AGENTS.md)
+├── plugin.json                  # Portable Agent Plugins 1.0 manifest (+ OpenAI extension)
+├── llms.txt                     # LLM-friendly project summary (mirrored in docs/)
 ├── .claude-plugin/
-│   └── plugin.json              # Manifest
+│   ├── plugin.json              # Claude manifest
+│   └── marketplace.json         # Claude (and legacy Codex) marketplace
+├── .codex-plugin/
+│   └── plugin.json              # Codex compatibility manifest
+├── .agents/plugins/
+│   └── marketplace.json         # Codex marketplace
 ├── skills/                      # FLAT — one folder per skill directly under skills/
 │   ├── setup-mind-plus-plus/
 │   ├── user-profile/
@@ -101,7 +121,9 @@ mind-plus-plus/
 │   └── admin__facilities__receptionist.md
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
-│   └── PULL_REQUEST_TEMPLATE.md
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   ├── scripts/validate.py      # Manifest / skill / agent validator (run by CI)
+│   └── workflows/validate.yml
 ├── CONNECTORS.md
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
@@ -129,8 +151,9 @@ single, coherent unit:
   under `skills/` (e.g. `skills/new-meeting/SKILL.md`), each registered in
   `plugin.json`. Skills are cross-cutting, so the domain axis lives in the agents,
   not in skill subfolders.
-- **`agents/`** holds every specialist as a **flat** `.md` file (Claude
-  auto-discovers `agents/*.md`; discovery is not recursive, so agents must not be
+- **`agents/`** holds every specialist as a **flat** `.md` file (Claude Code
+  auto-discovers `agents/*.md`; other hosts reach them through the `specialist`
+  skill's portable dispatch; discovery is not recursive, so agents must not be
   nested). The domain axis lives in the **filename** and the **frontmatter**, not
   in folders: files are named `{domain}__{discipline}__{role}.md` and carry
   `domain:`/`discipline:` fields. `core__*` files are cross-cutting agents
@@ -165,8 +188,21 @@ Routing keys off the `domain:` frontmatter field: you invoke `/specialist <domai
 
 **Adding a new agent — one step:** drop the `.md` file at
 `agents/<domain>__<discipline>__<role>.md` with a fully-qualified `name:` and
-`domain:`/`discipline:` frontmatter fields. Claude auto-discovers it (no
+`domain:`/`discipline:` frontmatter fields. Claude Code auto-discovers it (no
 `plugin.json` edit needed) and the `specialist` skill routes to it by `domain`.
+
+---
+
+## Releasing (maintainers)
+
+1. Bump `version` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and
+   `plugin.json` (the validator fails if they differ) and in `docs/index.md`'s JSON-LD.
+2. Move `[Unreleased]` notes in `CHANGELOG.md` under the new version.
+3. Build the Claude desktop bundle from the repo root and attach it to the GitHub
+   release as `mind-plus-plus.plugin`:
+   ```bash
+   zip -r mind-plus-plus.plugin .claude-plugin agents skills
+   ```
 
 ---
 

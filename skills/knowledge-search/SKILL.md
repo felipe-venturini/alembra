@@ -59,7 +59,7 @@ Collect all matching files. Rank by:
 
 Cap at ~15 candidate files. Read the top matches in full; skim the rest.
 
-**If candidates exceed ~15 files, delegate to the `vault-researcher` agent.** Pass it the list of candidate file paths and the original query. It reads them in isolation and returns a clean synthesis — this keeps the main conversation context lean and avoids drowning the user in raw file content. Wait for the agent's report, then adapt it to the format in Step 4.
+**If candidates exceed ~15 files, delegate to the `vault-researcher` agent.** Pass it the list of candidate file paths and the original query. It reads them in isolation and returns a clean synthesis — this keeps the main conversation context lean and avoids drowning the user in raw file content. Wait for the agent's report, then adapt it to the format in Step 4. If the host has no subagents, read the files in batches yourself and keep only short notes per file (quote + wikilink) before synthesizing — the goal is the same: never dump raw file content into the answer.
 
 ---
 

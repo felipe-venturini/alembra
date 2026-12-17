@@ -1,10 +1,19 @@
-title: Mind++ for Claude
-description: Your second brain, powered by Claude — inside Obsidian. Free, open-source plugin for Claude.
+title: "Mind++ — AI second brain for Obsidian"
+tagline: "Works with Claude Code, Codex and any AGENTS.md agent"
+description: >-
+  Mind++ is a free, open-source AI second-brain plugin for Obsidian. It works with
+  Claude, Claude Code, OpenAI Codex and any AGENTS.md / Agent Skills agent to capture
+  meeting notes, track tasks, deliver daily briefs and weekly reviews, and record
+  decisions — all as plain Markdown you own.
+author: Felipe Venturini
+lang: en
+locale: en_US
 theme: jekyll-theme-cayman
 plugins:
   - jekyll-relative-links
   - jekyll-redirect-from
   - jekyll-seo-tag
+  - jekyll-sitemap
 relative_links:
   enabled: true
   collections: true
@@ -20,9 +29,15 @@ include:
   - README.bn.md
   - README.ru.md
   - README.ur.md
+  - llms.txt
 url: "https://felipe-venturini.github.io"
 baseurl: "/mind-plus-plus"
 show_downloads: true
+social:
+  name: Felipe Venturini
+  links:
+    - https://github.com/felipe-venturini
+    - https://github.com/felipe-venturini/mind-plus-plus
 github:
   is_project_page: true
   repository_url: https://github.com/felipe-venturini/mind-plus-plus

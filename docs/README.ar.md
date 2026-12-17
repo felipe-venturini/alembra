@@ -1,6 +1,6 @@
-# Mind++ for Claude
+# Mind++
 
-**دماغك الثاني، مدعوم بـ Claude — داخل Obsidian.**
+**دماغك الثاني المدعوم بالذكاء الاصطناعي — داخل Obsidian. يعمل مع Claude وCodex وأي وكيل متوافق مع AGENTS.md.**
 
 > 🌍 متوفر بـ: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
@@ -9,6 +9,8 @@
 Mind++ هو إضافة (plugin) مجانية ومفتوحة المصدر لـ [Claude](https://claude.ai/download) تحوّل Claude إلى شريك معرفي استباقي. يلتقط الاجتماعات، ويتتبع الالتزامات، ويقدّم إحاطات يومية، ويحافظ على قاعدة معرفة حيّة لحياتك المهنية والشخصية — وكل ذلك مُخزَّن كملفات Markdown بسيطة داخل خزنة (vault) [Obsidian](https://obsidian.md).
 
 **تنزيل الإضافة → [آخر إصدار](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)**
+
+> 🆕 **الإصدار 1.3.0:** يعمل Mind++ الآن مع Claude وClaude Code وOpenAI Codex وأي وكيل يقرأ `AGENTS.md` (Cursor وCopilot وGemini CLI). للمستخدمين الحاليين: لن يتعطل شيء، وسيستمر ملف `CLAUDE.md` في العمل. التفاصيل في [README الإنجليزي](README.md#upgrading-from-12x-claudemd--agentsmd).
 
 ---
 
@@ -79,6 +81,16 @@ Mind++ هو إضافة (plugin) مجانية ومفتوحة المصدر لـ [C
    ```
 3. أعد تشغيل Claude Code (`/quit`، ثم افتحه مجدداً).
 
+**المسار ج — OpenAI Codex**
+
+أضف الـ marketplace، ثم ثبّت **Mind++** من `/plugins` (أو **Plugins** في تطبيق ChatGPT لسطح المكتب):
+   ```bash
+   codex plugin marketplace add felipe-venturini/mind-plus-plus
+   codex plugin add mind-plus-plus@felipe-venturini
+   ```
+
+**وكلاء آخرون (Cursor وCopilot وGemini CLI…):** انسخ مجلد `skills/` من المستودع إلى مجلد المهارات الخاص بوكيلك.
+
 ### 4. وجّه Claude إلى مجلد الـ vault
 
 **تطبيق سطح المكتب:** في Claude → **الإعدادات**، اختر المجلد الذي حددته في الخطوة 2 مساحةً للعمل. سيقرأ Claude منه ويكتب إليه مباشرةً.
@@ -91,7 +103,7 @@ Mind++ هو إضافة (plugin) مجانية ومفتوحة المصدر لـ [C
 
 > **"أعدّ دماغي الثاني"**
 
-سيسألك الإعداد عن سياق عملك (العملاء، المنتجات، الأدوات)، وينشئ بنية المجلدات، ويكتب `CLAUDE.md` مخصّصًا، ويعرض جدولة الإحاطة اليومية والمراجعة الأسبوعية.
+سيسألك الإعداد عن سياق عملك (العملاء، المنتجات، الأدوات)، وينشئ بنية المجلدات، ويكتب `AGENTS.md` (بالإضافة إلى ملف `CLAUDE.md` من سطر واحد يستورده) مخصّصًا، ويعرض جدولة الإحاطة اليومية والمراجعة الأسبوعية.
 
 ### 6. ابدأ الاستخدام
 

@@ -1,6 +1,6 @@
-# Mind++ for Claude
+# Mind++
 
-**Votre second cerveau, propulsé par Claude — à l'intérieur d'Obsidian.**
+**Votre second cerveau IA — dans Obsidian. Fonctionne avec Claude, Codex et tout agent compatible AGENTS.md.**
 
 > 🌍 Disponible en : [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
@@ -9,6 +9,8 @@
 Mind++ est un plugin gratuit et open-source pour [Claude](https://claude.ai/download) qui transforme Claude en un partenaire de connaissance proactif. Il capture les réunions, suit les engagements, livre des briefings quotidiens et maintient une base de connaissance vivante pour votre vie professionnelle et personnelle — le tout stocké en Markdown simple dans un vault [Obsidian](https://obsidian.md).
 
 **Télécharger le plugin → [dernière release](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)**
+
+> 🆕 **v1.3.0 :** Mind++ fonctionne désormais avec Claude, Claude Code, OpenAI Codex et tout agent qui lit `AGENTS.md` (Cursor, Copilot, Gemini CLI). Si vous l'utilisez déjà, rien ne casse : votre `CLAUDE.md` continue de fonctionner. Détails dans le [README en anglais](README.md#upgrading-from-12x-claudemd--agentsmd).
 
 ---
 
@@ -79,6 +81,16 @@ Choisissez le chemin correspondant à la façon dont vous utilisez Claude :
    ```
 3. Redémarrez Claude Code (`/quit`, puis rouvrez).
 
+**Option C — OpenAI Codex**
+
+Ajoutez le marketplace, puis installez **Mind++** depuis `/plugins` (ou **Plugins** dans l'app de bureau ChatGPT) :
+   ```bash
+   codex plugin marketplace add felipe-venturini/mind-plus-plus
+   codex plugin add mind-plus-plus@felipe-venturini
+   ```
+
+**Autres agents (Cursor, Copilot, Gemini CLI…) :** copiez le dossier `skills/` du dépôt dans le dossier de skills de votre agent.
+
 ### 4. Pointez Claude vers votre dossier vault
 
 **Application de bureau :** Dans Claude → **Paramètres**, sélectionnez le dossier choisi à l'étape 2 comme votre espace de travail. Claude lira et écrira directement dedans.
@@ -91,7 +103,7 @@ Dites à Claude :
 
 > **« configure mon second cerveau »**
 
-Le setup vous demandera votre contexte de travail (clients, produits, outils), créera la structure de dossiers, écrira un `CLAUDE.md` personnalisé et proposera de planifier le daily brief et la weekly review.
+Le setup vous demandera votre contexte de travail (clients, produits, outils), créera la structure de dossiers, écrira un `AGENTS.md` (plus un `CLAUDE.md` d'une ligne qui l'importe) personnalisé et proposera de planifier le daily brief et la weekly review.
 
 ### 6. Commencez à l'utiliser
 

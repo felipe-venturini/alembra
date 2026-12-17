@@ -1,6 +1,6 @@
-# Mind++ for Claude
+# Mind++
 
-**आपका दूसरा दिमाग, Claude द्वारा संचालित — Obsidian के अंदर।**
+**आपका AI दूसरा दिमाग — Obsidian के अंदर। Claude, Codex और किसी भी AGENTS.md-संगत एजेंट के साथ काम करता है।**
 
 > 🌍 उपलब्ध भाषाएँ: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
@@ -9,6 +9,8 @@
 Mind++ [Claude](https://claude.ai/download) के लिए एक मुफ्त, ओपन-सोर्स प्लगइन है जो Claude को एक सक्रिय ज्ञान सहयोगी में बदल देता है। यह मीटिंग कैप्चर करता है, प्रतिबद्धताओं को ट्रैक करता है, दैनिक ब्रीफिंग देता है, और आपके पेशेवर और व्यक्तिगत जीवन के लिए एक जीवंत ज्ञान आधार बनाए रखता है — सब कुछ [Obsidian](https://obsidian.md) vault के अंदर साधारण Markdown के रूप में संग्रहीत।
 
 **प्लगइन डाउनलोड करें → [नवीनतम रिलीज़](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)**
+
+> 🆕 **v1.3.0:** Mind++ अब Claude, Claude Code, OpenAI Codex और `AGENTS.md` पढ़ने वाले किसी भी एजेंट (Cursor, Copilot, Gemini CLI) के साथ काम करता है। मौजूदा उपयोगकर्ता: कुछ नहीं टूटता, आपका `CLAUDE.md` काम करता रहेगा। विवरण [अंग्रेज़ी README](README.md#upgrading-from-12x-claudemd--agentsmd) में।
 
 ---
 
@@ -79,6 +81,16 @@ Mind++ [Claude](https://claude.ai/download) के लिए एक मुफ्
    ```
 3. Claude Code restart करें (`/quit`, फिर दोबारा खोलें)।
 
+**विकल्प C — OpenAI Codex**
+
+marketplace जोड़ें, फिर `/plugins` (या ChatGPT डेस्कटॉप ऐप में **Plugins**) से **Mind++** इंस्टॉल करें:
+   ```bash
+   codex plugin marketplace add felipe-venturini/mind-plus-plus
+   codex plugin add mind-plus-plus@felipe-venturini
+   ```
+
+**अन्य एजेंट (Cursor, Copilot, Gemini CLI…):** रिपॉज़िटरी का `skills/` फ़ोल्डर अपने एजेंट के skills फ़ोल्डर में कॉपी करें।
+
 ### 4. Claude को अपने vault folder की ओर point करें
 
 **Desktop App:** Claude → **Settings** में, step 2 में चुनी गई folder को अपना workspace चुनें। Claude सीधे उसमें read और write करेगा।
@@ -91,7 +103,7 @@ Claude से कहें:
 
 > **"सेट अप माय सेकंड ब्रेन"**
 
-Setup आपके कार्य संदर्भ (ग्राहकों, उत्पादों, टूल्स) के बारे में पूछेगा, फ़ोल्डर संरचना बनाएगा, एक व्यक्तिगत `CLAUDE.md` लिखेगा, और दैनिक ब्रीफ और साप्ताहिक समीक्षा शेड्यूल करने की पेशकश करेगा।
+Setup आपके कार्य संदर्भ (ग्राहकों, उत्पादों, टूल्स) के बारे में पूछेगा, फ़ोल्डर संरचना बनाएगा, एक व्यक्तिगत `AGENTS.md` (साथ में एक पंक्ति का `CLAUDE.md` जो इसे import करता है) लिखेगा, और दैनिक ब्रीफ और साप्ताहिक समीक्षा शेड्यूल करने की पेशकश करेगा।
 
 ### 6. उपयोग शुरू करें
 
