@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/mind-plus-plus/main/.claude-plugin/icon.png" alt="Mind++ logo" width="120">
+</p>
+
 # Mind++ — segundo cérebro com IA para Obsidian (Claude Code, Codex e qualquer agente AGENTS.md)
 
 **Transforme seu agente de IA em um segundo cérebro proativo: atas de reunião, tarefas, briefs diários e decisões — tudo em Markdown puro, no seu próprio vault do Obsidian.**
@@ -28,6 +32,8 @@ Se você nunca ouviu falar em Obsidian ou escreveu uma nota em Markdown, sem pro
 
 **Você não precisa ser desenvolvedor.** Não precisa saber Git nem YAML. O Mind++ cuida da estrutura; você só conversa com o seu agente.
 
+> 💡 **O que é o "terminal"?** É o app onde se digitam comandos: **Terminal** no macOS, **PowerShell** no Windows. Quando aparecer um bloco de código abaixo, copie, cole no terminal e aperte Enter. Se você usa só os apps desktop (Claude ou ChatGPT), quase não vai precisar dele.
+
 ---
 
 ## Por que Mind++?
@@ -52,6 +58,38 @@ Se você nunca ouviu falar em Obsidian ou escreveu uma nota em Markdown, sem pro
 | **Cursor, GitHub Copilot, Gemini CLI e outros** | Agent Skills + `AGENTS.md` | [copiar `skills/`](#cursor-copilot-gemini-cli-e-outros-agentes) |
 
 O vault é configurado com um arquivo **`AGENTS.md`** — o padrão aberto que a maioria dos agentes lê — mais um `CLAUDE.md` de uma linha que o importa, para que todo produto Claude carregue as mesmas instruções.
+
+---
+
+## Veja funcionando
+
+Você cola uma transcrição (ou só diz *"tive uma reunião com a ACME sobre o lançamento do Q1: aprovaram o orçamento e a Ana manda o plano revisado até sexta"*). O Mind++ escreve três coisas:
+
+**1. A ata da reunião** — `clients/acme/meetings/2026-12-17 Q1 launch kickoff.md`
+
+```markdown
+---
+title: 2026-12-17 Q1 launch kickoff
+date: 2026-12-17
+type: meeting
+client: "[[ACME]]"
+tags: [meeting, acme]
+participants: [Me, Ana Souza (ACME)]
+---
+# 2026-12-17 — Q1 launch kickoff
+> Meeting with [[ACME]]. [[Tasks ACME]] updated with 1 action.
+
+## Decisions
+- Q1 launch budget approved.
+## Next steps
+- [ ] Send the revised launch plan [owner:: Ana] 📅 2026-12-19
+```
+
+**2. A lista de tarefas** — `Tasks ACME.md` recebe `- [ ] Send the revised launch plan [owner:: Ana] ([[2026-12-17 Q1 launch kickoff]]) 📅 2026-12-19`, no formato que o plugin **Tasks** do Obsidian entende.
+
+**3. O painel do cliente** — `ACME.md` recebe *Última reunião: [[2026-12-17 Q1 launch kickoff]]*, e a tabela **Bases** embutida lista todas as reuniões e decisões da ACME.
+
+Na manhã seguinte, *"brief"* mostra a agenda, o que está atrasado e que o plano da Ana vence na sexta.
 
 ---
 
@@ -290,6 +328,16 @@ Inspirado pela comunidade [Obsidian](https://obsidian.md) e construído sobre pa
 
 ---
 
+## Roadmap
+
+- Vídeo de demonstração e prints do vault no Obsidian
+- Dados ao vivo para os especialistas de BI (conectores `~~analytics`)
+- Mais domínios de especialistas e traduções: [sugira um](https://github.com/felipe-venturini/mind-plus-plus/issues/new/choose)
+
+Veja as [issues abertas](https://github.com/felipe-venturini/mind-plus-plus/issues) e o [CHANGELOG](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CHANGELOG.md) para o que já saiu.
+
+---
+
 ## Contribuindo
 
 Mind++ é open source sob licença MIT. Contribuições são bem-vindas — de pessoas e de agentes de IA (comece pelo [`AGENTS.md`](https://github.com/felipe-venturini/mind-plus-plus/blob/main/AGENTS.md)).
@@ -299,6 +347,10 @@ Mind++ é open source sob licença MIT. Contribuições são bem-vindas — de p
 - **Traduções** → adicione um arquivo `docs/README.{idioma}.md` e abra um PR
 
 Se o Mind++ te ajuda, uma ⭐ no GitHub ajuda outras pessoas a encontrá-lo.
+
+<a href="https://github.com/felipe-venturini/mind-plus-plus/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/mind-plus-plus" alt="Contributors"></a>
+
+[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/mind-plus-plus&type=Date)](https://star-history.com/#felipe-venturini/mind-plus-plus&Date)
 
 ---
 

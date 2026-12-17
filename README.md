@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".claude-plugin/icon.png" alt="Mind++ logo" width="120">
+</p>
+
 # Mind++ — AI second brain for Obsidian (Claude Code, Codex & any AGENTS.md agent)
 
 **Turn your AI agent into a proactive second brain: meeting notes, tasks, daily briefs and decisions — stored as plain Markdown in your own Obsidian vault.**
@@ -25,12 +29,14 @@
 - [Never used this before? Start here](#never-used-this-before-start-here)
 - [Why Mind++?](#why-mind)
 - [Works with](#works-with)
+- [See it in action](#see-it-in-action)
 - [Quickstart in 5 minutes](#quickstart-in-5-minutes)
 - [What's inside: 13 skills and 68 agents](#whats-inside-the-plugin)
 - [How your vault gets organized](#how-your-vault-gets-organized)
 - [Upgrading from 1.2.x (CLAUDE.md → AGENTS.md)](#upgrading-from-12x-claudemd--agentsmd)
 - [Privacy](#privacy)
 - [FAQ](#frequently-asked-questions)
+- [Roadmap](#roadmap)
 - [Contributing](#contributing)
 
 ---
@@ -44,6 +50,8 @@ If you've never heard of Obsidian or written a Markdown note, don't worry. Here'
 **An AI agent** — Claude ([claude.ai/download](https://claude.ai/download) or the `claude` CLI), Codex (the ChatGPT desktop app or the `codex` CLI), or another agent — can read and write files on your computer. When you install Mind++, the agent learns a specific way of organizing your notes inside that folder — so when you say "I had a meeting with John," it writes the note, extracts the action items, and updates your task list automatically.
 
 **You do not need to be a developer.** You don't need to know Git. You don't need to know YAML. Mind++ handles the structure; you just talk to your agent.
+
+> 💡 **What's a "terminal"?** It's the app where you type commands — **Terminal** on macOS, **PowerShell** on Windows. When you see a code block below, copy it, paste it into the terminal and press Enter. If you only use the desktop apps (Claude or ChatGPT), you'll barely need it.
 
 ---
 
@@ -69,6 +77,38 @@ If you've never heard of Obsidian or written a Markdown note, don't worry. Here'
 | **Cursor, GitHub Copilot, Gemini CLI, others** | Agent Skills + `AGENTS.md` | [copy `skills/`](#cursor-copilot-gemini-cli-and-other-agents) |
 
 The vault itself is configured with an **`AGENTS.md`** file — the open standard most agents read — plus a one-line `CLAUDE.md` bridge so every Claude surface loads the same instructions.
+
+---
+
+## See it in action
+
+You paste a transcript (or just say *"I had a meeting with ACME about the Q1 launch — they approved the budget, Ana sends the revised plan by Friday"*). Mind++ writes three things:
+
+**1. The meeting note** — `clients/acme/meetings/2026-12-17 Q1 launch kickoff.md`
+
+```markdown
+---
+title: 2026-12-17 Q1 launch kickoff
+date: 2026-12-17
+type: meeting
+client: "[[ACME]]"
+tags: [meeting, acme]
+participants: [Me, Ana Souza (ACME)]
+---
+# 2026-12-17 — Q1 launch kickoff
+> Meeting with [[ACME]]. [[Tasks ACME]] updated with 1 action.
+
+## Decisions
+- Q1 launch budget approved.
+## Next steps
+- [ ] Send the revised launch plan [owner:: Ana] 📅 2026-12-19
+```
+
+**2. The task list** — `Tasks ACME.md` gets `- [ ] Send the revised launch plan [owner:: Ana] ([[2026-12-17 Q1 launch kickoff]]) 📅 2026-12-19`, in the format the Obsidian **Tasks** plugin understands.
+
+**3. The client dashboard** — `ACME.md` gets *Last meeting: [[2026-12-17 Q1 launch kickoff]]*, and its embedded **Bases** table lists every ACME meeting and decision.
+
+Next morning, *"brief"* shows the agenda, what's overdue, and that Ana's plan is due Friday.
 
 ---
 
@@ -328,6 +368,16 @@ Inspired by the [Obsidian](https://obsidian.md) community and built on open stan
 
 ---
 
+## Roadmap
+
+- Demo video and screenshots of the vault in Obsidian
+- Live data for the BI specialists (`~~analytics` connectors)
+- More specialist domains and translations — [suggest one](https://github.com/felipe-venturini/mind-plus-plus/issues/new/choose)
+
+See [open issues](https://github.com/felipe-venturini/mind-plus-plus/issues) and the [CHANGELOG](CHANGELOG.md) for what shipped.
+
+---
+
 ## Contributing
 
 Mind++ is open source under the MIT license. Contributions are welcome — from humans and from AI agents (start with [`AGENTS.md`](AGENTS.md)).
@@ -338,6 +388,10 @@ Mind++ is open source under the MIT license. Contributions are welcome — from 
 - **New skills** → follow the format in `skills/*/SKILL.md` and open a PR
 
 If Mind++ is useful to you, a ⭐ on GitHub helps other people find it.
+
+<a href="https://github.com/felipe-venturini/mind-plus-plus/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/mind-plus-plus" alt="Contributors"></a>
+
+[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/mind-plus-plus&type=Date)](https://star-history.com/#felipe-venturini/mind-plus-plus&Date)
 
 ---
 
