@@ -1,4 +1,4 @@
-# GENERATED from agents/tech__engineering__crm_automation_specialist.md by .github/scripts/build_codex_agents.py — do not edit.
+# GENERATED from plugins/alembra/agents/tech__engineering__crm_automation_specialist.md by .github/scripts/build_codex_agents.py — do not edit.
 name = "tech-engineering-crm-automation-specialist"
 description = "Use this tech specialist for recorded CRM/marketing-automation integrations and data flows (Salesforce, HubSpot) as captured in the Alembra vault. Dispatched by the `specialist` skill for the `tech` domain (`engineering` discipline). Read-only: analyzes and reports what the vault records, never executes."
 developer_instructions = '''

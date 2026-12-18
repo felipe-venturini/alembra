@@ -25,4 +25,6 @@ jobs:
         with:
           node-version: "22"
       - name: Claude strict plugin validation
-        run: npx -y @anthropic-ai/claude-code plugin validate --strict .
+        run: |
+          npx -y @anthropic-ai/claude-code plugin validate --strict .
+          npx -y @anthropic-ai/claude-code plugin validate --strict plugins/alembra

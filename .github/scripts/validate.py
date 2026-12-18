@@ -17,6 +17,8 @@ except ImportError:  # pragma: no cover
     sys.exit("PyYAML is required: pip install pyyaml")
 
 ROOT = Path(__file__).resolve().parents[2]
+PLUGIN_DIR = "plugins/alembra"  # the plugin folder (Claude marketplace, Claude directory, Agent Plugins)
+PLUGIN = ROOT / PLUGIN_DIR
 PLUGIN_NAME = "alembra"
 LEGACY_NAME = "mind-plus-plus"  # name before v2.0.0; keep the shims below for all of 2.x
 MARKETPLACE_NAME = "felipe-venturini"
@@ -63,16 +65,16 @@ def frontmatter(path: Path) -> dict:
 
 
 # --- Manifests ---------------------------------------------------------------
-claude = load_json(".claude-plugin/plugin.json")
+claude = load_json(f"{PLUGIN_DIR}/.claude-plugin/plugin.json")
 codex = load_json(".codex-plugin/plugin.json")
-portable = load_json("plugin.json")
+portable = load_json(f"{PLUGIN_DIR}/plugin.json")
 cmarket = load_json(".claude-plugin/marketplace.json")
 amarket = load_json(".agents/plugins/marketplace.json")
 
 for rel, manifest in (
-    (".claude-plugin/plugin.json", claude),
+    (f"{PLUGIN_DIR}/.claude-plugin/plugin.json", claude),
     (".codex-plugin/plugin.json", codex),
-    ("plugin.json", portable),
+    (f"{PLUGIN_DIR}/plugin.json", portable),
 ):
     if manifest and manifest.get("name") != PLUGIN_NAME:
         err(f"{rel}: name must stay '{PLUGIN_NAME}' (renaming breaks installs)")
@@ -80,14 +82,14 @@ for rel, manifest in (
 versions = {
     rel: m.get("version")
     for rel, m in (
-        (".claude-plugin/plugin.json", claude),
+        (f"{PLUGIN_DIR}/.claude-plugin/plugin.json", claude),
         (".codex-plugin/plugin.json", codex),
-        ("plugin.json", portable),
+        (f"{PLUGIN_DIR}/plugin.json", portable),
     )
 }
 if len(set(versions.values())) != 1:
     err(f"plugin versions out of sync: {versions}")
-version = versions[".claude-plugin/plugin.json"]
+version = versions[f"{PLUGIN_DIR}/.claude-plugin/plugin.json"]
 if version and f"## [{version}]" not in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"):
     err(f"CHANGELOG.md: no entry for version {version}")
 
@@ -125,13 +127,13 @@ if amarket:
         # Codex rejects a manifest whose name differs from the entry, so the legacy
         # entry must point at the last release still named mind-plus-plus.
         err(f".agents/plugins/marketplace.json: legacy '{LEGACY_NAME}' entry must be pinned to ref v1.3.0")
-if not (ROOT / "skills" / f"setup-{LEGACY_NAME}" / "SKILL.md").exists():
+if not (PLUGIN / "skills" / f"setup-{LEGACY_NAME}" / "SKILL.md").exists():
     err(f"skills/setup-{LEGACY_NAME}/: keep the legacy alias of setup-{PLUGIN_NAME} during 2.x")
 
 # --- Skills ------------------------------------------------------------------
-skill_dirs = sorted(p.parent for p in (ROOT / "skills").glob("*/SKILL.md"))
+skill_dirs = sorted(p.parent for p in (PLUGIN / "skills").glob("*/SKILL.md"))
 registered = {s.rstrip("/").removeprefix("./") for s in claude.get("skills", [])}
-on_disk = {str(d.relative_to(ROOT)) for d in skill_dirs}
+on_disk = {str(d.relative_to(PLUGIN)) for d in skill_dirs}
 for missing in sorted(on_disk - registered):
     err(f".claude-plugin/plugin.json: skill '{missing}' is not registered")
 for ghost in sorted(registered - on_disk):
@@ -152,8 +154,8 @@ for d in skill_dirs:
 
 # --- Agents ------------------------------------------------------------------
 seen: dict[str, Path] = {}
-agent_files = sorted((ROOT / "agents").glob("*.md"))
-if any((ROOT / "agents").glob("*/**/*.md")):
+agent_files = sorted((PLUGIN / "agents").glob("*.md"))
+if any((PLUGIN / "agents").glob("*/**/*.md")):
     err("agents/: nested agent files are not discovered — keep agents/ flat")
 for f in agent_files:
     rel = f.relative_to(ROOT)
@@ -177,10 +179,50 @@ for f in agent_files:
     expected = f"{domain}-{discipline}-{role}".replace("_", "-")
     if name != expected:
         err(f"{rel}: name '{name}' should be '{expected}'")
-    if fm.get("domain") != domain or domain not in DOMAINS:
-        err(f"{rel}: domain frontmatter must be '{domain}' (one of {sorted(DOMAINS)})")
-    if fm.get("discipline") != discipline.replace("_", "-"):
-        err(f"{rel}: discipline frontmatter must be '{discipline.replace('_', '-')}'")
+    if domain not in DOMAINS:
+        err(f"{rel}: domain '{domain}' must be one of {sorted(DOMAINS)}")
+
+# --- Claude directory rules (unverified publishers) --------------------------
+# The directory refuses, from organizations that are not Verified: frontmatter
+# keys outside its allowed list or written as block/nested values, files other
+# than Markdown/text/JSON/YAML/images, AGENTS.md/CLAUDE.md, and more than 500 KiB
+# of non-image files. Keep plugins/alembra/ inside those limits.
+ALLOWED_FM = {"skill": {"name", "description", "arguments"}, "agent": {"name", "description", "tools", "model"}}
+ACCEPTED_EXT = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+FORBIDDEN_NAMES = {"AGENTS.md", "CLAUDE.md", "CLAUDE.local.md"}
+
+
+def raw_frontmatter_lines(path: Path) -> list[str]:
+    text = path.read_text(encoding="utf-8")
+    end = text.find("\n---", 4)
+    return text[4:end].splitlines() if text.startswith("---\n") and end != -1 else []
+
+
+for kind, files in (("skill", [d / "SKILL.md" for d in skill_dirs]), ("agent", agent_files)):
+    for f in files:
+        rel = f.relative_to(ROOT)
+        for line in raw_frontmatter_lines(f):
+            key, sep, value = line.partition(":")
+            if not sep or line[:1] in (" ", "\t") or not key.strip():
+                err(f"{rel}: frontmatter must be plain one-line 'key: value' lines ({line.strip()[:40]!r})")
+                continue
+            if key not in ALLOWED_FM[kind]:
+                err(f"{rel}: frontmatter key '{key}' is not accepted by the Claude directory")
+            if value.strip() in ("|", ">", "|-", ">-", ""):
+                err(f"{rel}: frontmatter '{key}' must be a single-line value")
+
+text_bytes = 0
+for f in sorted(p for p in PLUGIN.rglob("*") if p.is_file()):
+    rel = f.relative_to(ROOT)
+    if f.name in FORBIDDEN_NAMES or ".claude/rules" in str(rel):
+        err(f"{rel}: not accepted in the Claude directory plugin folder")
+    if f.suffix.lower() not in ACCEPTED_EXT:
+        err(f"{rel}: file type not accepted in the Claude directory plugin folder")
+    if f.suffix.lower() not in IMAGE_EXT:
+        text_bytes += f.stat().st_size
+if text_bytes > 500 * 1024:
+    err(f"{PLUGIN_DIR}: {text_bytes // 1024} KiB of non-image files (Claude directory limit: 500 KiB)")
 
 # --- Report ------------------------------------------------------------------
 if errors:

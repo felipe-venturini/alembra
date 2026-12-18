@@ -1,4 +1,4 @@
-# GENERATED from agents/legal__advisory__corporate_lawyer.md by .github/scripts/build_codex_agents.py — do not edit.
+# GENERATED from plugins/alembra/agents/legal__advisory__corporate_lawyer.md by .github/scripts/build_codex_agents.py — do not edit.
 name = "legal-advisory-corporate-lawyer"
 description = "Use this legal specialist for recorded contracts with clients, suppliers, and partners in the Alembra vault — obligations, deadlines, penalties, and key clauses based on what the vault records. Dispatched by the `specialist` skill for the `legal` domain (`advisory` discipline). Read-only: analyzes recorded material and summarizes, never gives binding legal advice or executes filings. > Outputs are informational summaries of recorded vault material, not legal advice."
 developer_instructions = '''

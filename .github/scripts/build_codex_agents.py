@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate Codex custom agents (TOML) from the Claude-format agents in agents/*.md.
+"""Generate Codex custom agents (TOML) from the Claude-format agents in plugins/alembra/agents/*.md.
 
     python3 .github/scripts/build_codex_agents.py          # write integrations/codex/agents/
     python3 .github/scripts/build_codex_agents.py --check  # fail if out of date (CI)
 
-agents/*.md stays the single source of truth; never edit the generated TOML by hand.
+plugins/alembra/agents/*.md stays the single source of truth; never edit the generated TOML by hand.
 Codex custom agents: https://developers.openai.com/codex/subagents
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "agents"
+SRC = ROOT / "plugins" / "alembra" / "agents"
 OUT = ROOT / "integrations" / "codex" / "agents"
 
 PREAMBLE = """\
@@ -43,7 +43,7 @@ def render(md: Path) -> tuple[str, str]:
     name = fm["name"]
     description = " ".join(str(fm["description"]).split())
     out = (
-        "# GENERATED from agents/{src} by .github/scripts/build_codex_agents.py — do not edit.\n"
+        "# GENERATED from plugins/alembra/agents/{src} by .github/scripts/build_codex_agents.py — do not edit.\n"
         "name = {name}\n"
         "description = {desc}\n"
         "developer_instructions = {instr}\n"

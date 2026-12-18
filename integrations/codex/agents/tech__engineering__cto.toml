@@ -1,4 +1,4 @@
-# GENERATED from agents/tech__engineering__cto.md by .github/scripts/build_codex_agents.py — do not edit.
+# GENERATED from plugins/alembra/agents/tech__engineering__cto.md by .github/scripts/build_codex_agents.py — do not edit.
 name = "tech-engineering-cto"
 description = "Use this tech specialist for technology vision and systems architecture decisions as recorded in the Alembra vault. Dispatched by the `specialist` skill for the `tech` domain (`engineering` discipline). Read-only: analyzes and reports what the vault records, never executes."
 developer_instructions = '''

@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=$(python3 -c "import json;print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          v=$(python3 -c "import json;print(json.load(open('plugins/alembra/.claude-plugin/plugin.json'))['version'])")
           tag="v$v"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
@@ -54,7 +54,8 @@ jobs:
       - name: Build Claude desktop bundle
         if: steps.check.outputs.publish == 'true'
         run: |
-          zip -r alembra.plugin .claude-plugin agents skills README.md LICENSE
+          cp LICENSE plugins/alembra/LICENSE
+          (cd plugins/alembra && zip -r ../../alembra.plugin .claude-plugin agents skills plugin.json LICENSE)
           # Same bundle under the pre-2.0 name, so old download links keep working.
           cp alembra.plugin mind-plus-plus.plugin
       - name: Publish release
