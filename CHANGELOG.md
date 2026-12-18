@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.4] - 2026-12-18
+
+### Changed
+
+- The portable Agent Plugins manifest moved from `plugins/alembra/plugin.json` to
+  `integrations/agent-plugins/plugin.json`. The Claude directory flagged a second
+  manifest in the plugin folder. The release still adds it to `alembra.plugin`, so
+  Agent Plugins hosts that install the bundle see no change.
+
 ## [2.0.3] - 2026-12-18
 
 ### Changed
@@ -390,6 +399,7 @@ have `CLAUDE.md` keep working.
 - Multi-language README, GitHub Pages, and canonical GitHub Wiki source
   (Home, Installation Guide, FAQ, Sync Strategies).
 
+[2.0.4]: https://github.com/felipe-venturini/alembra/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/felipe-venturini/alembra/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/felipe-venturini/alembra/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/felipe-venturini/alembra/compare/v2.0.0...v2.0.1

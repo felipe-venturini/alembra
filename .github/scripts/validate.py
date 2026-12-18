@@ -67,14 +67,14 @@ def frontmatter(path: Path) -> dict:
 # --- Manifests ---------------------------------------------------------------
 claude = load_json(f"{PLUGIN_DIR}/.claude-plugin/plugin.json")
 codex = load_json(".codex-plugin/plugin.json")
-portable = load_json(f"{PLUGIN_DIR}/plugin.json")
+portable = load_json("integrations/agent-plugins/plugin.json")
 cmarket = load_json(".claude-plugin/marketplace.json")
 amarket = load_json(".agents/plugins/marketplace.json")
 
 for rel, manifest in (
     (f"{PLUGIN_DIR}/.claude-plugin/plugin.json", claude),
     (".codex-plugin/plugin.json", codex),
-    (f"{PLUGIN_DIR}/plugin.json", portable),
+    ("integrations/agent-plugins/plugin.json", portable),
 ):
     if manifest and manifest.get("name") != PLUGIN_NAME:
         err(f"{rel}: name must stay '{PLUGIN_NAME}' (renaming breaks installs)")
@@ -84,7 +84,7 @@ versions = {
     for rel, m in (
         (f"{PLUGIN_DIR}/.claude-plugin/plugin.json", claude),
         (".codex-plugin/plugin.json", codex),
-        (f"{PLUGIN_DIR}/plugin.json", portable),
+        ("integrations/agent-plugins/plugin.json", portable),
     )
 }
 if len(set(versions.values())) != 1:
@@ -221,6 +221,8 @@ for f in sorted(p for p in PLUGIN.rglob("*") if p.is_file()):
         err(f"{rel}: file type not accepted in the Claude directory plugin folder")
     if f.suffix.lower() not in IMAGE_EXT:
         text_bytes += f.stat().st_size
+if (PLUGIN / "plugin.json").exists():
+    err(f"{PLUGIN_DIR}/plugin.json: keep the Agent Plugins manifest in integrations/agent-plugins/ (the directory flags it here)")
 if text_bytes > 500 * 1024:
     err(f"{PLUGIN_DIR}: {text_bytes // 1024} KiB of non-image files (Claude directory limit: 500 KiB)")
 
