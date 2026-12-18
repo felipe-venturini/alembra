@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.3] - 2026-12-18
+
+### Changed
+
+- Display name is now "Alembra: AI Second Brain" in Claude and Codex. The plugin
+  id stays `alembra`, so nothing changes for installs.
+
 ### Added
 
 - **Adoption numbers** on the website (all 11 languages), in the README and every
@@ -383,6 +390,7 @@ have `CLAUDE.md` keep working.
 - Multi-language README, GitHub Pages, and canonical GitHub Wiki source
   (Home, Installation Guide, FAQ, Sync Strategies).
 
+[2.0.3]: https://github.com/felipe-venturini/alembra/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/felipe-venturini/alembra/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/felipe-venturini/alembra/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/felipe-venturini/alembra/compare/v1.3.0...v2.0.0
