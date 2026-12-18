@@ -19,8 +19,9 @@
     {
       "name": "mind-plus-plus",
       "source": {
-        "source": "local",
-        "path": "./"
+        "source": "url",
+        "url": "https://github.com/felipe-venturini/mind-plus-plus.git",
+        "ref": "v1.3.0"
       },
       "policy": {
         "installation": "AVAILABLE",
