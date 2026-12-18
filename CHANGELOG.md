@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-18
+
+Fills in the Claude directory listing.
+
+### Added
+
+- Listing fields in `plugins/alembra/.claude-plugin/plugin.json`: `displayName`
+  ("Alembra"), `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl` and
+  `termsOfServiceUrl`.
+- `PRIVACY.md`: Alembra collects nothing; what stays on your computer and which
+  services you choose see your data.
+- `plugins/alembra/README.md`: short description read by the directory.
+
+### Changed
+
+- Plugin `description` shortened to fit the directory's short description.
+- Plugin `homepage` now points to the website.
+
 ## [2.0.1] - 2026-12-18
 
 Makes Alembra acceptable to the Claude directory for unverified publishers, without
@@ -355,6 +373,7 @@ have `CLAUDE.md` keep working.
 - Multi-language README, GitHub Pages, and canonical GitHub Wiki source
   (Home, Installation Guide, FAQ, Sync Strategies).
 
+[2.0.2]: https://github.com/felipe-venturini/alembra/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/felipe-venturini/alembra/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/felipe-venturini/alembra/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/felipe-venturini/alembra/compare/v1.2.5...v1.3.0
