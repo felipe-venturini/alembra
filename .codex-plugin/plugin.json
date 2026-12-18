@@ -1,6 +1,6 @@
 {
   "name": "alembra",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Your AI second brain for Obsidian — captures meetings, tracks commitments, delivers daily briefs, and keeps a living Markdown knowledge base. Works with Claude Code, Codex, and any AGENTS.md-compatible agent.",
   "author": {
     "name": "Felipe Venturini",
@@ -28,7 +28,7 @@
     "zettelkasten"
   ],
   "interface": {
-    "displayName": "Alembra",
+    "displayName": "Alembra: AI Second Brain",
     "shortDescription": "AI second brain for Obsidian: meetings, tasks, daily briefs, decisions.",
     "longDescription": "Alembra turns your coding agent into a proactive knowledge partner. It captures meetings into structured notes with action items, tracks commitments per client and project, delivers a morning brief and a weekly review, records decisions as ADRs, and routes business questions to 68 read-only domain specialists — all stored as plain Markdown in an Obsidian vault you own.",
     "developerName": "Felipe Venturini",
