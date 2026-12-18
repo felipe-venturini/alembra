@@ -20,7 +20,7 @@
 
 **Alembra est un plugin gratuit et open source de second cerveau IA pour Obsidian.** Il fonctionne avec [Claude](https://claude.ai/download) (application de bureau et Claude Code), avec [OpenAI Codex](https://developers.openai.com/codex) et avec tout agent qui lit [`AGENTS.md`](https://agents.md) et les [Agent Skills](https://agentskills.io) : Cursor, GitHub Copilot, Gemini CLI et d'autres. Il transforme les réunions en notes structurées, suit vos engagements par client et par projet, vous donne un briefing chaque matin et une revue chaque semaine, enregistre les décisions sous forme d'ADR et transmet les questions métier à 68 spécialistes en lecture seule. Tout reste en Markdown dans un coffre [Obsidian](https://obsidian.md) qui vous appartient : pas de base de données, pas de dépendance à un fournisseur, et le plugin n'envoie vos données nulle part.
 
-**Télécharger → [dernière version](https://github.com/felipe-venturini/alembra/releases/latest)** · **Installer pour → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [autres agents](#other-agents)**
+**Télécharger → [dernière version](https://github.com/felipe-venturini/alembra/releases/latest)** · **Installer pour → [Répertoire de plugins Claude](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory) · [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [Gemini CLI](#gemini-cli) · [autres agents](#other-agents)**
 
 | **2 800+** | **100+** | **0** | **600 000+** |
 |:---:|:---:|:---:|:---:|
@@ -61,6 +61,7 @@
 | **Claude desktop** | Plugin (13 skills + 68 sous-agents) | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | Plugin via marketplace (skills + sous-agents) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Plugin via marketplace (skills) + 68 agents Codex natifs | [`codex plugin add`](#codex) |
+| **Gemini CLI** | Extension: skills + context + 68 sub-agents | [`gemini extensions install`](#gemini-cli) |
 | **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 Le coffre est configuré par un fichier **`AGENTS.md`**, le standard ouvert lu par la plupart des agents, plus un `CLAUDE.md` d'une ligne qui l'importe pour que Claude charge les mêmes instructions.
@@ -121,6 +122,8 @@ Choisissez un dossier sur votre ordinateur. Toutes vos notes, réunions et déci
 
 <a id="claude-desktop-app"></a>
 #### Application de bureau Claude
+
+**Recommandé — depuis le répertoire officiel de plugins Claude :** ouvrez **[Alembra dans le répertoire de plugins Claude](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory)** et cliquez sur **Installer**. Les mises à jour arrivent automatiquement.
 
 **Option 1 : depuis le fichier**
 
@@ -184,6 +187,21 @@ Les plugins Codex installent des skills mais pas d'agents ; Alembra fournit donc
 Pas de cache du plugin ? Lancez `git clone https://github.com/felipe-venturini/alembra.git` et copiez depuis `alembra/integrations/codex/agents/`. Redémarrez Codex et demandez *« quels agents Alembra peux-tu utiliser ? »* : vous devriez voir des noms comme `vault-researcher`. Sans ces fichiers, Alembra fonctionne quand même dans Codex avec des sous-agents génériques.
 
 <a id="other-agents"></a>
+#### Gemini CLI
+
+Alembra est une [extension Gemini CLI](https://geminicli.com/docs/extensions/) (elle figure aussi dans la [galerie d’extensions](https://geminicli.com/extensions/)). Dans le terminal (hors d’une session Gemini) :
+
+```bash
+gemini extensions install https://github.com/felipe-venturini/alembra
+```
+
+Acceptez l’invite, puis lancez Gemini CLI depuis le dossier de votre vault (`cd ~/Documents/Alembra && gemini`). Vérifiez avec `/extensions list` (vous devez voir **alembra** avec 13 skills) et dites **« set up my second brain »**.
+
+- **Mettre à jour :** `gemini extensions update alembra` (ou installez avec `--auto-update`).
+- **Contenu :** les 13 skills, un fichier de contexte qui demande à Gemini de lire l’`AGENTS.md` du vault, et les 68 spécialistes comme sous-agents en lecture seule.
+- **Instructions du vault :** par défaut, Gemini CLI lit `GEMINI.md`, pas `AGENTS.md`. Le setup propose de créer un `GEMINI.md` d’une ligne (`@AGENTS.md`).
+- **Désinstaller :** `gemini extensions uninstall alembra`. Vos notes ne sont pas touchées.
+
 #### Cursor, Copilot, Gemini CLI et autres agents
 
 Tout agent compatible [Agent Skills](https://agentskills.io) utilise directement les skills de Alembra :

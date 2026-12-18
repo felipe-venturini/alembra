@@ -51,6 +51,8 @@
       "url": "{{ cur.url | absolute_url }}",
       "image": "{{ '/assets/img/social-preview.png' | absolute_url }}",
       "downloadUrl": "{{ repo }}/releases/latest",
+      "installUrl": "{{ site.claude_directory_url }}",
+      "sameAs": ["{{ site.claude_directory_url }}", "{{ repo }}"],
       "softwareVersion": "{{ site.alembra_version }}",
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
@@ -58,7 +60,7 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@type": "Person", "name": "Felipe Venturini", "url": "https://github.com/felipe-venturini" },
       "codeRepository": "{{ repo }}",
-      "keywords": "second brain, Obsidian, AI agent, Claude Code plugin, Codex plugin, AGENTS.md, Agent Skills, PKM, meeting notes, productivity"
+      "keywords": "second brain, Obsidian, AI agent, Claude Code plugin, Claude plugin directory, Codex plugin, Gemini CLI extension, AGENTS.md, Agent Skills, PKM, meeting notes, productivity"
     },
     {
       "@type": "FAQPage",
@@ -214,11 +216,15 @@
           <button role="tab" aria-selected="true" aria-controls="p-claude" id="t-claude">{{ t.tab_claude }}</button>
           <button role="tab" aria-selected="false" aria-controls="p-code" id="t-code" tabindex="-1">{{ t.tab_code }}</button>
           <button role="tab" aria-selected="false" aria-controls="p-codex" id="t-codex" tabindex="-1">{{ t.tab_codex }}</button>
+          <button role="tab" aria-selected="false" aria-controls="p-gemini" id="t-gemini" tabindex="-1">Gemini CLI</button>
           <button role="tab" aria-selected="false" aria-controls="p-other" id="t-other" tabindex="-1">{{ t.tab_other }}</button>
         </div>
         <div class="panel" role="tabpanel" id="p-claude" aria-labelledby="t-claude">
+          <p>{{ t.directory_text }}</p>
+          <a class="btn" href="{{ site.claude_directory_url }}">{{ t.directory_btn }} ↗</a>
+          <p>{{ t.file_text }}</p>
           <ol class="mini">{% for s in t.claude_steps %}<li>{{ s }}</li>{% endfor %}</ol>
-          <a class="btn" href="{{ dl }}">⬇ {{ t.download_btn }}</a>
+          <a class="btn btn-ghost" href="{{ dl }}">⬇ {{ t.download_btn }}</a>
         </div>
         <div class="panel" role="tabpanel" id="p-code" aria-labelledby="t-code" hidden>
           <p>{{ t.code_text }}</p>
@@ -228,6 +234,10 @@
           <p>{{ t.codex_text }}</p>
           <div class="code" dir="ltr"><pre><code>codex plugin marketplace add felipe-venturini/alembra
 codex plugin add alembra@felipe-venturini</code></pre><button type="button" class="copy" data-copied="{{ t.copied }}">{{ t.copy }}</button></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-gemini" aria-labelledby="t-gemini" hidden>
+          <p>{{ t.gemini_text }}</p>
+          <div class="code" dir="ltr"><pre><code>gemini extensions install https://github.com/felipe-venturini/alembra</code></pre><button type="button" class="copy" data-copied="{{ t.copied }}">{{ t.copy }}</button></div>
         </div>
         <div class="panel" role="tabpanel" id="p-other" aria-labelledby="t-other" hidden>
           <p>{{ t.other_text }}</p>

@@ -70,11 +70,13 @@ codex = load_json(".codex-plugin/plugin.json")
 portable = load_json("integrations/agent-plugins/plugin.json")
 cmarket = load_json(".claude-plugin/marketplace.json")
 amarket = load_json(".agents/plugins/marketplace.json")
+gemini = load_json("gemini-extension.json")
 
 for rel, manifest in (
     (f"{PLUGIN_DIR}/.claude-plugin/plugin.json", claude),
     (".codex-plugin/plugin.json", codex),
     ("integrations/agent-plugins/plugin.json", portable),
+    ("gemini-extension.json", gemini),
 ):
     if manifest and manifest.get("name") != PLUGIN_NAME:
         err(f"{rel}: name must stay '{PLUGIN_NAME}' (renaming breaks installs)")
@@ -85,6 +87,7 @@ versions = {
         (f"{PLUGIN_DIR}/.claude-plugin/plugin.json", claude),
         (".codex-plugin/plugin.json", codex),
         ("integrations/agent-plugins/plugin.json", portable),
+        ("gemini-extension.json", gemini),
     )
 }
 if len(set(versions.values())) != 1:
@@ -92,6 +95,22 @@ if len(set(versions.values())) != 1:
 version = versions[f"{PLUGIN_DIR}/.claude-plugin/plugin.json"]
 if version and f"## [{version}]" not in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"):
     err(f"CHANGELOG.md: no entry for version {version}")
+
+# --- Gemini CLI extension (repository root = extension root) -----------------
+# The gallery (geminicli.com/extensions) indexes gemini-extension.json at the root
+# of the default branch; skills/ must sit next to it, so `skills` links to the plugin.
+if gemini:
+    desc = gemini.get("description")
+    if not isinstance(desc, str) or not desc.strip():
+        err("gemini-extension.json: description is required (shown in the Gemini CLI gallery)")
+    ctx = gemini.get("contextFileName")
+    if not isinstance(ctx, str) or not (ROOT / ctx).is_file():
+        err(f"gemini-extension.json: contextFileName '{ctx}' does not exist")
+link = ROOT / "skills"
+if not link.is_symlink() or Path(link.readlink()).as_posix() != f"{PLUGIN_DIR}/skills":
+    err(f"skills: must be a symlink to {PLUGIN_DIR}/skills (Gemini CLI loads skills/ at the extension root)")
+if (ROOT / "agents").exists():
+    err("agents/ at the repository root would load as Gemini sub-agents in the Claude format and fail; keep agents in the plugin folder")
 
 site_config = ROOT / "docs" / "_config.yml"
 if version and f'alembra_version: "{version}"' not in site_config.read_text(encoding="utf-8"):
@@ -225,6 +244,49 @@ if (PLUGIN / "plugin.json").exists():
     err(f"{PLUGIN_DIR}/plugin.json: keep the Agent Plugins manifest in integrations/agent-plugins/ (the directory flags it here)")
 if text_bytes > 500 * 1024:
     err(f"{PLUGIN_DIR}: {text_bytes // 1024} KiB of non-image files (Claude directory limit: 500 KiB)")
+
+# --- Claude directory listing ------------------------------------------------
+# The submit form shows these fields read-only, straight from the plugin manifest
+# and plugins/alembra/README.md: keep them filled and valid.
+if claude:
+    for key in ("displayName", "description"):
+        if not isinstance(claude.get(key), str) or not claude[key].strip():
+            err(f"{PLUGIN_DIR}/.claude-plugin/plugin.json: '{key}' is required by the directory listing")
+    icon = claude.get("icon")
+    if not isinstance(icon, str) or not (PLUGIN / icon).is_file() or not icon.endswith(".png"):
+        err(f"{PLUGIN_DIR}/.claude-plugin/plugin.json: icon '{icon}' must be a PNG inside the plugin folder")
+    for key in ("homepage", "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"):
+        url = claude.get(key)
+        if not isinstance(url, str) or not url.startswith("https://"):
+            err(f"{PLUGIN_DIR}/.claude-plugin/plugin.json: '{key}' must be an https:// URL (directory listing)")
+if not (PLUGIN / "README.md").is_file():
+    err(f"{PLUGIN_DIR}/README.md: missing (the directory listing reads it)")
+
+# The listing tracks release/directory, whose root is plugins/alembra/ with the
+# plugin id kept as mind-plus-plus (see build_directory_tree.py). Check the build.
+import subprocess
+import tempfile
+
+with tempfile.TemporaryDirectory() as tmp:
+    tree = Path(tmp) / "directory"
+    run = subprocess.run(
+        [sys.executable, str(ROOT / ".github/scripts/build_directory_tree.py"), str(tree)],
+        capture_output=True, text=True,
+    )
+    if run.returncode != 0:
+        err(f"build_directory_tree.py failed: {run.stderr.strip() or run.stdout.strip()}")
+    else:
+        built = json.loads((tree / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        if built.get("name") != "mind-plus-plus":
+            err("release/directory: plugin id must stay 'mind-plus-plus' (the live directory listing)")
+        if built.get("version") != version:
+            err("release/directory: version differs from the plugin")
+        for skill in tree.glob("skills/*/SKILL.md"):
+            if "/alembra:" in skill.read_text(encoding="utf-8"):
+                err(f"release/directory: {skill.relative_to(tree)} still has '/alembra:' commands")
+        for f in tree.rglob("*"):
+            if f.is_file() and (f.name in FORBIDDEN_NAMES or f.suffix.lower() not in ACCEPTED_EXT):
+                err(f"release/directory: {f.relative_to(tree)} is not accepted by the Claude directory")
 
 # --- Report ------------------------------------------------------------------
 if errors:

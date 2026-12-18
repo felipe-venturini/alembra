@@ -93,6 +93,8 @@ alembra/
 │   └── plugin.json              # Codex manifest (plugin = repo root, skills in ./plugins/alembra/skills/)
 ├── .agents/plugins/
 │   └── marketplace.json         # Codex marketplace
+├── gemini-extension.json        # Gemini CLI extension manifest (repo root = extension root)
+├── skills -> plugins/alembra/skills   # symlink so Gemini CLI finds the skills
 ├── plugins/alembra/                # THE PLUGIN — also the folder submitted to the Claude directory.
 │   │                            # Only .md/.txt/.json/.yaml/images here, ≤ 500 KiB of text.
 │   ├── plugin.json              # Portable Agent Plugins 1.0 manifest (+ OpenAI extension)
@@ -191,11 +193,11 @@ keys: the Claude directory refuses them), then regenerate the Codex copy with
 ## Releasing (maintainers)
 
 1. Bump `version` in `plugins/alembra/.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and
-   `integrations/agent-plugins/plugin.json` (the validator fails if they differ) and in `docs/_config.yml` (`alembra_version`, used by the website JSON-LD).
+   `integrations/agent-plugins/plugin.json` and `gemini-extension.json` (the validator fails if they differ) and in `docs/_config.yml` (`alembra_version`, used by the website JSON-LD).
 2. Move `[Unreleased]` notes in `CHANGELOG.md` under the new version.
 3. Merge the PR into `main`. That's it: the **Release** workflow sees a version with no
    release yet, validates, builds `alembra.plugin` (`.claude-plugin`, `agents`,
-   `skills`, `README.md`, `LICENSE`), creates the `vX.Y.Z` tag on the merge commit and
+   `skills`, `README.md`, `LICENSE`) and the Gemini CLI archives (`darwin.alembra.tar.gz`, `linux.alembra.tar.gz`, `win32.alembra.zip`), creates the `vX.Y.Z` tag on the merge commit and
    publishes the GitHub release with the CHANGELOG notes.
 
 PRs that don't change the version (docs, fixes waiting for the next release, Dependabot

@@ -1,0 +1,6 @@
+{
+  "name": "alembra",
+  "version": "2.1.0",
+  "description": "AI second brain for Obsidian: meeting notes, tasks, daily briefs, decisions and 68 read-only specialists, all in plain Markdown you own.",
+  "contextFileName": "integrations/gemini/GEMINI.md"
+}

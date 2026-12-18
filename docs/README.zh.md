@@ -20,7 +20,7 @@
 
 **Alembra 是一个免费、开源的 Obsidian AI 第二大脑插件。** 它适用于 [Claude](https://claude.ai/download)（桌面应用和 Claude Code）、[OpenAI Codex](https://developers.openai.com/codex)，以及任何读取 [`AGENTS.md`](https://agents.md) 和 [Agent Skills](https://agentskills.io) 的智能体，例如 Cursor、GitHub Copilot、Gemini CLI 等。它把会议整理成结构化笔记，按客户和项目跟踪你的承诺，每天早上给你简报、每周给你回顾，把决策记录为 ADR，并把业务问题交给 68 个只读专家处理。所有内容都以 Markdown 形式保存在属于你的 [Obsidian](https://obsidian.md) 库中：没有数据库，没有厂商锁定，插件也不会把你的数据发送到任何地方。
 
-**下载 → [最新版本](https://github.com/felipe-venturini/alembra/releases/latest)** · **安装到 → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [其他智能体](#other-agents)**
+**下载 → [最新版本](https://github.com/felipe-venturini/alembra/releases/latest)** · **安装到 → [Claude 插件目录](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory) · [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [Gemini CLI](#gemini-cli) · [其他智能体](#other-agents)**
 
 | **2,800+** | **100+** | **0** | **600,000+** |
 |:---:|:---:|:---:|:---:|
@@ -61,6 +61,7 @@
 | **Claude desktop** | 插件（13 个技能 + 68 个子智能体） | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | 通过插件市场安装（技能 + 子智能体） | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | 通过插件市场安装（技能）+ 68 个 Codex 原生智能体 | [`codex plugin add`](#codex) |
+| **Gemini CLI** | Extension: skills + context + 68 sub-agents | [`gemini extensions install`](#gemini-cli) |
 | **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 库通过一个 **`AGENTS.md`** 文件进行配置，这是大多数智能体都会读取的开放标准；另有一个只有一行的 `CLAUDE.md` 导入它，让 Claude 加载同样的指令。
@@ -121,6 +122,8 @@ participants: [Me, Ana Souza (ACME)]
 
 <a id="claude-desktop-app"></a>
 #### Claude 桌面应用
+
+**推荐 — 从 Claude 官方插件目录安装：**打开 **[Claude 插件目录中的 Alembra](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory)**，点击**安装**。更新会自动推送。
 
 **方式 1：通过文件安装**
 
@@ -184,6 +187,21 @@ Codex 插件只安装技能，不安装智能体，所以 Alembra 在 [`integrat
 没有插件缓存？运行 `git clone https://github.com/felipe-venturini/alembra.git`，然后从 `alembra/integrations/codex/agents/` 复制。重启 Codex 并问 *“你能使用哪些 Alembra 智能体？”*，应该能看到 `vault-researcher` 之类的名字。即使没有这些文件，Alembra 在 Codex 中也能用通用子智能体正常工作。
 
 <a id="other-agents"></a>
+#### Gemini CLI
+
+Alembra 是一个 [Gemini CLI 扩展](https://geminicli.com/docs/extensions/)（也收录在[扩展库](https://geminicli.com/extensions/)中）。在终端中（不要在 Gemini 会话内）运行：
+
+```bash
+gemini extensions install https://github.com/felipe-venturini/alembra
+```
+
+确认提示后，在你的 vault 文件夹中启动 Gemini CLI（`cd ~/Documents/Alembra && gemini`）。用 `/extensions list` 检查（应看到 **alembra** 和 13 个 skills），然后说 **“set up my second brain”**。
+
+- **更新：**`gemini extensions update alembra`（或安装时加 `--auto-update`）。
+- **包含：**13 个 skills、一个让 Gemini 读取 vault 中 `AGENTS.md` 的上下文文件，以及作为只读子智能体的 68 位专家。
+- **Vault 指令：**Gemini CLI 默认读取 `GEMINI.md` 而不是 `AGENTS.md`。设置流程会提议创建一行内容为 `@AGENTS.md` 的 `GEMINI.md`。
+- **卸载：**`gemini extensions uninstall alembra`。你的笔记不会被改动。
+
 #### Cursor、Copilot、Gemini CLI 及其他智能体
 
 任何兼容 [Agent Skills](https://agentskills.io) 的智能体都能直接使用 Alembra 的技能：

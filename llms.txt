@@ -1,13 +1,14 @@
 # Alembra (formerly Mind++)
 
-> Alembra (called Mind++ before v2.0.0) is a free, open-source (MIT) AI second-brain plugin for Obsidian. It works with Claude (desktop app and Claude Code), OpenAI Codex, and any agent that reads AGENTS.md and Agent Skills (Cursor, GitHub Copilot, Gemini CLI). It captures meetings into structured notes with action items, tracks commitments per client and project, delivers daily briefs and weekly reviews, records decisions as ADRs, searches the vault, and routes business questions to 68 read-only domain specialists. All data is plain Markdown in a local Obsidian vault the user owns.
+> Alembra (called Mind++ before v2.0.0) is a free, open-source (MIT) AI second-brain plugin for Obsidian. It works with Claude (desktop app and Claude Code; listed in the official Claude plugin directory), OpenAI Codex, Gemini CLI (as an extension), and any agent that reads AGENTS.md and Agent Skills (Cursor, GitHub Copilot). It captures meetings into structured notes with action items, tracks commitments per client and project, delivers daily briefs and weekly reviews, records decisions as ADRs, searches the vault, and routes business questions to 68 read-only domain specialists. All data is plain Markdown in a local Obsidian vault the user owns.
 
 Key facts:
 
 - Plugin name: `alembra`; marketplace name: `felipe-venturini`. Former plugin name `mind-plus-plus` and repository `felipe-venturini/mind-plus-plus` redirect to these (Claude Code migrates installs automatically; in Codex the old id stays on 1.3.0, so reinstall as `alembra` to update).
 - Install in Claude Code: `claude plugins marketplace add https://github.com/felipe-venturini/alembra.git` then `claude plugins install alembra@felipe-venturini`.
 - Install in Codex: `codex plugin marketplace add felipe-venturini/alembra` then `codex plugin add alembra@felipe-venturini`.
-- Claude desktop app: install the `alembra.plugin` file from the latest GitHub release.
+- Claude (desktop app and claude.ai): install from the official Claude plugin directory: https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory (or install the `alembra.plugin` file from the latest GitHub release).
+- Install in Gemini CLI: `gemini extensions install https://github.com/felipe-venturini/alembra` (listed in the Gemini CLI extension gallery, https://geminicli.com/extensions/). Update with `gemini extensions update alembra`.
 - Other agents: copy `plugins/alembra/skills/*` into the agent's Agent Skills folder.
 - First run: tell the agent "set up my second brain". It writes the vault's `AGENTS.md` plus a one-line `CLAUDE.md` bridge (`@AGENTS.md`).
 - Vaults created before v1.3.0 keep working with `CLAUDE.md`; migration to `AGENTS.md` is offered, never forced.

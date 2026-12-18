@@ -30,3 +30,8 @@ jobs:
           npx -y @anthropic-ai/claude-code plugin validate --strict plugins/alembra
           python3 .github/scripts/build_directory_tree.py "$RUNNER_TEMP/directory"
           npx -y @anthropic-ai/claude-code plugin validate --strict "$RUNNER_TEMP/directory"
+      - name: Gemini CLI extension (repository root and release bundle)
+        run: |
+          python3 .github/scripts/build_gemini_extension.py "$RUNNER_TEMP/gemini" --archives
+          npx -y @google/gemini-cli extensions validate .
+          npx -y @google/gemini-cli extensions validate "$RUNNER_TEMP/gemini/alembra"

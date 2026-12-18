@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-18
+
+### Added
+
+- **Gemini CLI extension.** Install with
+  `gemini extensions install https://github.com/felipe-venturini/alembra`.
+  The repository root is now a Gemini CLI extension (`gemini-extension.json`, a
+  `skills` link to `plugins/alembra/skills`, and the context file
+  `integrations/gemini/GEMINI.md`), so it can be listed in the
+  [Gemini CLI extension gallery](https://geminicli.com/extensions/). Each release
+  also ships `darwin.alembra.tar.gz`, `linux.alembra.tar.gz` and
+  `win32.alembra.zip`, which Gemini CLI downloads for the user's platform. They
+  include the 68 specialists as Gemini sub-agents (read-only tools only), built by
+  `.github/scripts/build_gemini_extension.py`.
+- Links to Alembra's page in the official Claude plugin directory in the READMEs,
+  the website and `llms.txt`.
+- `.github/FUNDING.yml` and a "Support Alembra" README section: **Sponsor** button for GitHub Sponsors and a PIX key.
+- CI now also checks the Claude directory listing fields (display name,
+  description, PNG icon, https documentation/support/privacy/terms URLs, plugin
+  README), and that the `release/directory` build keeps the plugin id
+  `mind-plus-plus`, the version, the `/mind-plus-plus:` commands and only accepted
+  file types. It also validates the Gemini manifest and the sub-agent format.
+
 ## [2.0.5] - 2026-12-18
 
 ### Added

@@ -20,7 +20,7 @@
 
 **Alembra إضافة مجانية ومفتوحة المصدر تجعل Obsidian دماغًا ثانيًا بالذكاء الاصطناعي.** تعمل مع [Claude](https://claude.ai/download) (تطبيق سطح المكتب وClaude Code)، ومع [OpenAI Codex](https://developers.openai.com/codex)، ومع أي وكيل يقرأ [`AGENTS.md`](https://agents.md) و[Agent Skills](https://agentskills.io) مثل Cursor وGitHub Copilot وGemini CLI وغيرها. تحوّل الاجتماعات إلى ملاحظات منظمة، وتتابع التزاماتك لكل عميل ومشروع، وتقدّم لك إحاطة كل صباح ومراجعة كل أسبوع، وتسجّل القرارات بصيغة ADR، وتحيل أسئلة العمل إلى 68 متخصصًا يعملون للقراءة فقط. كل شيء يبقى بصيغة Markdown في خزنة [Obsidian](https://obsidian.md) تملكها أنت: بلا قاعدة بيانات، وبلا ارتهان لمزوّد، ولا ترسل الإضافة بياناتك إلى أي مكان.
 
-**تنزيل → [أحدث إصدار](https://github.com/felipe-venturini/alembra/releases/latest)** · **التثبيت على → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [وكلاء آخرون](#other-agents)**
+**تنزيل → [أحدث إصدار](https://github.com/felipe-venturini/alembra/releases/latest)** · **التثبيت على → [دليل إضافات Claude](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory) · [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [Gemini CLI](#gemini-cli) · [وكلاء آخرون](#other-agents)**
 
 | **+2,800** | **+100** | **0** | **+600,000** |
 |:---:|:---:|:---:|:---:|
@@ -61,6 +61,7 @@
 | **Claude desktop** | إضافة (13 مهارة + 68 وكيلًا فرعيًا) | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | إضافة عبر السوق (مهارات + وكلاء فرعيون) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | إضافة عبر السوق (مهارات) + 68 وكيلًا أصليًا لـ Codex | [`codex plugin add`](#codex) |
+| **Gemini CLI** | Extension: skills + context + 68 sub-agents | [`gemini extensions install`](#gemini-cli) |
 | **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 تُضبط الخزنة بملف **`AGENTS.md`**، وهو المعيار المفتوح الذي تقرؤه معظم الوكلاء، إضافة إلى ملف `CLAUDE.md` من سطر واحد يستورده كي يحمّل Claude التعليمات نفسها.
@@ -121,6 +122,8 @@ participants: [Me, Ana Souza (ACME)]
 
 <a id="claude-desktop-app"></a>
 #### تطبيق Claude لسطح المكتب
+
+**الموصى به — من دليل إضافات Claude الرسمي:** افتح **[Alembra في دليل إضافات Claude](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory)** واضغط **تثبيت**. تصل التحديثات تلقائيًا.
 
 **الخيار 1: من الملف**
 
@@ -184,6 +187,21 @@ codex plugin add alembra@felipe-venturini
 لا توجد ذاكرة تخزين مؤقت للإضافة؟ شغّل `git clone https://github.com/felipe-venturini/alembra.git` وانسخ من `alembra/integrations/codex/agents/`. أعد تشغيل Codex واسأل *"ما وكلاء Alembra الذين يمكنك استخدامهم؟"*: يجب أن ترى أسماء مثل `vault-researcher`. ومن دون هذه الملفات يظل Alembra يعمل في Codex بوكلاء فرعيين عامّين.
 
 <a id="other-agents"></a>
+#### Gemini CLI
+
+Alembra [إضافة لـ Gemini CLI](https://geminicli.com/docs/extensions/) (وتظهر أيضًا في [معرض الإضافات](https://geminicli.com/extensions/)). في الطرفية (خارج جلسة Gemini):
+
+```bash
+gemini extensions install https://github.com/felipe-venturini/alembra
+```
+
+وافق على التنبيه، ثم شغّل Gemini CLI من مجلد الـ vault (`cd ~/Documents/Alembra && gemini`). تحقّق عبر `/extensions list` (يجب أن يظهر **alembra** مع 13 skill) وقل **"set up my second brain"**.
+
+- **التحديث:** `gemini extensions update alembra` (أو ثبّت مع `--auto-update`).
+- **ما تحصل عليه:** 13 skill، وملف سياق يطلب من Gemini قراءة `AGENTS.md` في الـ vault، و68 متخصصًا كوكلاء فرعيين للقراءة فقط.
+- **تعليمات الـ vault:** يقرأ Gemini CLI افتراضيًا `GEMINI.md` وليس `AGENTS.md`. يعرض الإعداد إنشاء `GEMINI.md` من سطر واحد (`@AGENTS.md`).
+- **إلغاء التثبيت:** `gemini extensions uninstall alembra`. لا تُمسّ ملاحظاتك.
+
 #### Cursor وCopilot وGemini CLI ووكلاء آخرون
 
 أي وكيل متوافق مع [Agent Skills](https://agentskills.io) يستخدم مهارات Alembra مباشرة:
