@@ -8,7 +8,7 @@ description: >-
 author: Felipe Venturini
 lang: en
 alembra_installs: 2800  # Claude plugin analytics through 2026-12-16; update with the stats in docs/_data/i18n
-alembra_version: "2.0.1"
+alembra_version: "2.0.2"
 image: /assets/img/social-preview.png
 logo: /assets/img/logo.svg
 locale: en_US
