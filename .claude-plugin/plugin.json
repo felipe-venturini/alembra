@@ -1,0 +1,51 @@
+{
+  "name": "mind-plus-plus",
+  "displayName": "Alembra: AI Second Brain",
+  "version": "2.0.5",
+  "description": "AI second brain for Obsidian: meeting notes, tasks, daily briefs and decisions in plain Markdown. Works with Claude, Codex and any AGENTS.md agent.",
+  "author": {
+    "name": "Felipe Venturini",
+    "url": "https://github.com/felipe-venturini"
+  },
+  "skills": [
+    "./skills/setup-alembra/",
+    "./skills/user-profile/",
+    "./skills/new-meeting/",
+    "./skills/meeting-prep/",
+    "./skills/capture-idea/",
+    "./skills/new-decision/",
+    "./skills/knowledge-search/",
+    "./skills/stakeholder-update/",
+    "./skills/daily-brief/",
+    "./skills/weekly-review/",
+    "./skills/process-inbox/",
+    "./skills/process-meeting-emails/",
+    "./skills/specialist/",
+    "./skills/setup-mind-plus-plus/"
+  ],
+  "homepage": "https://felipe-venturini.github.io/alembra/",
+  "repository": "https://github.com/felipe-venturini/alembra",
+  "keywords": [
+    "mind-plus-plus",
+    "second-brain",
+    "obsidian",
+    "pkm",
+    "knowledge-management",
+    "personal-knowledge-management",
+    "ai-agent",
+    "agents-md",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "meeting-notes",
+    "productivity",
+    "tasks",
+    "zettelkasten"
+  ],
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://felipe-venturini.github.io/alembra/README.html",
+  "supportUrl": "https://github.com/felipe-venturini/alembra/issues",
+  "privacyPolicyUrl": "https://github.com/felipe-venturini/alembra/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/felipe-venturini/alembra/blob/main/LICENSE"
+}
