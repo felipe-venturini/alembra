@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `.github/scripts/build_gemini_extension.py`.
 - Links to Alembra's page in the official Claude plugin directory in the READMEs,
   the website and `llms.txt`.
+- `.github/FUNDING.yml`: a **Sponsor** button for GitHub Sponsors.
 - CI now also checks the Claude directory listing fields (display name,
   description, PNG icon, https documentation/support/privacy/terms URLs, plugin
   README), and that the `release/directory` build keeps the plugin id
