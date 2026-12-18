@@ -22,6 +22,12 @@
 
 **Скачать → [последняя версия](https://github.com/felipe-venturini/alembra/releases/latest)** · **Установить для → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [другие агенты](#other-agents)**
 
+| **2 800+** | **100+** | **0** | **600 000+** |
+|:---:|:---:|:---:|:---:|
+| установок | организаций | удалений на сегодня | загрузок без единой ошибки |
+
+<sub>Аналитика плагинов Claude, 20 сентября – 16 декабря 2026 г.</sub>
+
 ---
 
 ## Впервые с таким сталкиваетесь? Начните здесь.
@@ -352,6 +358,8 @@ archive/                ← завершённое: переносится сю�
 ## Участие в проекте
 
 Alembra — проект с открытым кодом (MIT). Ошибки и идеи → [создайте issue](https://github.com/felipe-venturini/alembra/issues). Код → [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md). Если Alembra вам полезен, ⭐ на GitHub поможет другим его найти.
+
+🙌 **Впервые участвуете?** Выберите issue с меткой [good first issue](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) или [help wanted](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Перевод или новый специалист — отличный первый pull request, и для них не нужно писать код.
 
 <a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 

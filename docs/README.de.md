@@ -22,6 +22,12 @@
 
 **Herunterladen → [neueste Version](https://github.com/felipe-venturini/alembra/releases/latest)** · **Installieren für → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [andere Agenten](#other-agents)**
 
+| **2.800+** | **100+** | **0** | **600.000+** |
+|:---:|:---:|:---:|:---:|
+| Installationen | Organisationen | Deinstallationen bisher | Ladevorgänge, null Fehler |
+
+<sub>Claude-Plugin-Analytics, 20. Sep. – 16. Dez. 2026.</sub>
+
 ---
 
 ## Noch nie so etwas benutzt? Hier anfangen.
@@ -352,6 +358,8 @@ Sieh dir die [offenen Issues](https://github.com/felipe-venturini/alembra/issues
 ## Mitmachen
 
 Alembra ist Open Source (MIT). Fehler und Ideen → [Issue eröffnen](https://github.com/felipe-venturini/alembra/issues). Code → [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md). Wenn dir Alembra hilft, hilft ein ⭐ auf GitHub anderen, es zu finden.
+
+🙌 **Zum ersten Mal dabei?** Such dir ein Issue mit dem Label [good first issue](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) oder [help wanted](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) aus. Eine Übersetzung oder ein neuer Spezialist sind ein idealer erster Pull Request, ganz ohne Programmieren.
 
 <a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 

@@ -24,6 +24,12 @@
 
 **Download → [latest release](https://github.com/felipe-venturini/alembra/releases/latest)** · **Install for → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [other agents](#cursor-copilot-gemini-cli-and-other-agents)**
 
+| **2,800+** | **100+** | **0** | **600,000+** |
+|:---:|:---:|:---:|:---:|
+| installs | organizations | uninstalls so far | loads, zero errors |
+
+<sub>Claude plugin analytics, Sep 20 – Dec 16, 2026.</sub>
+
 ---
 
 ## Contents
@@ -411,6 +417,8 @@ Alembra is open source under the MIT license. Contributions are welcome — from
 - **New skills** → follow the format in `plugins/alembra/skills/*/SKILL.md` and open a PR
 
 If Alembra is useful to you, a ⭐ on GitHub helps other people find it.
+
+🙌 **First time contributing?** Pick an issue labeled [good first issue](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [help wanted](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). A translation or a new specialist makes a great first pull request, and you don't need to write code for either.
 
 <a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 
