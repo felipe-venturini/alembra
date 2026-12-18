@@ -1,7 +1,7 @@
 {
   "name": "mind-plus-plus",
   "displayName": "Alembra: AI Second Brain",
-  "version": "2.0.5",
+  "version": "2.1.0",
   "description": "AI second brain for Obsidian: meeting notes, tasks, daily briefs and decisions in plain Markdown. Works with Claude, Codex and any AGENTS.md agent.",
   "author": {
     "name": "Felipe Venturini",
