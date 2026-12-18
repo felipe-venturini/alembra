@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.5] - 2026-12-18
+
+### Added
+
+- `release/directory` branch for the Claude directory listing. Its settings only
+  let you change the tracked branch, and they read the repository root, so the
+  Release workflow now publishes `plugins/alembra/` as the root of that branch.
+  The plugin id there stays `mind-plus-plus`, so people who installed Alembra
+  from the directory keep getting updates. CI validates that tree on every PR.
+
 ## [2.0.4] - 2026-12-18
 
 ### Changed
@@ -399,6 +409,7 @@ have `CLAUDE.md` keep working.
 - Multi-language README, GitHub Pages, and canonical GitHub Wiki source
   (Home, Installation Guide, FAQ, Sync Strategies).
 
+[2.0.5]: https://github.com/felipe-venturini/alembra/compare/v2.0.4...v2.0.5
 [2.0.4]: https://github.com/felipe-venturini/alembra/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/felipe-venturini/alembra/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/felipe-venturini/alembra/compare/v2.0.1...v2.0.2

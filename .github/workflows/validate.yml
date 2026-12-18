@@ -28,3 +28,5 @@ jobs:
         run: |
           npx -y @anthropic-ai/claude-code plugin validate --strict .
           npx -y @anthropic-ai/claude-code plugin validate --strict plugins/alembra
+          python3 .github/scripts/build_directory_tree.py "$RUNNER_TEMP/directory"
+          npx -y @anthropic-ai/claude-code plugin validate --strict "$RUNNER_TEMP/directory"
