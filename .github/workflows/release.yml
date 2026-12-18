@@ -70,3 +70,26 @@ jobs:
           notes=$(awk -v v="${TAG#v}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md)
           # Creates the tag on this commit when it does not exist yet.
           gh release create "$TAG" alembra.plugin mind-plus-plus.plugin --target "$GITHUB_SHA" --title "Alembra $TAG" --notes "$notes"
+      - name: Sync the Claude directory branch
+        # The directory listing reads the repository root of the branch it tracks,
+        # so release/directory holds plugins/alembra/ at its root (see
+        # .github/scripts/build_directory_tree.py).
+        if: steps.check.outputs.publish == 'true'
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f plugins/alembra/plugin.json plugins/alembra/LICENSE
+          if git fetch --depth=1 origin release/directory; then
+            git worktree add -B release/directory "$RUNNER_TEMP/directory" FETCH_HEAD
+          else
+            git worktree add --orphan -b release/directory "$RUNNER_TEMP/directory"
+          fi
+          find "$RUNNER_TEMP/directory" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          python3 .github/scripts/build_directory_tree.py "$RUNNER_TEMP/directory"
+          cd "$RUNNER_TEMP/directory"
+          git add -A
+          if git diff --cached --quiet; then echo "release/directory already up to date"; exit 0; fi
+          git commit -m "Alembra $TAG for the Claude directory" -m "Built from $GITHUB_SHA by .github/scripts/build_directory_tree.py."
+          git push origin release/directory

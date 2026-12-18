@@ -28,6 +28,7 @@ the plugin folder that is not Markdown, text, JSON, YAML or an image (and any
 | `.codex-plugin/plugin.json` | Codex | The Codex plugin is the repo root; `skills` points at `./plugins/alembra/skills/` so `integrations/` stays reachable. |
 | `.agents/plugins/marketplace.json` | Codex | |
 | `integrations/agent-plugins/plugin.json` | Agent Plugins 1.0 hosts (portable manifest) | Paths are relative to `plugins/alembra/`; the release copies it into the `.plugin` bundle. Kept out of `plugins/alembra/` because the Claude directory flags a second manifest there. Holds OpenAI settings under `extensions.com.openai`. |
+| `release/directory` branch | Claude directory listing (tracks this branch; it reads the repo root) | **Generated** by the Release workflow from `plugins/alembra/` with `.github/scripts/build_directory_tree.py`. Plugin id there stays `mind-plus-plus` so directory installs keep updating. Never edit it by hand. |
 | `integrations/codex/agents/*.toml` | Codex custom agents (copied into a vault's `.codex/agents/` by setup) | **Generated** from `plugins/alembra/agents/*.md` — run `python3 .github/scripts/build_codex_agents.py` after editing any agent; CI checks they are in sync. |
 | `docs/` | GitHub Pages site | English README + translations, `llms.txt`. |
 
