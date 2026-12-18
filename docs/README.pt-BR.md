@@ -327,7 +327,7 @@ FAQ completo no [Wiki](https://github.com/felipe-venturini/alembra/wiki/FAQ).
 
 **O que é o Alembra?** Um plugin open-source de "segundo cérebro" que ensina um agente de IA (Claude, Codex ou qualquer agente compatível com `AGENTS.md`) a cuidar de um vault do Obsidian: atas, tarefas, briefs diários, revisões semanais, registros de decisão e busca no conhecimento, tudo em Markdown.
 
-**Funciona com Codex / ChatGPT ou só com o Claude?** Com os dois. O Alembra traz manifestos para o Claude (`.claude-plugin/`), para o Codex (`.codex-plugin/`, `.agents/plugins/`) e para o formato portátil Agent Plugins (`plugins/alembra/plugin.json`). As skills usam o padrão aberto Agent Skills e o vault usa `AGENTS.md`, então Cursor, GitHub Copilot, Gemini CLI e outros também funcionam.
+**Funciona com Codex / ChatGPT ou só com o Claude?** Com os dois. O Alembra traz manifestos para o Claude (`.claude-plugin/`), para o Codex (`.codex-plugin/`, `.agents/plugins/`) e para o formato portátil Agent Plugins (`integrations/agent-plugins/plugin.json`, dentro do pacote da release). As skills usam o padrão aberto Agent Skills e o vault usa `AGENTS.md`, então Cursor, GitHub Copilot, Gemini CLI e outros também funcionam.
 
 **É gratuito?** Sim, licença MIT. Você só paga pelo agente de IA que já usa.
 

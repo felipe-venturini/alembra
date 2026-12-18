@@ -55,7 +55,7 @@ skill's folder path explicitly (e.g. `"./skills/your-skill-name/"`).
 Listing the folder directly makes the `name:` frontmatter the authoritative
 invocation name. An unlisted skill is silently not loaded by Claude. Codex
 (`.codex-plugin/plugin.json` → `"skills": "./plugins/alembra/skills/"`) and Agent Plugins hosts
-(`plugins/alembra/plugin.json`) discover `plugins/alembra/skills/` automatically. The validator fails if a skill
+(`integrations/agent-plugins/plugin.json`, shipped in the release bundle) discover `plugins/alembra/skills/` automatically. The validator fails if a skill
 is not registered.
 
 **Guidelines for skill content:**
@@ -191,7 +191,7 @@ keys: the Claude directory refuses them), then regenerate the Codex copy with
 ## Releasing (maintainers)
 
 1. Bump `version` in `plugins/alembra/.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and
-   `plugins/alembra/plugin.json` (the validator fails if they differ) and in `docs/_config.yml` (`alembra_version`, used by the website JSON-LD).
+   `integrations/agent-plugins/plugin.json` (the validator fails if they differ) and in `docs/_config.yml` (`alembra_version`, used by the website JSON-LD).
 2. Move `[Unreleased]` notes in `CHANGELOG.md` under the new version.
 3. Merge the PR into `main`. That's it: the **Release** workflow sees a version with no
    release yet, validates, builds `alembra.plugin` (`.claude-plugin`, `agents`,

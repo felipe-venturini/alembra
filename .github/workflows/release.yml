@@ -55,6 +55,9 @@ jobs:
         if: steps.check.outputs.publish == 'true'
         run: |
           cp LICENSE plugins/alembra/LICENSE
+          # Portable Agent Plugins manifest: kept out of the plugin folder in git
+          # (the Claude directory flags it there) and added to the bundle here.
+          cp integrations/agent-plugins/plugin.json plugins/alembra/plugin.json
           (cd plugins/alembra && zip -r ../../alembra.plugin .claude-plugin agents skills plugin.json LICENSE)
           # Same bundle under the pre-2.0 name, so old download links keep working.
           cp alembra.plugin mind-plus-plus.plugin

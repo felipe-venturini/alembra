@@ -27,7 +27,7 @@ the plugin folder that is not Markdown, text, JSON, YAML or an image (and any
 | `.claude-plugin/marketplace.json` | Claude Code (and Codex, as legacy marketplace) | Marketplace name `felipe-venturini` — never rename. |
 | `.codex-plugin/plugin.json` | Codex | The Codex plugin is the repo root; `skills` points at `./plugins/alembra/skills/` so `integrations/` stays reachable. |
 | `.agents/plugins/marketplace.json` | Codex | |
-| `plugins/alembra/plugin.json` | Agent Plugins 1.0 hosts (portable manifest) | Holds OpenAI settings under `extensions.com.openai`. |
+| `integrations/agent-plugins/plugin.json` | Agent Plugins 1.0 hosts (portable manifest) | Paths are relative to `plugins/alembra/`; the release copies it into the `.plugin` bundle. Kept out of `plugins/alembra/` because the Claude directory flags a second manifest there. Holds OpenAI settings under `extensions.com.openai`. |
 | `integrations/codex/agents/*.toml` | Codex custom agents (copied into a vault's `.codex/agents/` by setup) | **Generated** from `plugins/alembra/agents/*.md` — run `python3 .github/scripts/build_codex_agents.py` after editing any agent; CI checks they are in sync. |
 | `docs/` | GitHub Pages site | English README + translations, `llms.txt`. |
 
@@ -42,7 +42,7 @@ the plugin folder that is not Markdown, text, JSON, YAML or an image (and any
    tag `v1.3.0` (Codex has no renames and rejects a manifest whose name differs from
    the entry), and the `setup-mind-plus-plus` alias skill. CI checks all three.
 2. **Keep versions in sync.** `version` must match in `plugins/alembra/.claude-plugin/plugin.json`,
-   `.codex-plugin/plugin.json` and `plugins/alembra/plugin.json`; add a `CHANGELOG.md` entry.
+   `.codex-plugin/plugin.json` and `integrations/agent-plugins/plugin.json`; add a `CHANGELOG.md` entry.
 3. **Register new skills** in `plugins/alembra/.claude-plugin/plugin.json` → `skills`. Codex and
    Agent Plugins hosts discover `plugins/alembra/skills/` automatically.
 4. **Model-agnostic wording.** Skill and agent bodies are instructions for *the
