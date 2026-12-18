@@ -30,6 +30,7 @@ the plugin folder that is not Markdown, text, JSON, YAML or an image (and any
 | `integrations/agent-plugins/plugin.json` | Agent Plugins 1.0 hosts (portable manifest) | Paths are relative to `plugins/alembra/`; the release copies it into the `.plugin` bundle. Kept out of `plugins/alembra/` because the Claude directory flags a second manifest there. Holds OpenAI settings under `extensions.com.openai`. |
 | `release/directory` branch | Claude directory listing (tracks this branch; it reads the repo root) | **Generated** by the Release workflow from `plugins/alembra/` with `.github/scripts/build_directory_tree.py`. Plugin id there stays `mind-plus-plus` so directory installs keep updating. Never edit it by hand. |
 | `integrations/codex/agents/*.toml` | Codex custom agents (copied into a vault's `.codex/agents/` by setup) | **Generated** from `plugins/alembra/agents/*.md` — run `python3 .github/scripts/build_codex_agents.py` after editing any agent; CI checks they are in sync. |
+| `gemini-extension.json`, `skills` (symlink), `integrations/gemini/GEMINI.md` | Gemini CLI (`gemini extensions install https://github.com/felipe-venturini/alembra`) and its gallery | The repo root is a Gemini extension: the gallery indexes `gemini-extension.json` at the root of `main`, and `skills` links to `plugins/alembra/skills`. Never add an `agents/` folder at the root (Gemini would load the Claude-format agents and fail). Releases also ship `darwin.alembra.tar.gz`, `linux.alembra.tar.gz` and `win32.alembra.zip`, **generated** by `.github/scripts/build_gemini_extension.py` (agents converted to Gemini sub-agents). |
 | `docs/` | GitHub Pages site | English README + translations, `llms.txt`. |
 
 ## Rules
@@ -43,7 +44,7 @@ the plugin folder that is not Markdown, text, JSON, YAML or an image (and any
    tag `v1.3.0` (Codex has no renames and rejects a manifest whose name differs from
    the entry), and the `setup-mind-plus-plus` alias skill. CI checks all three.
 2. **Keep versions in sync.** `version` must match in `plugins/alembra/.claude-plugin/plugin.json`,
-   `.codex-plugin/plugin.json` and `integrations/agent-plugins/plugin.json`; add a `CHANGELOG.md` entry.
+   `.codex-plugin/plugin.json`, `integrations/agent-plugins/plugin.json` and `gemini-extension.json`; add a `CHANGELOG.md` entry.
 3. **Register new skills** in `plugins/alembra/.claude-plugin/plugin.json` → `skills`. Codex and
    Agent Plugins hosts discover `plugins/alembra/skills/` automatically.
 4. **Model-agnostic wording.** Skill and agent bodies are instructions for *the

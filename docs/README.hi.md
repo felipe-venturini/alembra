@@ -20,7 +20,7 @@
 
 **Alembra Obsidian के लिए एक मुफ़्त और ओपन-सोर्स AI सेकंड ब्रेन प्लगइन है।** यह [Claude](https://claude.ai/download) (डेस्कटॉप ऐप और Claude Code), [OpenAI Codex](https://developers.openai.com/codex) और हर उस एजेंट के साथ काम करता है जो [`AGENTS.md`](https://agents.md) और [Agent Skills](https://agentskills.io) पढ़ता है: Cursor, GitHub Copilot, Gemini CLI और दूसरे। यह मीटिंग को व्यवस्थित नोट्स में बदलता है, हर क्लाइंट और प्रोजेक्ट के लिए आपके वादों पर नज़र रखता है, हर सुबह ब्रीफ़िंग और हर हफ़्ते समीक्षा देता है, फ़ैसलों को ADR के रूप में दर्ज करता है और कारोबारी सवालों को 68 केवल-पढ़ने वाले विशेषज्ञों तक पहुँचाता है। सब कुछ आपके अपने [Obsidian](https://obsidian.md) vault में Markdown के रूप में रहता है: कोई डेटाबेस नहीं, किसी कंपनी पर निर्भरता नहीं, और प्लगइन आपका डेटा कहीं नहीं भेजता।
 
-**डाउनलोड करें → [नवीनतम रिलीज़](https://github.com/felipe-venturini/alembra/releases/latest)** · **इसके लिए इंस्टॉल करें → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [दूसरे एजेंट](#other-agents)**
+**डाउनलोड करें → [नवीनतम रिलीज़](https://github.com/felipe-venturini/alembra/releases/latest)** · **इसके लिए इंस्टॉल करें → [Claude प्लगइन डायरेक्टरी](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory) · [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [Gemini CLI](#gemini-cli) · [दूसरे एजेंट](#other-agents)**
 
 | **2,800+** | **100+** | **0** | **600,000+** |
 |:---:|:---:|:---:|:---:|
@@ -61,6 +61,7 @@
 | **Claude desktop** | प्लगइन (13 स्किल + 68 सब-एजेंट) | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | मार्केटप्लेस से प्लगइन (स्किल + सब-एजेंट) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | मार्केटप्लेस से प्लगइन (स्किल) + 68 नेटिव Codex एजेंट | [`codex plugin add`](#codex) |
+| **Gemini CLI** | Extension: skills + context + 68 sub-agents | [`gemini extensions install`](#gemini-cli) |
 | **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 vault को एक **`AGENTS.md`** फ़ाइल से सेट किया जाता है, जो ज़्यादातर एजेंट पढ़ने वाला खुला मानक है, और साथ में एक लाइन की `CLAUDE.md` होती है जो उसे इम्पोर्ट करती है ताकि Claude भी वही निर्देश लोड करे।
@@ -121,6 +122,8 @@ participants: [Me, Ana Souza (ACME)]
 
 <a id="claude-desktop-app"></a>
 #### Claude डेस्कटॉप ऐप
+
+**सुझाया गया — Claude की आधिकारिक प्लगइन डायरेक्टरी से:** **[Claude प्लगइन डायरेक्टरी में Alembra](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory)** खोलें और **Install** पर क्लिक करें। अपडेट अपने-आप आते हैं।
 
 **विकल्प 1: फ़ाइल से**
 
@@ -184,6 +187,21 @@ Codex प्लगइन स्किल तो इंस्टॉल करत�
 प्लगइन कैश नहीं है? `git clone https://github.com/felipe-venturini/alembra.git` चलाएँ और `alembra/integrations/codex/agents/` से कॉपी करें। Codex दोबारा शुरू करें और पूछें *"तुम Alembra के कौन-से एजेंट इस्तेमाल कर सकते हो?"*: आपको `vault-researcher` जैसे नाम दिखने चाहिए। इन फ़ाइलों के बिना भी Alembra Codex में सामान्य सब-एजेंट के साथ काम करता है।
 
 <a id="other-agents"></a>
+#### Gemini CLI
+
+Alembra एक [Gemini CLI एक्सटेंशन](https://geminicli.com/docs/extensions/) है (यह [एक्सटेंशन गैलरी](https://geminicli.com/extensions/) में भी है)। टर्मिनल में (Gemini सेशन के बाहर):
+
+```bash
+gemini extensions install https://github.com/felipe-venturini/alembra
+```
+
+पुष्टि करें, फिर अपने vault फ़ोल्डर से Gemini CLI शुरू करें (`cd ~/Documents/Alembra && gemini`)। `/extensions list` से जाँचें (**alembra** 13 skills के साथ दिखना चाहिए) और कहें **"set up my second brain"**।
+
+- **अपडेट:** `gemini extensions update alembra` (या `--auto-update` के साथ इंस्टॉल करें)।
+- **क्या मिलता है:** 13 skills, एक कॉन्टेक्स्ट फ़ाइल जो Gemini से vault की `AGENTS.md` पढ़वाती है, और 68 विशेषज्ञ केवल-पढ़ने वाले सब-एजेंट के रूप में।
+- **Vault निर्देश:** Gemini CLI डिफ़ॉल्ट रूप से `GEMINI.md` पढ़ता है, `AGENTS.md` नहीं। सेटअप एक-लाइन `GEMINI.md` (`@AGENTS.md`) बनाने की पेशकश करता है।
+- **अनइंस्टॉल:** `gemini extensions uninstall alembra`। आपके नोट्स नहीं छुए जाते।
+
 #### Cursor, Copilot, Gemini CLI और दूसरे एजेंट
 
 कोई भी [Agent Skills](https://agentskills.io)-संगत एजेंट Alembra की स्किल सीधे इस्तेमाल करता है:

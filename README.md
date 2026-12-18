@@ -2,15 +2,17 @@
   <img src="plugins/alembra/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
-# Alembra — AI second brain for Obsidian (Claude Code, Codex & any AGENTS.md agent)
+# Alembra — AI second brain for Obsidian (Claude, Codex, Gemini CLI & any AGENTS.md agent)
 
 **Turn your AI agent into a proactive second brain: meeting notes, tasks, daily briefs and decisions — stored as plain Markdown in your own Obsidian vault.**
 
 [![Latest release](https://img.shields.io/github/v/release/felipe-venturini/alembra?label=release)](https://github.com/felipe-venturini/alembra/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Validate plugin](https://github.com/felipe-venturini/alembra/actions/workflows/validate.yml/badge.svg)](https://github.com/felipe-venturini/alembra/actions/workflows/validate.yml)
+[![Claude plugin directory](https://img.shields.io/badge/Claude-plugin%20directory-d97757)](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory)
 [![Works with Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-code-cli)
 [![Works with Codex](https://img.shields.io/badge/Codex-plugin-10a37f)](#codex)
+[![Gemini CLI extension](https://img.shields.io/badge/Gemini%20CLI-extension-4285f4)](#gemini-cli)
 [![AGENTS.md](https://img.shields.io/badge/AGENTS.md-compatible-4f46e5)](https://agents.md)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-13-7c3aed)](#13-skills)
 
@@ -20,9 +22,9 @@
 
 > 🔁 **Mind++ is now Alembra.** Same plugin, new name (v2.0.0). Already a Mind++ user? Your vault needs no changes and your install migrates; see [Upgrading from Mind++](#upgrading-from-mind-1x-to-alembra-20).
 
-**Alembra is a free, open-source AI second-brain plugin for Obsidian.** It works with [Claude](https://claude.ai/download) (desktop app and Claude Code), [OpenAI Codex](https://developers.openai.com/codex), and any coding agent that reads [`AGENTS.md`](https://agents.md) and [Agent Skills](https://agentskills.io) — Cursor, GitHub Copilot, Gemini CLI and more. It captures meetings into structured notes, tracks commitments per client and project, delivers a morning brief and a weekly review, records decisions as ADRs, and routes business questions to 68 read-only domain specialists. Everything is stored as plain Markdown in an [Obsidian](https://obsidian.md) vault you own — no database, no lock-in, no data sent anywhere by the plugin.
+**Alembra is a free, open-source AI second-brain plugin for Obsidian.** It works with [Claude](https://claude.ai/download) (desktop app and Claude Code), [OpenAI Codex](https://developers.openai.com/codex), [Gemini CLI](https://geminicli.com) (as an extension), and any coding agent that reads [`AGENTS.md`](https://agents.md) and [Agent Skills](https://agentskills.io) — Cursor, GitHub Copilot and more. It is listed in the [official Claude plugin directory](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory). It captures meetings into structured notes, tracks commitments per client and project, delivers a morning brief and a weekly review, records decisions as ADRs, and routes business questions to 68 read-only domain specialists. Everything is stored as plain Markdown in an [Obsidian](https://obsidian.md) vault you own — no database, no lock-in, no data sent anywhere by the plugin.
 
-**Download → [latest release](https://github.com/felipe-venturini/alembra/releases/latest)** · **Install for → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [other agents](#cursor-copilot-gemini-cli-and-other-agents)**
+**Download → [latest release](https://github.com/felipe-venturini/alembra/releases/latest)** · **Install for → [Claude (plugin directory)](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory) · [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [Gemini CLI](#gemini-cli) · [other agents](#cursor-copilot-and-other-agents)**
 
 | **2,800+** | **100+** | **0** | **600,000+** |
 |:---:|:---:|:---:|:---:|
@@ -80,10 +82,11 @@ If you've never heard of Obsidian or written a Markdown note, don't worry. Here'
 
 | Host | How Alembra runs | Install |
 |------|-----------------|---------|
-| **Claude desktop app** | Plugin (skills + 68 subagents) | [`.plugin` file](#claude-desktop-app) |
+| **Claude desktop app** | Plugin (skills + 68 subagents) | [Claude plugin directory](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory) or [`.plugin` file](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | Plugin via marketplace (skills + subagents) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Plugin via marketplace (skills) + 68 native Codex agents that setup installs | [`codex plugin marketplace add`](#codex) |
-| **Cursor, GitHub Copilot, Gemini CLI, others** | Agent Skills + `AGENTS.md` | [copy `plugins/alembra/skills/`](#cursor-copilot-gemini-cli-and-other-agents) |
+| **Gemini CLI** | Extension (skills + context + 68 sub-agents) | [`gemini extensions install`](#gemini-cli) |
+| **Cursor, GitHub Copilot, others** | Agent Skills + `AGENTS.md` | [copy `plugins/alembra/skills/`](#cursor-copilot-and-other-agents) |
 
 The vault itself is configured with an **`AGENTS.md`** file — the open standard most agents read — plus a one-line `CLAUDE.md` bridge so every Claude surface loads the same instructions.
 
@@ -147,6 +150,8 @@ Pick a folder on your computer. This is where every note, meeting, and decision 
 
 #### Claude desktop app
 
+**Recommended — from the official Claude plugin directory:** open **[Alembra in the Claude plugin directory](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory)** and click **Install**. Updates arrive automatically.
+
 **Option 1 — from the file:**
 
 1. Download the latest [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest) file
@@ -203,7 +208,22 @@ Codex plugins install skills but not agents, so Alembra ships its agents as nati
 
 No plugin cache (e.g. you use the skills without the plugin)? `git clone https://github.com/felipe-venturini/alembra.git` and copy from `alembra/integrations/codex/agents/`. Restart Codex, then check: ask *"which Alembra agents can you spawn?"* — you should see names like `vault-researcher` and `marketing-bi-insights`. After a plugin update, repeat the copy (or re-run setup) to refresh them. Without these files Alembra still works in Codex — the skills fall back to generic subagents.
 
-#### Cursor, Copilot, Gemini CLI and other agents
+#### Gemini CLI
+
+Alembra is a [Gemini CLI extension](https://geminicli.com/docs/extensions/) (it also appears in the [extension gallery](https://geminicli.com/extensions/)). In your terminal (not inside a Gemini session):
+
+```bash
+gemini extensions install https://github.com/felipe-venturini/alembra
+```
+
+Confirm the prompt, then start Gemini CLI from your vault folder (`cd ~/Documents/Alembra && gemini`). Check it with `/extensions list` (you should see **alembra** with 13 agent skills) and say **"set up my second brain"**.
+
+- **Updates:** `gemini extensions update alembra` (or install with `--auto-update`). Each GitHub release ships a ready-made bundle that Gemini CLI downloads for your platform.
+- **What you get:** the 13 skills, a short context file that tells Gemini to read your vault's `AGENTS.md`, and the 68 specialists as read-only Gemini sub-agents.
+- **Vault instructions:** Gemini CLI reads `GEMINI.md`, not `AGENTS.md`, by default. Setup offers to add a one-line `GEMINI.md` (`@AGENTS.md`) to your vault; or set `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` in `~/.gemini/settings.json`.
+- **Uninstall:** `gemini extensions uninstall alembra`. Your notes are not touched.
+
+#### Cursor, Copilot and other agents
 
 Any agent that supports [Agent Skills](https://agentskills.io) can use Alembra's skills directly:
 
@@ -218,7 +238,7 @@ Check your agent's docs for its skills folder. Hosts that support the [Agent Plu
 ### 4. Point your agent at your vault folder
 
 - **Desktop apps (Claude, ChatGPT/Codex):** select the folder you chose in step 2 as the project/workspace folder.
-- **CLIs (`claude`, `codex`, …):** start the agent from inside your vault folder — it uses the current directory as the project root.
+- **CLIs (`claude`, `codex`, `gemini`, …):** start the agent from inside your vault folder — it uses the current directory as the project root.
 
 ### 5. Run the setup
 
@@ -369,7 +389,9 @@ A short list — full FAQ on the [Wiki](https://github.com/felipe-venturini/alem
 
 **What is Alembra?** An open-source "second brain" plugin that teaches an AI agent (Claude, Codex, or any `AGENTS.md`-compatible agent) to manage an Obsidian vault: meeting notes, tasks, daily briefs, weekly reviews, decision records and knowledge search, all in plain Markdown.
 
-**Does it work with Codex / ChatGPT, or only Claude?** Both. Alembra ships manifests for Claude (`.claude-plugin/`), Codex (`.codex-plugin/`, `.agents/plugins/`) and the portable Agent Plugins format (`integrations/agent-plugins/plugin.json`, inside the release bundle). Its skills use the open Agent Skills format and the vault uses `AGENTS.md`, so Cursor, GitHub Copilot, Gemini CLI and other agents work too.
+**Does it work with Codex / ChatGPT or Gemini, or only Claude?** All of them. Alembra ships manifests for Claude (`.claude-plugin/`), Codex (`.codex-plugin/`, `.agents/plugins/`) and the portable Agent Plugins format (`integrations/agent-plugins/plugin.json`, inside the release bundle). It is also a Gemini CLI extension (`gemini-extension.json`; see [Gemini CLI](#gemini-cli)). Its skills use the open Agent Skills format and the vault uses `AGENTS.md`, so Cursor, GitHub Copilot and other agents work too.
+
+**Is Alembra in the official Claude plugin directory?** Yes: [Alembra in the Claude plugin directory](https://claude.ai/customize/plugins/id/fab74e03-03dd-47d3-8318-4625ed107587%40anthropic-plugin-directory?via=directory).
 
 **Is it free?** Yes — MIT-licensed. You only pay for whichever AI agent you already use.
 

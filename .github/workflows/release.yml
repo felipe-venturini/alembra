@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes a GitHub release (tag + Claude desktop bundle + CHANGELOG notes)
+# Publishes a GitHub release (tag + Claude desktop bundle + Gemini CLI archives + CHANGELOG notes)
 # whenever main carries a plugin version that has no release yet.
 # - Merge a PR that bumps the version in the manifests -> release vX.Y.Z is created.
 # - Merge a PR that keeps the version (docs, Dependabot...) -> nothing is published.
@@ -61,6 +61,11 @@ jobs:
           (cd plugins/alembra && zip -r ../../alembra.plugin .claude-plugin agents skills plugin.json LICENSE)
           # Same bundle under the pre-2.0 name, so old download links keep working.
           cp alembra.plugin mind-plus-plus.plugin
+      - name: Build Gemini CLI extension archives
+        # `gemini extensions install https://github.com/felipe-venturini/alembra` downloads
+        # the asset named after the user's platform (darwin./linux./win32.).
+        if: steps.check.outputs.publish == 'true'
+        run: python3 .github/scripts/build_gemini_extension.py "$RUNNER_TEMP/gemini" --archives
       - name: Publish release
         if: steps.check.outputs.publish == 'true'
         env:
@@ -69,7 +74,9 @@ jobs:
         run: |
           notes=$(awk -v v="${TAG#v}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md)
           # Creates the tag on this commit when it does not exist yet.
-          gh release create "$TAG" alembra.plugin mind-plus-plus.plugin --target "$GITHUB_SHA" --title "Alembra $TAG" --notes "$notes"
+          gh release create "$TAG" alembra.plugin mind-plus-plus.plugin \
+            "$RUNNER_TEMP"/gemini/darwin.alembra.tar.gz "$RUNNER_TEMP"/gemini/linux.alembra.tar.gz "$RUNNER_TEMP"/gemini/win32.alembra.zip \
+            --target "$GITHUB_SHA" --title "Alembra $TAG" --notes "$notes"
       - name: Sync the Claude directory branch
         # The directory listing reads the repository root of the branch it tracks,
         # so release/directory holds plugins/alembra/ at its root (see
