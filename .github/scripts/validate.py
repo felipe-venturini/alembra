@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Mind++ plugin: manifests, versions, skills and agents.
+"""Validate the Alembra plugin: manifests, versions, skills and agents.
 
 Usage: python3 .github/scripts/validate.py   (requires PyYAML)
 Exits non-zero and prints every problem found.
@@ -17,7 +17,8 @@ except ImportError:  # pragma: no cover
     sys.exit("PyYAML is required: pip install pyyaml")
 
 ROOT = Path(__file__).resolve().parents[2]
-PLUGIN_NAME = "mind-plus-plus"
+PLUGIN_NAME = "alembra"
+LEGACY_NAME = "mind-plus-plus"  # name before v2.0.0; keep the shims below for all of 2.x
 MARKETPLACE_NAME = "felipe-venturini"
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DOMAINS = {"marketing", "tech", "finance", "hr", "dp", "legal", "admin"}
@@ -106,6 +107,20 @@ for rel, market in (
     if market and PLUGIN_NAME not in names:
         err(f"{rel}: does not list '{PLUGIN_NAME}'")
 
+# Mind++ -> Alembra rename shims (see AGENTS.md, rule 1).
+if cmarket and (cmarket.get("renames") or {}).get(LEGACY_NAME) != PLUGIN_NAME:
+    err(f".claude-plugin/marketplace.json: renames must map '{LEGACY_NAME}' to '{PLUGIN_NAME}' (migrates Claude installs)")
+if cmarket and LEGACY_NAME in [p.get("name") for p in cmarket.get("plugins", [])]:
+    err(f".claude-plugin/marketplace.json: '{LEGACY_NAME}' must live in renames, not in plugins")
+if amarket:
+    entries = {p.get("name"): p for p in amarket.get("plugins", [])}
+    if LEGACY_NAME not in entries:
+        err(f".agents/plugins/marketplace.json: keep the legacy '{LEGACY_NAME}' entry (Codex has no renames)")
+    elif PLUGIN_NAME in entries and entries[LEGACY_NAME].get("source") != entries[PLUGIN_NAME].get("source"):
+        err(f".agents/plugins/marketplace.json: legacy '{LEGACY_NAME}' entry must use the same source as '{PLUGIN_NAME}'")
+if not (ROOT / "skills" / f"setup-{LEGACY_NAME}" / "SKILL.md").exists():
+    err(f"skills/setup-{LEGACY_NAME}/: keep the legacy alias of setup-{PLUGIN_NAME} during 2.x")
+
 # --- Skills ------------------------------------------------------------------
 skill_dirs = sorted(p.parent for p in (ROOT / "skills").glob("*/SKILL.md"))
 registered = {s.rstrip("/").removeprefix("./") for s in claude.get("skills", [])}
@@ -166,4 +181,4 @@ if errors:
     for e in errors:
         print(f"  - {e}")
     sys.exit(1)
-print(f"✓ Mind++ {version}: {len(skill_dirs)} skills, {len(agent_files)} agents, manifests in sync")
+print(f"✓ Alembra {version}: {len(skill_dirs)} skills, {len(agent_files)} agents, manifests in sync")

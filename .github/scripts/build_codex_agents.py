@@ -20,7 +20,7 @@ SRC = ROOT / "agents"
 OUT = ROOT / "integrations" / "codex" / "agents"
 
 PREAMBLE = """\
-This is a Mind++ agent running in Codex. Tool names below come from the original
+This is a Alembra agent running in Codex. Tool names below come from the original
 definition: "Read" = read a file, "Glob" = list files by pattern, "Grep" = search file
 contents — use read-only shell commands (cat, ls, find, rg/grep) for them.
 You are strictly READ-ONLY: never create, edit, move or delete files.

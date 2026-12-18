@@ -8,7 +8,7 @@ arguments: [domain]
 
 ## What this skill does
 
-Acts as the single entry point to Mind++'s specialist agents. It captures the
+Acts as the single entry point to Alembra's specialist agents. It captures the
 user's request, loads the relevant vault history, discovers the specialist agents
 for the requested domain, and hands routing and arbitration to the universal
 `specialist-judge` agent. The judge picks the minimal set of specialists to run,
@@ -35,8 +35,8 @@ The domain is the first argument (`$domain` / `$0`), e.g. `marketing`.
 
 > Invocation note: use `/specialist marketing ...` (space, domain as argument).
 > Do **not** use `/specialist:marketing` — the colon is reserved for plugin namespaces.
-> For fully-qualified invocation use `/mind-plus-plus:specialist marketing <pedido>`.
-> Hosts without slash commands (e.g. an `@mind-plus-plus` mention in Codex, or plain natural language
+> For fully-qualified invocation use `/alembra:specialist marketing <pedido>`.
+> Hosts without slash commands (e.g. an `@alembra` mention in Codex, or plain natural language
 > such as "use the specialist skill for marketing: …") work the same way.
 
 ---
@@ -72,7 +72,7 @@ Collect candidate file paths (cap ~15, newest first). Never read
 
 ## Step 4 — Discover the domain's agents
 
-List the Mind++ plugin's `agents/` folder (it sits next to this skill's
+List the Alembra plugin's `agents/` folder (it sits next to this skill's
 `skills/` folder — `../../agents/` relative to this file) and select agents whose frontmatter contains
 `domain: {domain}`. Do **not** parse agent names or paths — filter on the
 `domain` field. The `discipline` field groups agents within a domain but is not

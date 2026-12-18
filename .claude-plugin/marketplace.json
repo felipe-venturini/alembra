@@ -1,14 +1,17 @@
 {
   "name": "felipe-venturini",
-  "description": "Felipe Venturini's plugin catalog — home of Mind++, the AI second brain for Obsidian (Claude Code, Codex, and any AGENTS.md-compatible agent)",
+  "description": "Felipe Venturini's plugin catalog — home of Alembra (formerly Mind++), the AI second brain for Obsidian (Claude Code, Codex, and any AGENTS.md-compatible agent)",
   "owner": {
     "name": "Felipe Venturini"
   },
   "plugins": [
     {
-      "name": "mind-plus-plus",
+      "name": "alembra",
       "description": "Your AI second brain for Obsidian — captures meetings, tracks commitments, delivers daily briefs, and keeps a living Markdown knowledge base. Works with Claude Code, Codex, and any AGENTS.md-compatible agent.",
       "source": "./"
     }
-  ]
+  ],
+  "renames": {
+    "mind-plus-plus": "alembra"
+  }
 }

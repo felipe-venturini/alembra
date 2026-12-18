@@ -1,6 +1,6 @@
 # Obsidian assets — conventions, Bases, templates, settings
 
-Reference for `setup-mind-plus-plus` (Step 4b). Write these files **only if they do
+Reference for `setup-alembra` (Step 4b). Write these files **only if they do
 not exist yet** — never overwrite a user's file. Everything here also works with
 notes created before v1.3.0 (they are matched by tag and folder as a fallback).
 
@@ -8,7 +8,7 @@ notes created before v1.3.0 (they are matched by tag and folder as a fallback).
 
 ## 1. Note properties (frontmatter)
 
-Every note Mind++ creates has `title`, `date` and `tags` (as before) plus a typed
+Every note Alembra creates has `title`, `date` and `tags` (as before) plus a typed
 `type` property so Obsidian **Bases** can query it. Link-valued properties are
 quoted wikilinks.
 

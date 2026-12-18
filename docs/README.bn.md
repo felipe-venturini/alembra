@@ -1,24 +1,26 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/mind-plus-plus/main/.claude-plugin/icon.png" alt="Mind++ logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
-# Mind++ — Obsidian-এর জন্য AI সেকেন্ড ব্রেইন (Claude Code, Codex এবং যেকোনো AGENTS.md এজেন্ট)
+# Alembra — Obsidian-এর জন্য AI সেকেন্ড ব্রেইন (Claude Code, Codex এবং যেকোনো AGENTS.md এজেন্ট)
 
 **আপনার AI এজেন্টকে একটি সক্রিয় সেকেন্ড ব্রেইনে পরিণত করুন: মিটিং নোট, কাজ, প্রতিদিনের ব্রিফিং আর সিদ্ধান্ত, সব আপনার নিজের Obsidian vault-এ সাধারণ Markdown হিসেবে সংরক্ষিত।**
 
-[![Latest release](https://img.shields.io/github/v/release/felipe-venturini/mind-plus-plus?label=release)](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/felipe-venturini/alembra?label=release)](https://github.com/felipe-venturini/alembra/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/alembra/blob/main/LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-code-cli)
 [![Codex](https://img.shields.io/badge/Codex-plugin-10a37f)](#codex)
 [![AGENTS.md](https://img.shields.io/badge/AGENTS.md-compatible-4f46e5)](https://agents.md)
 
 > 🌍 যেসব ভাষায় পাওয়া যায়: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
-> 📖 **ডকুমেন্টেশন ও গাইড** → [GitHub Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki) · 🌐 **ওয়েবসাইট** → [felipe-venturini.github.io/mind-plus-plus](https://felipe-venturini.github.io/mind-plus-plus)
+> 📖 **ডকুমেন্টেশন ও গাইড** → [GitHub Wiki](https://github.com/felipe-venturini/alembra/wiki) · 🌐 **ওয়েবসাইট** → [felipe-venturini.github.io/alembra](https://felipe-venturini.github.io/alembra)
 
-**Mind++ হলো Obsidian-এর জন্য একটি বিনামূল্যের, ওপেন-সোর্স AI সেকেন্ড ব্রেইন প্লাগইন।** এটি [Claude](https://claude.ai/download) (ডেস্কটপ অ্যাপ ও Claude Code), [OpenAI Codex](https://developers.openai.com/codex) এবং [`AGENTS.md`](https://agents.md) ও [Agent Skills](https://agentskills.io) পড়ে এমন যেকোনো এজেন্টের সঙ্গে কাজ করে: Cursor, GitHub Copilot, Gemini CLI এবং আরও অনেক। এটি মিটিংকে গোছানো নোটে পরিণত করে, প্রতিটি ক্লায়েন্ট ও প্রজেক্টে আপনার প্রতিশ্রুতির হিসাব রাখে, প্রতিদিন সকালে ব্রিফিং আর প্রতি সপ্তাহে রিভিউ দেয়, সিদ্ধান্তগুলো ADR হিসেবে লিখে রাখে এবং ব্যবসায়িক প্রশ্ন 68 জন শুধু-পড়া বিশেষজ্ঞের কাছে পাঠায়। সবকিছু আপনার নিজের [Obsidian](https://obsidian.md) vault-এ Markdown হিসেবে থাকে: কোনো ডেটাবেস নেই, কোনো কোম্পানির ওপর নির্ভরতা নেই, আর প্লাগইন আপনার ডেটা কোথাও পাঠায় না।
+> 🔁 **Mind++-এর নাম এখন Alembra।** একই প্লাগইন, নতুন নাম (v2.0.0)। আগে থেকেই Mind++ ব্যবহার করছেন? আপনার vault-এ কোনো পরিবর্তন লাগবে না এবং ইনস্টলেশন নিজে থেকেই স্থানান্তরিত হয়; দেখুন [Mind++ থেকে আপগ্রেড](#alembra-2)।
 
-**ডাউনলোড → [সর্বশেষ রিলিজ](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)** · **যেখানে ইনস্টল করবেন → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [অন্যান্য এজেন্ট](#other-agents)**
+**Alembra হলো Obsidian-এর জন্য একটি বিনামূল্যের, ওপেন-সোর্স AI সেকেন্ড ব্রেইন প্লাগইন।** এটি [Claude](https://claude.ai/download) (ডেস্কটপ অ্যাপ ও Claude Code), [OpenAI Codex](https://developers.openai.com/codex) এবং [`AGENTS.md`](https://agents.md) ও [Agent Skills](https://agentskills.io) পড়ে এমন যেকোনো এজেন্টের সঙ্গে কাজ করে: Cursor, GitHub Copilot, Gemini CLI এবং আরও অনেক। এটি মিটিংকে গোছানো নোটে পরিণত করে, প্রতিটি ক্লায়েন্ট ও প্রজেক্টে আপনার প্রতিশ্রুতির হিসাব রাখে, প্রতিদিন সকালে ব্রিফিং আর প্রতি সপ্তাহে রিভিউ দেয়, সিদ্ধান্তগুলো ADR হিসেবে লিখে রাখে এবং ব্যবসায়িক প্রশ্ন 68 জন শুধু-পড়া বিশেষজ্ঞের কাছে পাঠায়। সবকিছু আপনার নিজের [Obsidian](https://obsidian.md) vault-এ Markdown হিসেবে থাকে: কোনো ডেটাবেস নেই, কোনো কোম্পানির ওপর নির্ভরতা নেই, আর প্লাগইন আপনার ডেটা কোথাও পাঠায় না।
+
+**ডাউনলোড → [সর্বশেষ রিলিজ](https://github.com/felipe-venturini/alembra/releases/latest)** · **যেখানে ইনস্টল করবেন → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [অন্যান্য এজেন্ট](#other-agents)**
 
 ---
 
@@ -26,15 +28,15 @@
 
 **Obsidian** একটি বিনামূল্যের অ্যাপ ([obsidian.md](https://obsidian.md)), যা আপনার কম্পিউটারে `.md` (Markdown) টেক্সট ফাইলের একটি ফোল্ডার পড়ে সুন্দর, পরস্পর-সংযুক্ত নোটবুকের মতো দেখায়। সবকিছু সাধারণ টেক্সট বলে **আপনার নোট চিরকাল আপনারই থাকে**: কোনো সাবস্ক্রিপশন নেই, হারিয়ে যেতে পারে এমন কোনো কোম্পানিও নেই।
 
-**AI এজেন্ট** (Claude: [claude.ai/download](https://claude.ai/download) বা কমান্ড লাইন `claude`; Codex: ChatGPT ডেস্কটপ অ্যাপ বা কমান্ড লাইন `codex`; বা অন্য কোনো) আপনার কম্পিউটারে ফাইল পড়তে ও লিখতে পারে। Mind++ ইনস্টল করলে এজেন্ট ওই ফোল্ডারে নোট সাজানোর একটি নির্দিষ্ট পদ্ধতি শিখে নেয়: আপনি যখন বলেন "রাহুলের সঙ্গে আমার একটা মিটিং হয়েছে", তখন সে মিটিং নোট লেখে, কাজগুলো আলাদা করে এবং আপনার কাজের তালিকা আপডেট করে।
+**AI এজেন্ট** (Claude: [claude.ai/download](https://claude.ai/download) বা কমান্ড লাইন `claude`; Codex: ChatGPT ডেস্কটপ অ্যাপ বা কমান্ড লাইন `codex`; বা অন্য কোনো) আপনার কম্পিউটারে ফাইল পড়তে ও লিখতে পারে। Alembra ইনস্টল করলে এজেন্ট ওই ফোল্ডারে নোট সাজানোর একটি নির্দিষ্ট পদ্ধতি শিখে নেয়: আপনি যখন বলেন "রাহুলের সঙ্গে আমার একটা মিটিং হয়েছে", তখন সে মিটিং নোট লেখে, কাজগুলো আলাদা করে এবং আপনার কাজের তালিকা আপডেট করে।
 
-**ডেভেলপার হওয়ার দরকার নেই।** Git বা YAML জানার দরকার নেই। কাঠামো Mind++ সামলায়; আপনি শুধু এজেন্টের সঙ্গে কথা বলেন।
+**ডেভেলপার হওয়ার দরকার নেই।** Git বা YAML জানার দরকার নেই। কাঠামো Alembra সামলায়; আপনি শুধু এজেন্টের সঙ্গে কথা বলেন।
 
 > 💡 **"টার্মিনাল" কী?** এটি সেই অ্যাপ যেখানে কমান্ড টাইপ করা হয়: macOS-এ **Terminal**, Windows-এ **PowerShell**। নিচে কোনো কোড ব্লক দেখলে সেটি কপি করে টার্মিনালে পেস্ট করুন এবং Enter চাপুন। আপনি যদি শুধু ডেস্কটপ অ্যাপ (Claude বা ChatGPT) ব্যবহার করেন, তাহলে এটি খুব কমই লাগবে।
 
 ---
 
-## কেন Mind++?
+## কেন Alembra?
 
 - **কোনো কোম্পানির ওপর নির্ভরতা নেই**: আপনার ডেটা `.md` ফাইল, যেকোনো এডিটরে খোলা যায়
 - **কোনো মডেলের ওপর নির্ভরতা নেই**: একই vault Claude, Codex এবং যেকোনো `AGENTS.md`-সামঞ্জস্যপূর্ণ এজেন্টে চলে
@@ -61,7 +63,7 @@ vault সেট করা হয় একটি **`AGENTS.md`** ফাইল �
 
 ## কাজ করতে দেখুন
 
-আপনি একটি ট্রান্সক্রিপ্ট পেস্ট করেন (বা শুধু বলেন *"ACME-র সঙ্গে Q1 লঞ্চ নিয়ে আমার মিটিং হয়েছে: বাজেট অনুমোদিত, Ana শুক্রবারের মধ্যে সংশোধিত পরিকল্পনা পাঠাবে"*)। Mind++ তিনটি জিনিস লেখে:
+আপনি একটি ট্রান্সক্রিপ্ট পেস্ট করেন (বা শুধু বলেন *"ACME-র সঙ্গে Q1 লঞ্চ নিয়ে আমার মিটিং হয়েছে: বাজেট অনুমোদিত, Ana শুক্রবারের মধ্যে সংশোধিত পরিকল্পনা পাঠাবে"*)। Alembra তিনটি জিনিস লেখে:
 
 **1. মিটিং নোট** — `clients/acme/meetings/2026-12-17 Q1 launch kickoff.md`
 
@@ -99,28 +101,28 @@ participants: [Me, Ana Souza (ACME)]
 |------|------|------|
 | **একটি AI এজেন্ট (আবশ্যক)** | প্লাগইন চালায়; যেকোনো একটি বেছে নিন | [Claude](https://claude.ai/download) · [Claude Code](https://code.claude.com/docs) · [Codex](https://developers.openai.com/codex) |
 | **Obsidian** | আপনার নোট দেখার ভিজ্যুয়াল ব্রাউজার (জোরালোভাবে সুপারিশকৃত) | [obsidian.md](https://obsidian.md) |
-| **সিঙ্ক (ঐচ্ছিক)** | ব্যাকআপ এবং যেকোনো জায়গা থেকে অ্যাক্সেস: [Obsidian Git](https://github.com/Vinzent03/obsidian-git), Google Drive, iCloud, OneDrive বা Dropbox | [Sync Strategies](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) |
+| **সিঙ্ক (ঐচ্ছিক)** | ব্যাকআপ এবং যেকোনো জায়গা থেকে অ্যাক্সেস: [Obsidian Git](https://github.com/Vinzent03/obsidian-git), Google Drive, iCloud, OneDrive বা Dropbox | [Sync Strategies](https://github.com/felipe-venturini/alembra/wiki/Sync-Strategies) |
 
 ### 2. vault কোথায় থাকবে তা ঠিক করুন
 
 আপনার কম্পিউটারে একটি ফোল্ডার বেছে নিন। সব নোট, মিটিং আর সিদ্ধান্ত এখানেই সংরক্ষিত হবে।
 
-- **সবচেয়ে সহজ**: `~/Documents/Mind++`-এর মতো একটি ফোল্ডার তৈরি করুন
-- **স্বয়ংক্রিয় ক্লাউড ব্যাকআপসহ**: এটি একটি সিঙ্ক ফোল্ডারের ভেতরে তৈরি করুন (`~/Google Drive/Mind++`, `~/OneDrive/Mind++`, `~/Dropbox/Mind++` বা iCloud Drive)
+- **সবচেয়ে সহজ**: `~/Documents/Alembra`-এর মতো একটি ফোল্ডার তৈরি করুন
+- **স্বয়ংক্রিয় ক্লাউড ব্যাকআপসহ**: এটি একটি সিঙ্ক ফোল্ডারের ভেতরে তৈরি করুন (`~/Google Drive/Alembra`, `~/OneDrive/Alembra`, `~/Dropbox/Alembra` বা iCloud Drive)
 - **অভিজ্ঞ ব্যবহারকারী**: ব্যক্তিগত GitHub রিপোজিটরিতে vault-এর সংস্করণ রাখতে [Obsidian Git](https://github.com/Vinzent03/obsidian-git) ব্যবহার করুন
 
-### 3. Mind++ প্লাগইন ইনস্টল করুন
+### 3. Alembra প্লাগইন ইনস্টল করুন
 
 <a id="claude-desktop-app"></a>
 #### Claude ডেস্কটপ অ্যাপ
 
 **বিকল্প ১: ফাইল থেকে**
 
-1. ফাইলটি ডাউনলোড করুন [`mind-plus-plus.plugin`](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
+1. ফাইলটি ডাউনলোড করুন [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest)
 2. Claude খুলুন → **Settings** → **Plugins**
 3. `.plugin` ফাইলটি প্যানেলে টেনে আনুন (বা **Install from file**-এ ক্লিক করুন)
 
-**বিকল্প ২: মার্কেটপ্লেস থেকে (আপডেট পাবেন):** Claude → **Settings** → **Plugins**-এ এই URL দিয়ে একটি মার্কেটপ্লেস যোগ করুন `https://github.com/felipe-venturini/mind-plus-plus`
+**বিকল্প ২: মার্কেটপ্লেস থেকে (আপডেট পাবেন):** Claude → **Settings** → **Plugins**-এ এই URL দিয়ে একটি মার্কেটপ্লেস যোগ করুন `https://github.com/felipe-venturini/alembra`
 
 <a id="claude-code-cli"></a>
 #### Claude Code (CLI)
@@ -128,14 +130,14 @@ participants: [Me, Ana Souza (ACME)]
 Claude Code (v2.1.275+)-এর ভেতরে, এক ধাপে:
 
 ```
-/plugin install mind-plus-plus --marketplace felipe-venturini/mind-plus-plus
+/plugin install alembra --marketplace felipe-venturini/alembra
 ```
 
 অথবা টার্মিনাল থেকে:
 
 ```bash
-claude plugins marketplace add https://github.com/felipe-venturini/mind-plus-plus.git
-claude plugins install mind-plus-plus@felipe-venturini
+claude plugins marketplace add https://github.com/felipe-venturini/alembra.git
+claude plugins install alembra@felipe-venturini
 ```
 
 Claude Code আবার চালু করুন (`/quit` করে আবার খুলুন)।
@@ -146,43 +148,43 @@ Claude Code আবার চালু করুন (`/quit` করে আবা�
 টার্মিনালে পেস্ট করুন:
 
 ```bash
-codex plugin marketplace add felipe-venturini/mind-plus-plus
-codex plugin add mind-plus-plus@felipe-venturini
+codex plugin marketplace add felipe-venturini/alembra
+codex plugin add alembra@felipe-venturini
 ```
 
 অথবা মার্কেটপ্লেস যোগ করার পর Codex-এর ভেতরে `/plugins` দিয়ে ইনস্টল করুন।
 
-**Codex ডেস্কটপ অ্যাপ (ChatGPT / Codex):** অ্যাপ আর কমান্ড লাইন একই প্লাগইন কনফিগারেশন (`~/.codex`) ব্যবহার করে। ওপরের দুটি কমান্ড একবার টার্মিনালে চালান, অ্যাপ আবার চালু করুন, তাহলে Mind++ **Plugins**-এ দেখা যাবে। স্কিলগুলো সাধারণ ভাষায় বা `@mind-plus-plus` উল্লেখ করে ব্যবহার করুন।
+**Codex ডেস্কটপ অ্যাপ (ChatGPT / Codex):** অ্যাপ আর কমান্ড লাইন একই প্লাগইন কনফিগারেশন (`~/.codex`) ব্যবহার করে। ওপরের দুটি কমান্ড একবার টার্মিনালে চালান, অ্যাপ আবার চালু করুন, তাহলে Alembra **Plugins**-এ দেখা যাবে। স্কিলগুলো সাধারণ ভাষায় বা `@alembra` উল্লেখ করে ব্যবহার করুন।
 
 <a id="codex-agents"></a>
 ##### Codex-এ 68 জন বিশেষজ্ঞ এজেন্ট ইনস্টল করুন (সুপারিশকৃত)
 
-Codex প্লাগইন স্কিল ইনস্টল করে, কিন্তু এজেন্ট নয়; তাই Mind++ তার এজেন্টগুলো Codex-এর নেটিভ ফরম্যাটে [`integrations/codex/agents/`](https://github.com/felipe-venturini/mind-plus-plus/tree/main/integrations/codex/agents)-এ দেয়। একটি উপায় বেছে নিন:
+Codex প্লাগইন স্কিল ইনস্টল করে, কিন্তু এজেন্ট নয়; তাই Alembra তার এজেন্টগুলো Codex-এর নেটিভ ফরম্যাটে [`integrations/codex/agents/`](https://github.com/felipe-venturini/alembra/tree/main/integrations/codex/agents)-এ দেয়। একটি উপায় বেছে নিন:
 
 - **স্বয়ংক্রিয়ভাবে:** আপনার vault-এ Codex-কে বলুন **"আমার সেকেন্ড ব্রেইন সেট আপ করো"** এবং এজেন্ট ইনস্টল করার প্রস্তাবে রাজি হন। সেটআপ সেগুলো vault-এর `.codex/agents/`-এ কপি করে দেয়।
 - **হাতে, শুধু এই vault-এর জন্য** (macOS / Linux):
   ```bash
-  cd ~/Documents/Mind++
+  cd ~/Documents/Alembra
   mkdir -p .codex/agents
-  cp ~/.codex/plugins/cache/felipe-venturini/mind-plus-plus/*/integrations/codex/agents/*.toml .codex/agents/
+  cp ~/.codex/plugins/cache/felipe-venturini/alembra/*/integrations/codex/agents/*.toml .codex/agents/
   ```
 - **হাতে, সব প্রজেক্টের জন্য:** একই ফাইলগুলো `~/.codex/agents/`-এ কপি করুন।
 - **Windows (PowerShell):**
   ```powershell
   New-Item -ItemType Directory -Force "$HOME\.codex\agents" | Out-Null
-  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\mind-plus-plus\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
+  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\alembra\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
   ```
 
-প্লাগইন ক্যাশ নেই? `git clone https://github.com/felipe-venturini/mind-plus-plus.git` চালান এবং `mind-plus-plus/integrations/codex/agents/` থেকে কপি করুন। Codex আবার চালু করে জিজ্ঞেস করুন *"তুমি Mind++-এর কোন কোন এজেন্ট ব্যবহার করতে পারো?"*: `vault-researcher`-এর মতো নাম দেখতে পাওয়া উচিত। এই ফাইলগুলো ছাড়াও Mind++ Codex-এ সাধারণ সাব-এজেন্ট দিয়ে কাজ করে।
+প্লাগইন ক্যাশ নেই? `git clone https://github.com/felipe-venturini/alembra.git` চালান এবং `alembra/integrations/codex/agents/` থেকে কপি করুন। Codex আবার চালু করে জিজ্ঞেস করুন *"তুমি Alembra-এর কোন কোন এজেন্ট ব্যবহার করতে পারো?"*: `vault-researcher`-এর মতো নাম দেখতে পাওয়া উচিত। এই ফাইলগুলো ছাড়াও Alembra Codex-এ সাধারণ সাব-এজেন্ট দিয়ে কাজ করে।
 
 <a id="other-agents"></a>
 #### Cursor, Copilot, Gemini CLI এবং অন্যান্য এজেন্ট
 
-যেকোনো [Agent Skills](https://agentskills.io)-সামঞ্জস্যপূর্ণ এজেন্ট সরাসরি Mind++-এর স্কিল ব্যবহার করে:
+যেকোনো [Agent Skills](https://agentskills.io)-সামঞ্জস্যপূর্ণ এজেন্ট সরাসরি Alembra-এর স্কিল ব্যবহার করে:
 
 ```bash
-git clone https://github.com/felipe-venturini/mind-plus-plus.git
-cp -R mind-plus-plus/skills/* ~/.agents/skills/
+git clone https://github.com/felipe-venturini/alembra.git
+cp -R alembra/skills/* ~/.agents/skills/
 ```
 
 স্কিল ফোল্ডার কোথায়, তা আপনার এজেন্টের ডকুমেন্টেশনে দেখুন।
@@ -190,7 +192,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 ### 4. vault ফোল্ডারে আপনার এজেন্ট খুলুন
 
 - **ডেস্কটপ অ্যাপ (Claude, ChatGPT/Codex):** ধাপ ২-এর ফোল্ডারটি প্রজেক্ট ফোল্ডার হিসেবে বেছে নিন।
-- **কমান্ড লাইন (`claude`, `codex`):** ফোল্ডারে যান (`cd ~/Documents/Mind++`) এবং সেখান থেকে `claude` বা `codex` চালান।
+- **কমান্ড লাইন (`claude`, `codex`):** ফোল্ডারে যান (`cd ~/Documents/Alembra`) এবং সেখান থেকে `claude` বা `codex` চালান।
 
 ### 5. সেটআপ চালান
 
@@ -216,7 +218,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 
 | Skill | কাজ | উদাহরণ |
 |------|------|------|
-| `setup-mind-plus-plus` | শূন্য থেকে vault তৈরি করে (বা পুরোনোটি আপডেট করে) | "আমার সেকেন্ড ব্রেইন সেট আপ করো" |
+| `setup-alembra` | শূন্য থেকে vault তৈরি করে (বা পুরোনোটি আপডেট করে) | "আমার সেকেন্ড ব্রেইন সেট আপ করো" |
 | `user-profile` | আপনার পেশাগত ও ব্যক্তিগত প্রোফাইল সংরক্ষণ করে | "আমার প্রোফাইল আপডেট করো" |
 | `new-meeting` | ট্রান্সক্রিপ্ট বা নোটকে কাজসহ মিটিং নোটে পরিণত করে | "X-এর সঙ্গে আমার একটা মিটিং হয়েছে" |
 | `meeting-prep` | মিটিংয়ের প্রস্তুতি: আগের নোট, কাজ, বিষয় | "X-এর সঙ্গে মিটিংয়ের প্রস্তুতি নাও" |
@@ -262,7 +264,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 
 ## আপনার vault কীভাবে সাজানো
 
-Mind++ এই কাঠামো তৈরি করে ও বজায় রাখে; আপনার এজেন্ট জানে কোন জিনিস কোথায় যাবে।
+Alembra এই কাঠামো তৈরি করে ও বজায় রাখে; আপনার এজেন্ট জানে কোন জিনিস কোথায় যাবে।
 
 ```
 AGENTS.md               ← vault-এর নির্দেশনা, যেকোনো এজেন্ট পড়ে
@@ -286,6 +288,21 @@ archive/                ← শেষ হওয়া জিনিস: এখা
 ---
 
 <a id="upgrading"></a>
+<a id="alembra-2"></a>
+
+## Mind++ (1.x) থেকে Alembra 2.0-এ আপগ্রেড
+
+v2.0.0-এ Mind++-এর নাম বদলে **Alembra** রাখা হয়েছে। এটি একই প্লাগইন: একই স্কিল, একই এজেন্ট, একই vault ফরম্যাট। **আপনার নোটে কোনো পরিবর্তন লাগবে না।** `Mind++` নামের ফোল্ডার, `# Mind++ — vault instructions` শিরোনাম বা `mind-plus-plus-*` নামের নির্ধারিত কাজ আগের মতোই চলবে।
+
+- **Claude Code ও Claude অ্যাপ (মার্কেটপ্লেস থেকে):** মার্কেটপ্লেস জানায় যে `mind-plus-plus` এখন `alembra`, আর পরের আপডেটে ইনস্টলেশন ও সেটিংস নিজে থেকেই স্থানান্তরিত হয়। এখনই করতে: `claude plugin marketplace update felipe-venturini`, তারপর `/reload-plugins` বা রিস্টার্ট।
+- **Claude অ্যাপ (`.plugin` ফাইল থেকে):** [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest) ইনস্টল করুন, তারপর Mind++ সরিয়ে দিন যাতে স্কিল দুবার না দেখায়।
+- **Codex:** `mind-plus-plus@felipe-venturini` 2.x জুড়ে কাজ করবে ও আপডেট পাবে। সুবিধামতো বদলাতে: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`।
+- **অন্যান্য এজেন্ট (git clone):** রিপোজিটরি এখন `felipe-venturini/alembra`, আর GitHub পুরোনো ঠিকানা রিডাইরেক্ট করে। `git remote set-url origin https://github.com/felipe-venturini/alembra.git`
+- নেমস্পেসসহ কমান্ড বদলায়: `/mind-plus-plus:daily-brief`-এর বদলে `/alembra:daily-brief`। সাধারণ ভাষার অনুরোধ আগের মতোই কাজ করে। সেটআপ স্কিল এখন `setup-alembra`; `setup-mind-plus-plus` 2.x-এ বিকল্প নাম হিসেবে থাকবে।
+- `Plugin "mind-plus-plus" not found in marketplace` দেখছেন? আপনার Claude Code নাম-পরিবর্তন সাপোর্টের চেয়ে পুরোনো: আপডেট করুন, অথবা `claude plugin uninstall mind-plus-plus@felipe-venturini` ও `claude plugin install alembra@felipe-venturini` চালান।
+
+---
+
 ## 1.2.x থেকে আপগ্রেড (CLAUDE.md → AGENTS.md)
 
 **কিছুই ভাঙবে না।** v1.3.0-এর আগে তৈরি vault তাদের নির্দেশনা `CLAUDE.md`-তে রাখে, এবং সব স্কিল সেটি পড়তে থাকে। Codex ও অন্যান্য এজেন্টও যাতে আপনার vault ব্যবহার করতে পারে, তার জন্য প্লাগইন আপডেট করুন এবং আবার বলুন **"আমার সেকেন্ড ব্রেইন সেট আপ করো"**। সেটআপ *প্রস্তাব দেয়* (কখনো জোর করে না) আপনার `CLAUDE.md` একটি নতুন `AGENTS.md`-তে কপি করার, `CLAUDE.md`-কে `@AGENTS.md` ব্রিজ হিসেবে রাখার এবং `archive/CLAUDE.pre-1.3.0.md`-এ একটি ব্যাকআপ রাখার।
@@ -294,7 +311,7 @@ archive/                ← শেষ হওয়া জিনিস: এখা
 
 ## গোপনীয়তা
 
-সবকিছু আপনার কম্পিউটারে থাকে। Mind++ আপনার ডেটা কোথাও পাঠায় না। শুধু আপনার বেছে নেওয়া মডেল প্রোভাইডার এবং আপনার চালু করা কানেক্টর (যেমন Gmail বা Google Calendar) জড়িত থাকে, আর সেগুলো ঐচ্ছিক। আপনার প্রোফাইল vault-এর লুকানো ফোল্ডার `.auto-memory/`-এ থাকে।
+সবকিছু আপনার কম্পিউটারে থাকে। Alembra আপনার ডেটা কোথাও পাঠায় না। শুধু আপনার বেছে নেওয়া মডেল প্রোভাইডার এবং আপনার চালু করা কানেক্টর (যেমন Gmail বা Google Calendar) জড়িত থাকে, আর সেগুলো ঐচ্ছিক। আপনার প্রোফাইল vault-এর লুকানো ফোল্ডার `.auto-memory/`-এ থাকে।
 
 ---
 
@@ -310,9 +327,9 @@ archive/                ← শেষ হওয়া জিনিস: এখা
 
 **এটি কি বাংলায় কাজ করে?** হ্যাঁ। সেটআপে আপনার ভাষা জানান, এজেন্ট সেই ভাষায় লিখবে। বহনযোগ্যতার জন্য ফোল্ডারের নাম ইংরেজিতে থাকে।
 
-**আমি আগে থেকেই Claude-এ Mind++ ব্যবহার করি। আপডেটে কি আমার vault ভেঙে যাবে?** না। দেখুন [1.2.x থেকে আপগ্রেড](#upgrading)।
+**আমি আগে থেকেই Claude-এ Alembra ব্যবহার করি। আপডেটে কি আমার vault ভেঙে যাবে?** না। দেখুন [1.2.x থেকে আপগ্রেড](#upgrading)।
 
-আরও প্রশ্ন [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/FAQ)-তে।
+আরও প্রশ্ন [Wiki](https://github.com/felipe-venturini/alembra/wiki/FAQ)-তে।
 
 ---
 
@@ -326,22 +343,22 @@ archive/                ← শেষ হওয়া জিনিস: এখা
 
 - ডেমো ভিডিও এবং Obsidian-এ vault-এর স্ক্রিনশট
 - BI বিশেষজ্ঞদের জন্য লাইভ ডেটা (`~~analytics` কানেক্টর)
-- আরও বিশেষজ্ঞ ক্ষেত্র ও অনুবাদ: [একটি প্রস্তাব করুন](https://github.com/felipe-venturini/mind-plus-plus/issues/new/choose)
+- আরও বিশেষজ্ঞ ক্ষেত্র ও অনুবাদ: [একটি প্রস্তাব করুন](https://github.com/felipe-venturini/alembra/issues/new/choose)
 
-কী রিলিজ হয়েছে তা দেখতে [খোলা issue](https://github.com/felipe-venturini/mind-plus-plus/issues) ও [CHANGELOG](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CHANGELOG.md) দেখুন।
+কী রিলিজ হয়েছে তা দেখতে [খোলা issue](https://github.com/felipe-venturini/alembra/issues) ও [CHANGELOG](https://github.com/felipe-venturini/alembra/blob/main/CHANGELOG.md) দেখুন।
 
 ---
 
 ## অবদান রাখুন
 
-Mind++ ওপেন সোর্স (MIT)। বাগ ও আইডিয়া → [issue খুলুন](https://github.com/felipe-venturini/mind-plus-plus/issues)। কোড → [CONTRIBUTING.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CONTRIBUTING.md)। Mind++ কাজে লাগলে GitHub-এ একটি ⭐ অন্যদের এটি খুঁজে পেতে সাহায্য করে।
+Alembra ওপেন সোর্স (MIT)। বাগ ও আইডিয়া → [issue খুলুন](https://github.com/felipe-venturini/alembra/issues)। কোড → [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md)। Alembra কাজে লাগলে GitHub-এ একটি ⭐ অন্যদের এটি খুঁজে পেতে সাহায্য করে।
 
-<a href="https://github.com/felipe-venturini/mind-plus-plus/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/mind-plus-plus" alt="Contributors"></a>
+<a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 
-[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/mind-plus-plus&type=Date)](https://star-history.com/#felipe-venturini/mind-plus-plus&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/alembra&type=Date)](https://star-history.com/#felipe-venturini/alembra&Date)
 
 ---
 
 ## লাইসেন্স
 
-MIT: ব্যবহার, পরিবর্তন, বিতরণ ও বাণিজ্যিক ব্যবহারের জন্য মুক্ত। দেখুন [LICENSE](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE)।
+MIT: ব্যবহার, পরিবর্তন, বিতরণ ও বাণিজ্যিক ব্যবহারের জন্য মুক্ত। দেখুন [LICENSE](https://github.com/felipe-venturini/alembra/blob/main/LICENSE)।

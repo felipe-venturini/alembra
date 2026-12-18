@@ -1,6 +1,6 @@
 # Security Policy
 
-Mind++ is a pure-Markdown/JSON plugin for AI agents (Claude, Codex and other
+Alembra is a pure-Markdown/JSON plugin for AI agents (Claude, Codex and other
 `AGENTS.md`-compatible agents) — it contains no executable code and runs
 entirely inside your own agent environment,
 reading and writing files in a folder you choose. Even so, we take reports
@@ -9,13 +9,13 @@ your data.
 
 ## Supported versions
 
-The latest release is supported. Mind++ follows [Semantic Versioning](https://semver.org);
+The latest release is supported. Alembra follows [Semantic Versioning](https://semver.org);
 see [`CHANGELOG.md`](CHANGELOG.md) for what changed in each version.
 
 ## Reporting a vulnerability
 
 Please report security issues by
-[opening an issue](https://github.com/felipe-venturini/mind-plus-plus/issues)
+[opening an issue](https://github.com/felipe-venturini/alembra/issues)
 with the `security` label.
 
 If the report is sensitive (for example, it could expose user data), prefer
@@ -46,4 +46,4 @@ When reporting, please include:
   vendors
 - Risks from external connectors you chose to enable (these are opt-in)
 
-Thank you for helping keep Mind++ users safe.
+Thank you for helping keep Alembra users safe.

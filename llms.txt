@@ -1,37 +1,37 @@
-# Mind++
+# Alembra (formerly Mind++)
 
-> Mind++ is a free, open-source (MIT) AI second-brain plugin for Obsidian. It works with Claude (desktop app and Claude Code), OpenAI Codex, and any agent that reads AGENTS.md and Agent Skills (Cursor, GitHub Copilot, Gemini CLI). It captures meetings into structured notes with action items, tracks commitments per client and project, delivers daily briefs and weekly reviews, records decisions as ADRs, searches the vault, and routes business questions to 68 read-only domain specialists. All data is plain Markdown in a local Obsidian vault the user owns.
+> Alembra (called Mind++ before v2.0.0) is a free, open-source (MIT) AI second-brain plugin for Obsidian. It works with Claude (desktop app and Claude Code), OpenAI Codex, and any agent that reads AGENTS.md and Agent Skills (Cursor, GitHub Copilot, Gemini CLI). It captures meetings into structured notes with action items, tracks commitments per client and project, delivers daily briefs and weekly reviews, records decisions as ADRs, searches the vault, and routes business questions to 68 read-only domain specialists. All data is plain Markdown in a local Obsidian vault the user owns.
 
 Key facts:
 
-- Plugin name: `mind-plus-plus`; marketplace name: `felipe-venturini`.
-- Install in Claude Code: `claude plugins marketplace add https://github.com/felipe-venturini/mind-plus-plus.git` then `claude plugins install mind-plus-plus@felipe-venturini`.
-- Install in Codex: `codex plugin marketplace add felipe-venturini/mind-plus-plus` then `codex plugin add mind-plus-plus@felipe-venturini`.
-- Claude desktop app: install the `mind-plus-plus.plugin` file from the latest GitHub release.
+- Plugin name: `alembra`; marketplace name: `felipe-venturini`. Former plugin name `mind-plus-plus` and repository `felipe-venturini/mind-plus-plus` redirect to these (Claude Code migrates installs automatically; in Codex the old id keeps working during 2.x).
+- Install in Claude Code: `claude plugins marketplace add https://github.com/felipe-venturini/alembra.git` then `claude plugins install alembra@felipe-venturini`.
+- Install in Codex: `codex plugin marketplace add felipe-venturini/alembra` then `codex plugin add alembra@felipe-venturini`.
+- Claude desktop app: install the `alembra.plugin` file from the latest GitHub release.
 - Other agents: copy `skills/*` into the agent's Agent Skills folder.
 - First run: tell the agent "set up my second brain". It writes the vault's `AGENTS.md` plus a one-line `CLAUDE.md` bridge (`@AGENTS.md`).
 - Vaults created before v1.3.0 keep working with `CLAUDE.md`; migration to `AGENTS.md` is offered, never forced.
-- Mind++ sends no data anywhere by itself; only the model provider and connectors the user enables are involved.
+- Alembra sends no data anywhere by itself; only the model provider and connectors the user enables are involved.
 
 ## Docs
 
-- [README](https://github.com/felipe-venturini/mind-plus-plus/blob/main/README.md): overview, installation for every host, skills, agents, vault layout, FAQ
-- [Website](https://felipe-venturini.github.io/mind-plus-plus/): same content plus 10 translations
-- [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki): installation guide, sync strategies, FAQ
-- [CONNECTORS.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CONNECTORS.md): optional email, calendar and cloud-storage connectors
-- [CHANGELOG.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CHANGELOG.md): release history
+- [README](https://github.com/felipe-venturini/alembra/blob/main/README.md): overview, installation for every host, skills, agents, vault layout, FAQ
+- [Website](https://felipe-venturini.github.io/alembra/): same content plus 10 translations
+- [Wiki](https://github.com/felipe-venturini/alembra/wiki): installation guide, sync strategies, FAQ
+- [CONNECTORS.md](https://github.com/felipe-venturini/alembra/blob/main/CONNECTORS.md): optional email, calendar and cloud-storage connectors
+- [CHANGELOG.md](https://github.com/felipe-venturini/alembra/blob/main/CHANGELOG.md): release history
 
 ## Skills
 
-- [setup-mind-plus-plus](https://github.com/felipe-venturini/mind-plus-plus/blob/main/skills/setup-mind-plus-plus/SKILL.md): bootstrap or upgrade a vault ("set up my second brain")
-- [new-meeting](https://github.com/felipe-venturini/mind-plus-plus/blob/main/skills/new-meeting/SKILL.md): transcript or notes → meeting record + tasks
-- [daily-brief](https://github.com/felipe-venturini/mind-plus-plus/blob/main/skills/daily-brief/SKILL.md): morning agenda, overdue tasks, follow-ups
-- [weekly-review](https://github.com/felipe-venturini/mind-plus-plus/blob/main/skills/weekly-review/SKILL.md): weekly consolidation
-- [knowledge-search](https://github.com/felipe-venturini/mind-plus-plus/blob/main/skills/knowledge-search/SKILL.md): answer questions from the vault with sources
-- [specialist](https://github.com/felipe-venturini/mind-plus-plus/blob/main/skills/specialist/SKILL.md): route a question to domain specialists (marketing, tech, finance, hr, dp, legal, admin)
-- [All skills](https://github.com/felipe-venturini/mind-plus-plus/tree/main/skills): meeting-prep, capture-idea, new-decision, stakeholder-update, process-inbox, process-meeting-emails, user-profile
+- [setup-alembra](https://github.com/felipe-venturini/alembra/blob/main/skills/setup-alembra/SKILL.md): bootstrap or upgrade a vault ("set up my second brain")
+- [new-meeting](https://github.com/felipe-venturini/alembra/blob/main/skills/new-meeting/SKILL.md): transcript or notes → meeting record + tasks
+- [daily-brief](https://github.com/felipe-venturini/alembra/blob/main/skills/daily-brief/SKILL.md): morning agenda, overdue tasks, follow-ups
+- [weekly-review](https://github.com/felipe-venturini/alembra/blob/main/skills/weekly-review/SKILL.md): weekly consolidation
+- [knowledge-search](https://github.com/felipe-venturini/alembra/blob/main/skills/knowledge-search/SKILL.md): answer questions from the vault with sources
+- [specialist](https://github.com/felipe-venturini/alembra/blob/main/skills/specialist/SKILL.md): route a question to domain specialists (marketing, tech, finance, hr, dp, legal, admin)
+- [All skills](https://github.com/felipe-venturini/alembra/tree/main/skills): meeting-prep, capture-idea, new-decision, stakeholder-update, process-inbox, process-meeting-emails, user-profile
 
 ## Contributing
 
-- [AGENTS.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/AGENTS.md): repository rules for AI agents and contributors
-- [CONTRIBUTING.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CONTRIBUTING.md): how to add skills, agents and translations
+- [AGENTS.md](https://github.com/felipe-venturini/alembra/blob/main/AGENTS.md): repository rules for AI agents and contributors
+- [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md): how to add skills, agents and translations
