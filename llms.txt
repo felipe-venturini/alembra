@@ -8,7 +8,7 @@ Key facts:
 - Install in Claude Code: `claude plugins marketplace add https://github.com/felipe-venturini/alembra.git` then `claude plugins install alembra@felipe-venturini`.
 - Install in Codex: `codex plugin marketplace add felipe-venturini/alembra` then `codex plugin add alembra@felipe-venturini`.
 - Claude desktop app: install the `alembra.plugin` file from the latest GitHub release.
-- Other agents: copy `skills/*` into the agent's Agent Skills folder.
+- Other agents: copy `plugins/alembra/skills/*` into the agent's Agent Skills folder.
 - First run: tell the agent "set up my second brain". It writes the vault's `AGENTS.md` plus a one-line `CLAUDE.md` bridge (`@AGENTS.md`).
 - Vaults created before v1.3.0 keep working with `CLAUDE.md`; migration to `AGENTS.md` is offered, never forced.
 - Alembra sends no data anywhere by itself; only the model provider and connectors the user enables are involved.
@@ -23,13 +23,13 @@ Key facts:
 
 ## Skills
 
-- [setup-alembra](https://github.com/felipe-venturini/alembra/blob/main/skills/setup-alembra/SKILL.md): bootstrap or upgrade a vault ("set up my second brain")
-- [new-meeting](https://github.com/felipe-venturini/alembra/blob/main/skills/new-meeting/SKILL.md): transcript or notes → meeting record + tasks
-- [daily-brief](https://github.com/felipe-venturini/alembra/blob/main/skills/daily-brief/SKILL.md): morning agenda, overdue tasks, follow-ups
-- [weekly-review](https://github.com/felipe-venturini/alembra/blob/main/skills/weekly-review/SKILL.md): weekly consolidation
-- [knowledge-search](https://github.com/felipe-venturini/alembra/blob/main/skills/knowledge-search/SKILL.md): answer questions from the vault with sources
-- [specialist](https://github.com/felipe-venturini/alembra/blob/main/skills/specialist/SKILL.md): route a question to domain specialists (marketing, tech, finance, hr, dp, legal, admin)
-- [All skills](https://github.com/felipe-venturini/alembra/tree/main/skills): meeting-prep, capture-idea, new-decision, stakeholder-update, process-inbox, process-meeting-emails, user-profile
+- [setup-alembra](https://github.com/felipe-venturini/alembra/blob/main/plugins/alembra/skills/setup-alembra/SKILL.md): bootstrap or upgrade a vault ("set up my second brain")
+- [new-meeting](https://github.com/felipe-venturini/alembra/blob/main/plugins/alembra/skills/new-meeting/SKILL.md): transcript or notes → meeting record + tasks
+- [daily-brief](https://github.com/felipe-venturini/alembra/blob/main/plugins/alembra/skills/daily-brief/SKILL.md): morning agenda, overdue tasks, follow-ups
+- [weekly-review](https://github.com/felipe-venturini/alembra/blob/main/plugins/alembra/skills/weekly-review/SKILL.md): weekly consolidation
+- [knowledge-search](https://github.com/felipe-venturini/alembra/blob/main/plugins/alembra/skills/knowledge-search/SKILL.md): answer questions from the vault with sources
+- [specialist](https://github.com/felipe-venturini/alembra/blob/main/plugins/alembra/skills/specialist/SKILL.md): route a question to domain specialists (marketing, tech, finance, hr, dp, legal, admin)
+- [All skills](https://github.com/felipe-venturini/alembra/tree/main/plugins/alembra/skills): meeting-prep, capture-idea, new-decision, stakeholder-update, process-inbox, process-meeting-emails, user-profile
 
 ## Contributing
 

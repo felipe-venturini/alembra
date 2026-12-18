@@ -1,6 +1,6 @@
 {
   "name": "alembra",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Your AI second brain for Obsidian — captures meetings, tracks commitments, delivers daily briefs, and keeps a living Markdown knowledge base. Works with Claude Code, Codex, and any AGENTS.md-compatible agent.",
   "author": {
     "name": "Felipe Venturini",
@@ -9,6 +9,7 @@
   "homepage": "https://felipe-venturini.github.io/alembra/",
   "repository": "https://github.com/felipe-venturini/alembra",
   "license": "MIT",
+  "skills": "./plugins/alembra/skills/",
   "keywords": [
     "mind-plus-plus",
     "second-brain",
@@ -26,7 +27,6 @@
     "tasks",
     "zettelkasten"
   ],
-  "skills": "./skills/",
   "interface": {
     "displayName": "Alembra",
     "shortDescription": "AI second brain for Obsidian: meetings, tasks, daily briefs, decisions.",
@@ -44,7 +44,7 @@
       "I just had a meeting with ACME — here are my notes"
     ],
     "brandColor": "#7C3AED",
-    "logo": "./.claude-plugin/icon.png",
-    "composerIcon": "./.claude-plugin/icon.png"
+    "logo": "./plugins/alembra/.claude-plugin/icon.png",
+    "composerIcon": "./plugins/alembra/.claude-plugin/icon.png"
   }
 }

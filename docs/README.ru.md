@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/plugins/alembra/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
 # Alembra — ИИ «второй мозг» для Obsidian (Claude Code, Codex и любой агент с AGENTS.md)
@@ -55,7 +55,7 @@
 | **Claude desktop** | Плагин (13 навыков + 68 субагентов) | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | Плагин через маркетплейс (навыки + субагенты) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Плагин через маркетплейс (навыки) + 68 нативных агентов Codex | [`codex plugin add`](#codex) |
-| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`skills/`](#other-agents) |
+| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 Хранилище настраивается файлом **`AGENTS.md`** — открытым стандартом, который читает большинство агентов, — и однострочным `CLAUDE.md`, который его импортирует, чтобы Claude загружал те же инструкции.
 
@@ -184,7 +184,7 @@ codex plugin add alembra@felipe-venturini
 
 ```bash
 git clone https://github.com/felipe-venturini/alembra.git
-cp -R alembra/skills/* ~/.agents/skills/
+cp -R alembra/plugins/alembra/skills/* ~/.agents/skills/
 ```
 
 Где находится папка навыков, смотрите в документации вашего агента.

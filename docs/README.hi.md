@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/plugins/alembra/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
 # Alembra — Obsidian के लिए AI सेकंड ब्रेन (Claude Code, Codex और कोई भी AGENTS.md एजेंट)
@@ -55,7 +55,7 @@
 | **Claude desktop** | प्लगइन (13 स्किल + 68 सब-एजेंट) | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | मार्केटप्लेस से प्लगइन (स्किल + सब-एजेंट) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | मार्केटप्लेस से प्लगइन (स्किल) + 68 नेटिव Codex एजेंट | [`codex plugin add`](#codex) |
-| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`skills/`](#other-agents) |
+| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 vault को एक **`AGENTS.md`** फ़ाइल से सेट किया जाता है, जो ज़्यादातर एजेंट पढ़ने वाला खुला मानक है, और साथ में एक लाइन की `CLAUDE.md` होती है जो उसे इम्पोर्ट करती है ताकि Claude भी वही निर्देश लोड करे।
 
@@ -184,7 +184,7 @@ Codex प्लगइन स्किल तो इंस्टॉल करत�
 
 ```bash
 git clone https://github.com/felipe-venturini/alembra.git
-cp -R alembra/skills/* ~/.agents/skills/
+cp -R alembra/plugins/alembra/skills/* ~/.agents/skills/
 ```
 
 स्किल फ़ोल्डर कहाँ है, यह अपने एजेंट के दस्तावेज़ में देखें।

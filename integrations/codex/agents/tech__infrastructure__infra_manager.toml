@@ -1,4 +1,4 @@
-# GENERATED from agents/tech__infrastructure__infra_manager.md by .github/scripts/build_codex_agents.py — do not edit.
+# GENERATED from plugins/alembra/agents/tech__infrastructure__infra_manager.md by .github/scripts/build_codex_agents.py — do not edit.
 name = "tech-infrastructure-infra-manager"
 description = "Use this tech specialist for recorded server/network stability and architecture as captured in the Alembra vault. Dispatched by the `specialist` skill for the `tech` domain (`infrastructure` discipline). Read-only: analyzes and reports what the vault records, never executes."
 developer_instructions = '''

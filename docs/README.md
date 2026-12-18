@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/plugins/alembra/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
 # Alembra — AI second brain for Obsidian (Claude Code, Codex & any AGENTS.md agent)
@@ -77,7 +77,7 @@ If you've never heard of Obsidian or written a Markdown note, don't worry. Here'
 | **Claude desktop app** | Plugin (skills + 68 subagents) | [`.plugin` file](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | Plugin via marketplace (skills + subagents) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Plugin via marketplace (skills) + 68 native Codex agents that setup installs | [`codex plugin marketplace add`](#codex) |
-| **Cursor, GitHub Copilot, Gemini CLI, others** | Agent Skills + `AGENTS.md` | [copy `skills/`](#cursor-copilot-gemini-cli-and-other-agents) |
+| **Cursor, GitHub Copilot, Gemini CLI, others** | Agent Skills + `AGENTS.md` | [copy `plugins/alembra/skills/`](#cursor-copilot-gemini-cli-and-other-agents) |
 
 The vault itself is configured with an **`AGENTS.md`** file — the open standard most agents read — plus a one-line `CLAUDE.md` bridge so every Claude surface loads the same instructions.
 
@@ -204,10 +204,10 @@ Any agent that supports [Agent Skills](https://agentskills.io) can use Alembra's
 ```bash
 git clone https://github.com/felipe-venturini/alembra.git
 # copy (or symlink) the skills into your agent's skills folder, for example:
-cp -R alembra/skills/* ~/.agents/skills/
+cp -R alembra/plugins/alembra/skills/* ~/.agents/skills/
 ```
 
-Check your agent's docs for its skills folder. Hosts that support the [Agent Plugins](https://agent-plugins.org) format can install the repo as a plugin directly (it ships a portable `plugin.json`).
+Check your agent's docs for its skills folder. Hosts that support the [Agent Plugins](https://agent-plugins.org) format can install the `plugins/alembra/` folder as a plugin directly (it ships a portable `plugins/alembra/plugin.json`).
 
 ### 4. Point your agent at your vault folder
 
@@ -236,7 +236,7 @@ That's it. The more you use it, the more your vault becomes a true second brain.
 
 ### 13 skills
 
-Skills follow the open [Agent Skills](https://agentskills.io) format (`skills/<name>/SKILL.md`), so they work in every host listed above.
+Skills follow the open [Agent Skills](https://agentskills.io) format (`plugins/alembra/skills/<name>/SKILL.md`), so they work in every host listed above.
 
 | Skill | What it does | Example trigger |
 |-------|--------------|-----------------|
@@ -271,7 +271,7 @@ Agents are autonomous, read-only subprocesses that run in isolation and return a
 | `legal-*` | Legal: advisory (general-counsel, corporate, labor, IP) and compliance (DPO/LGPD) | Via `specialist legal` |
 | `admin-*` | Administrative & facilities: manager, office-manager, receptionist | Via `specialist admin` |
 
-> **Specialist agents** are flat files named `agents/{domain}__{discipline}__{role}.md`
+> **Specialist agents** are flat files named `plugins/alembra/agents/{domain}__{discipline}__{role}.md`
 > with a fully-qualified `name:` (`{domain}-{discipline}-{role}`). They're auto-discovered
 > and routed by their `domain` frontmatter field, so new specialists can be added without
 > changing the `specialist` skill. Domains: `marketing`, `tech`, `finance`, `hr`, `dp`, `legal`, `admin`.
@@ -363,7 +363,7 @@ A short list — full FAQ on the [Wiki](https://github.com/felipe-venturini/alem
 
 **What is Alembra?** An open-source "second brain" plugin that teaches an AI agent (Claude, Codex, or any `AGENTS.md`-compatible agent) to manage an Obsidian vault: meeting notes, tasks, daily briefs, weekly reviews, decision records and knowledge search, all in plain Markdown.
 
-**Does it work with Codex / ChatGPT, or only Claude?** Both. Alembra ships manifests for Claude (`.claude-plugin/`), Codex (`.codex-plugin/`, `.agents/plugins/`) and the portable Agent Plugins format (`plugin.json`). Its skills use the open Agent Skills format and the vault uses `AGENTS.md`, so Cursor, GitHub Copilot, Gemini CLI and other agents work too.
+**Does it work with Codex / ChatGPT, or only Claude?** Both. Alembra ships manifests for Claude (`.claude-plugin/`), Codex (`.codex-plugin/`, `.agents/plugins/`) and the portable Agent Plugins format (`plugins/alembra/plugin.json`). Its skills use the open Agent Skills format and the vault uses `AGENTS.md`, so Cursor, GitHub Copilot, Gemini CLI and other agents work too.
 
 **Is it free?** Yes — MIT-licensed. You only pay for whichever AI agent you already use.
 
@@ -408,7 +408,7 @@ Alembra is open source under the MIT license. Contributions are welcome — from
 - **Bug reports and feature requests** → [open an issue](https://github.com/felipe-venturini/alembra/issues)
 - **Code contributions** → see [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md)
 - **Translations** → add a `docs/README.{lang}.md` file and open a PR
-- **New skills** → follow the format in `skills/*/SKILL.md` and open a PR
+- **New skills** → follow the format in `plugins/alembra/skills/*/SKILL.md` and open a PR
 
 If Alembra is useful to you, a ⭐ on GitHub helps other people find it.
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/plugins/alembra/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
 # Alembra — Obsidian کے لیے AI سیکنڈ برین (Claude Code، Codex اور کوئی بھی AGENTS.md ایجنٹ)
@@ -55,7 +55,7 @@
 | **Claude desktop** | پلگ اِن (13 اسکلز + 68 سب ایجنٹس) | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | مارکیٹ پلیس سے پلگ اِن (اسکلز + سب ایجنٹس) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | مارکیٹ پلیس سے پلگ اِن (اسکلز) + 68 نیٹو Codex ایجنٹس | [`codex plugin add`](#codex) |
-| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`skills/`](#other-agents) |
+| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 vault کو ایک **`AGENTS.md`** فائل سے ترتیب دیا جاتا ہے، جو زیادہ تر ایجنٹس کا پڑھا جانے والا کھلا معیار ہے، اور ساتھ ایک سطر کی `CLAUDE.md` ہوتی ہے جو اسے امپورٹ کرتی ہے تاکہ Claude بھی وہی ہدایات لوڈ کرے۔
 
@@ -184,7 +184,7 @@ Codex پلگ اِنز اسکلز انسٹال کرتے ہیں مگر ایجنٹ�
 
 ```bash
 git clone https://github.com/felipe-venturini/alembra.git
-cp -R alembra/skills/* ~/.agents/skills/
+cp -R alembra/plugins/alembra/skills/* ~/.agents/skills/
 ```
 
 اسکلز کا فولڈر کہاں ہے، یہ اپنے ایجنٹ کی دستاویزات میں دیکھیں۔

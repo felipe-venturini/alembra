@@ -1,4 +1,4 @@
-# GENERATED from agents/core__vault_auditor.md by .github/scripts/build_codex_agents.py — do not edit.
+# GENERATED from plugins/alembra/agents/core__vault_auditor.md by .github/scripts/build_codex_agents.py — do not edit.
 name = "vault-auditor"
 description = "Use this agent to scan the entire vault for inconsistencies, stale state, orphan files, missing frontmatter, and overdue tasks. Runs autonomously — reads everything, flags everything, and returns a prioritized health report. Appropriate for weekly scheduled runs or when the user asks \"audit my vault,\" \"is anything slipping,\" \"what's out of date,\" or \"vault health check.\""
 developer_instructions = '''

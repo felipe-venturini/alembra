@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/plugins/alembra/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
 # Alembra — دماغ ثانٍ بالذكاء الاصطناعي لـ Obsidian (Claude Code وCodex وأي وكيل يدعم AGENTS.md)
@@ -55,7 +55,7 @@
 | **Claude desktop** | إضافة (13 مهارة + 68 وكيلًا فرعيًا) | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | إضافة عبر السوق (مهارات + وكلاء فرعيون) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | إضافة عبر السوق (مهارات) + 68 وكيلًا أصليًا لـ Codex | [`codex plugin add`](#codex) |
-| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`skills/`](#other-agents) |
+| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 تُضبط الخزنة بملف **`AGENTS.md`**، وهو المعيار المفتوح الذي تقرؤه معظم الوكلاء، إضافة إلى ملف `CLAUDE.md` من سطر واحد يستورده كي يحمّل Claude التعليمات نفسها.
 
@@ -184,7 +184,7 @@ codex plugin add alembra@felipe-venturini
 
 ```bash
 git clone https://github.com/felipe-venturini/alembra.git
-cp -R alembra/skills/* ~/.agents/skills/
+cp -R alembra/plugins/alembra/skills/* ~/.agents/skills/
 ```
 
 راجع وثائق وكيلك لمعرفة مجلد المهارات الخاص به.

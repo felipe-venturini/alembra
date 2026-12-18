@@ -7,10 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-18
+
+Makes Alembra acceptable to the Claude directory for unverified publishers, without
+changing how anyone installs or uses it.
+
 ### Added
 
 - **New visual identity**: logo (a violet “A” with a copper drop, the distilled note)
-  replaces the generic icon in `.claude-plugin/icon.png`, so the Claude and Codex plugin
+  replaces the generic icon in `plugins/alembra/.claude-plugin/icon.png`, so the Claude and Codex plugin
   lists, the README and the website all show it. Source SVG and a 1280×640 social preview
   image live in `docs/assets/img/`.
 - **Redesigned website** for non-technical readers: a new landing page in all 11
@@ -22,6 +27,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The plugin now lives in `plugins/alembra/`** (skills, agents, Claude and portable
+  manifests, icon). That folder holds only Markdown, JSON and images, which is what
+  the Claude directory accepts from publishers that are not Verified organizations;
+  scripts, Codex TOML, docs and `AGENTS.md` stay at the repo root. Installs keep
+  working: the Claude marketplace entry now points at `./plugins/alembra` (verified:
+  Claude Code 2.1.352 updated 2.0.0 → 2.0.1 in place), and the Codex plugin is still
+  the repo root, with `.codex-plugin/plugin.json` → `"skills": "./plugins/alembra/skills/"`
+  (verified: Codex CLI 0.179 loads all 14 skills; the 68 Codex agents stay in `integrations/`).
+- **Agent frontmatter is directory-safe:** only `name`, one-line `description`,
+  `tools` and `model`. The custom `domain:`/`discipline:` keys are gone; the
+  `specialist` skill now routes on the file name (`agents/<domain>__*.md`), which
+  already encoded the same information. `validate.py` enforces the directory's
+  file types, the 500 KiB limit and the allowed frontmatter keys.
 - The website JSON-LD version now comes from `alembra_version` in `docs/_config.yml`
   (was `docs/index.md`); the validator checks it, and that every language has a landing
   page and a translation file.
@@ -337,6 +355,7 @@ have `CLAUDE.md` keep working.
 - Multi-language README, GitHub Pages, and canonical GitHub Wiki source
   (Home, Installation Guide, FAQ, Sync Strategies).
 
+[2.0.1]: https://github.com/felipe-venturini/alembra/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/felipe-venturini/alembra/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/felipe-venturini/alembra/compare/v1.2.5...v1.3.0
 [1.2.5]: https://github.com/felipe-venturini/alembra/compare/v1.2.4...v1.2.5

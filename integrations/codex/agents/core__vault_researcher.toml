@@ -1,4 +1,4 @@
-# GENERATED from agents/core__vault_researcher.md by .github/scripts/build_codex_agents.py — do not edit.
+# GENERATED from plugins/alembra/agents/core__vault_researcher.md by .github/scripts/build_codex_agents.py — do not edit.
 name = "vault-researcher"
 description = "Use this agent for deep research across many files in the Alembra vault. Invoked by `knowledge-search` when a query matches more than ~15 candidate files and would otherwise flood the main conversation with raw content. Also appropriate for multi-file syntheses like \"trace the full history of X across every meeting and decision\" or \"what is the current state across all active clients.\""
 developer_instructions = '''
