@@ -1,6 +1,6 @@
-# Contributing to Mind++
+# Contributing to Alembra
 
-Thank you for your interest in contributing! Mind++ is designed to be forked, extended, and improved by the community. This document explains how.
+Thank you for your interest in contributing! Alembra is designed to be forked, extended, and improved by the community. This document explains how.
 
 > **Using an AI coding agent?** Point it at [`AGENTS.md`](AGENTS.md) — it holds the repository rules in a format Claude Code, Codex, Cursor, Copilot and Gemini CLI read automatically.
 
@@ -9,7 +9,7 @@ Thank you for your interest in contributing! Mind++ is designed to be forked, ex
 ## Ways to contribute
 
 ### Report bugs or request features
-Open an issue at https://github.com/felipe-venturini/mind-plus-plus/issues
+Open an issue at https://github.com/felipe-venturini/alembra/issues
 
 Include:
 - What you expected to happen
@@ -28,7 +28,7 @@ Include:
 
 ### Add a translation
 
-Add a `docs/README.{language-code}.md` file (e.g., `docs/README.fr.md` for French) following the structure of the existing `docs/README.md`, and add it to the `include:` list in `docs/_config.yml`. Translations live only under `docs/` (they power the website at felipe-venturini.github.io/mind-plus-plus); the repo root keeps only the English `README.md`. Then open a PR.
+Add a `docs/README.{language-code}.md` file (e.g., `docs/README.fr.md` for French) following the structure of the existing `docs/README.md`, and add it to the `include:` list in `docs/_config.yml`. Translations live only under `docs/` (they power the website at felipe-venturini.github.io/alembra); the repo root keeps only the English `README.md`. Then open a PR.
 
 ### Contribute a new skill
 
@@ -84,7 +84,7 @@ is not registered.
 ## Plugin structure
 
 ```
-mind-plus-plus/
+alembra/
 ├── AGENTS.md                    # Rules for AI agents & contributors (no root CLAUDE.md: see AGENTS.md)
 ├── plugin.json                  # Portable Agent Plugins 1.0 manifest (+ OpenAI extension)
 ├── llms.txt                     # LLM-friendly project summary (mirrored in docs/)
@@ -96,7 +96,7 @@ mind-plus-plus/
 ├── .agents/plugins/
 │   └── marketplace.json         # Codex marketplace
 ├── skills/                      # FLAT — one folder per skill directly under skills/
-│   ├── setup-mind-plus-plus/
+│   ├── setup-alembra/
 │   ├── user-profile/
 │   ├── new-meeting/
 │   ├── meeting-prep/
@@ -139,7 +139,7 @@ mind-plus-plus/
 > **Where docs live:** `docs/` is the **website** source (GitHub Pages) — the
 > English `README.md` plus per-language translations. **User-facing
 > documentation** (installation, FAQ, sync strategies) lives in the
-> [GitHub Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki).
+> [GitHub Wiki](https://github.com/felipe-venturini/alembra/wiki).
 > Internal planning notes are kept locally in `.planning/` (git-ignored).
 
 ---
@@ -202,7 +202,7 @@ Routing keys off the `domain:` frontmatter field: you invoke `/specialist <domai
    `plugin.json` (the validator fails if they differ) and in `docs/index.md`'s JSON-LD.
 2. Move `[Unreleased]` notes in `CHANGELOG.md` under the new version.
 3. Merge the PR into `main`. That's it: the **Release** workflow sees a version with no
-   release yet, validates, builds `mind-plus-plus.plugin` (`.claude-plugin`, `agents`,
+   release yet, validates, builds `alembra.plugin` (`.claude-plugin`, `agents`,
    `skills`, `README.md`, `LICENSE`), creates the `vX.Y.Z` tag on the merge commit and
    publishes the GitHub release with the CHANGELOG notes.
 

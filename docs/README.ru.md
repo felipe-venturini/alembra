@@ -1,24 +1,26 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/mind-plus-plus/main/.claude-plugin/icon.png" alt="Mind++ logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
-# Mind++ — ИИ «второй мозг» для Obsidian (Claude Code, Codex и любой агент с AGENTS.md)
+# Alembra — ИИ «второй мозг» для Obsidian (Claude Code, Codex и любой агент с AGENTS.md)
 
 **Превратите своего ИИ-агента в проактивный «второй мозг»: протоколы встреч, задачи, ежедневные сводки и решения хранятся в простом Markdown в вашем собственном хранилище Obsidian.**
 
-[![Latest release](https://img.shields.io/github/v/release/felipe-venturini/mind-plus-plus?label=release)](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/felipe-venturini/alembra?label=release)](https://github.com/felipe-venturini/alembra/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/alembra/blob/main/LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-code-cli)
 [![Codex](https://img.shields.io/badge/Codex-plugin-10a37f)](#codex)
 [![AGENTS.md](https://img.shields.io/badge/AGENTS.md-compatible-4f46e5)](https://agents.md)
 
 > 🌍 Доступно на: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
-> 📖 **Документация и руководства** → [GitHub Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki) · 🌐 **Сайт** → [felipe-venturini.github.io/mind-plus-plus](https://felipe-venturini.github.io/mind-plus-plus)
+> 📖 **Документация и руководства** → [GitHub Wiki](https://github.com/felipe-venturini/alembra/wiki) · 🌐 **Сайт** → [felipe-venturini.github.io/alembra](https://felipe-venturini.github.io/alembra)
 
-**Mind++ — бесплатный плагин с открытым исходным кодом, который превращает Obsidian в ИИ «второй мозг».** Он работает с [Claude](https://claude.ai/download) (настольное приложение и Claude Code), с [OpenAI Codex](https://developers.openai.com/codex) и с любым агентом, который читает [`AGENTS.md`](https://agents.md) и [Agent Skills](https://agentskills.io): Cursor, GitHub Copilot, Gemini CLI и другими. Он превращает встречи в структурированные заметки, отслеживает ваши обязательства по клиентам и проектам, каждое утро даёт сводку, а каждую неделю — обзор, записывает решения в виде ADR и передаёт бизнес-вопросы 68 специалистам, работающим только на чтение. Всё хранится в Markdown в хранилище [Obsidian](https://obsidian.md), которое принадлежит вам: без базы данных, без привязки к поставщику, и плагин никуда не отправляет ваши данные.
+> 🔁 **Mind++ теперь называется Alembra.** Тот же плагин под новым именем (v2.0.0). Уже пользуетесь Mind++? Хранилище менять не нужно, установка переедет сама; см. [Переход с Mind++](#alembra-2).
 
-**Скачать → [последняя версия](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)** · **Установить для → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [другие агенты](#other-agents)**
+**Alembra — бесплатный плагин с открытым исходным кодом, который превращает Obsidian в ИИ «второй мозг».** Он работает с [Claude](https://claude.ai/download) (настольное приложение и Claude Code), с [OpenAI Codex](https://developers.openai.com/codex) и с любым агентом, который читает [`AGENTS.md`](https://agents.md) и [Agent Skills](https://agentskills.io): Cursor, GitHub Copilot, Gemini CLI и другими. Он превращает встречи в структурированные заметки, отслеживает ваши обязательства по клиентам и проектам, каждое утро даёт сводку, а каждую неделю — обзор, записывает решения в виде ADR и передаёт бизнес-вопросы 68 специалистам, работающим только на чтение. Всё хранится в Markdown в хранилище [Obsidian](https://obsidian.md), которое принадлежит вам: без базы данных, без привязки к поставщику, и плагин никуда не отправляет ваши данные.
+
+**Скачать → [последняя версия](https://github.com/felipe-venturini/alembra/releases/latest)** · **Установить для → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [другие агенты](#other-agents)**
 
 ---
 
@@ -26,15 +28,15 @@
 
 **Obsidian** — бесплатное приложение ([obsidian.md](https://obsidian.md)), которое читает папку с текстовыми файлами `.md` (Markdown) на вашем компьютере и показывает её как красивый блокнот со связями. Поскольку всё хранится в обычном тексте, **ваши заметки остаются вашими навсегда**: без подписки и без поставщика, который может исчезнуть.
 
-**ИИ-агент** (Claude через [claude.ai/download](https://claude.ai/download) или командную строку `claude`, Codex через настольное приложение ChatGPT или командную строку `codex`, или другой) умеет читать и записывать файлы на вашем компьютере. После установки Mind++ агент знает, как упорядочивать заметки в этой папке: когда вы говорите «у меня была встреча с Иваном», он пишет протокол, выделяет задачи и обновляет ваш список дел.
+**ИИ-агент** (Claude через [claude.ai/download](https://claude.ai/download) или командную строку `claude`, Codex через настольное приложение ChatGPT или командную строку `codex`, или другой) умеет читать и записывать файлы на вашем компьютере. После установки Alembra агент знает, как упорядочивать заметки в этой папке: когда вы говорите «у меня была встреча с Иваном», он пишет протокол, выделяет задачи и обновляет ваш список дел.
 
-**Не нужно быть разработчиком.** Не нужно знать Git или YAML. Mind++ отвечает за структуру, а вы просто разговариваете с агентом.
+**Не нужно быть разработчиком.** Не нужно знать Git или YAML. Alembra отвечает за структуру, а вы просто разговариваете с агентом.
 
 > 💡 **Что такое «терминал»?** Это приложение, в котором вводят команды: **Терминал** в macOS, **PowerShell** в Windows. Когда увидите блок кода ниже, скопируйте его, вставьте в терминал и нажмите Enter. Если вы пользуетесь только настольными приложениями (Claude или ChatGPT), он вам почти не понадобится.
 
 ---
 
-## Почему Mind++?
+## Почему Alembra?
 
 - **Без привязки к поставщику**: ваши данные — это файлы `.md`, которые открываются в любом редакторе
 - **Без привязки к модели**: одно и то же хранилище работает с Claude, Codex и любым агентом, совместимым с `AGENTS.md`
@@ -61,7 +63,7 @@
 
 ## Как это выглядит
 
-Вы вставляете расшифровку (или просто говорите *«у меня была встреча с ACME о запуске в первом квартале: бюджет утвердили, Ана пришлёт обновлённый план к пятнице»*). Mind++ записывает три вещи:
+Вы вставляете расшифровку (или просто говорите *«у меня была встреча с ACME о запуске в первом квартале: бюджет утвердили, Ана пришлёт обновлённый план к пятнице»*). Alembra записывает три вещи:
 
 **1. Протокол встречи** — `clients/acme/meetings/2026-12-17 Q1 launch kickoff.md`
 
@@ -99,28 +101,28 @@ participants: [Me, Ana Souza (ACME)]
 |------|------|------|
 | **ИИ-агент (обязательно)** | Запускает плагин; выберите один | [Claude](https://claude.ai/download) · [Claude Code](https://code.claude.com/docs) · [Codex](https://developers.openai.com/codex) |
 | **Obsidian** | Визуальный просмотр заметок (настоятельно рекомендуется) | [obsidian.md](https://obsidian.md) |
-| **Синхронизация (необязательно)** | Резервная копия и доступ отовсюду: [Obsidian Git](https://github.com/Vinzent03/obsidian-git), Google Drive, iCloud, OneDrive или Dropbox | [Sync Strategies](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) |
+| **Синхронизация (необязательно)** | Резервная копия и доступ отовсюду: [Obsidian Git](https://github.com/Vinzent03/obsidian-git), Google Drive, iCloud, OneDrive или Dropbox | [Sync Strategies](https://github.com/felipe-venturini/alembra/wiki/Sync-Strategies) |
 
 ### 2. Выберите, где будет хранилище
 
 Выберите папку на компьютере. В ней будут храниться все заметки, встречи и решения.
 
-- **Проще всего**: создайте папку, например `~/Documents/Mind++`
-- **С автоматическим облачным резервированием**: создайте её внутри синхронизируемой папки (`~/Google Drive/Mind++`, `~/OneDrive/Mind++`, `~/Dropbox/Mind++` или iCloud Drive)
+- **Проще всего**: создайте папку, например `~/Documents/Alembra`
+- **С автоматическим облачным резервированием**: создайте её внутри синхронизируемой папки (`~/Google Drive/Alembra`, `~/OneDrive/Alembra`, `~/Dropbox/Alembra` или iCloud Drive)
 - **Для опытных**: используйте [Obsidian Git](https://github.com/Vinzent03/obsidian-git), чтобы вести версии хранилища в приватном репозитории GitHub
 
-### 3. Установите плагин Mind++
+### 3. Установите плагин Alembra
 
 <a id="claude-desktop-app"></a>
 #### Настольное приложение Claude
 
 **Вариант 1: из файла**
 
-1. Скачайте файл [`mind-plus-plus.plugin`](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
+1. Скачайте файл [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest)
 2. Откройте Claude → **Настройки** → **Плагины**
 3. Перетащите файл `.plugin` в панель (или нажмите **Установить из файла**)
 
-**Вариант 2: из маркетплейса (с обновлениями):** в Claude → **Настройки** → **Плагины** добавьте маркетплейс по адресу `https://github.com/felipe-venturini/mind-plus-plus`
+**Вариант 2: из маркетплейса (с обновлениями):** в Claude → **Настройки** → **Плагины** добавьте маркетплейс по адресу `https://github.com/felipe-venturini/alembra`
 
 <a id="claude-code-cli"></a>
 #### Claude Code (CLI)
@@ -128,14 +130,14 @@ participants: [Me, Ana Souza (ACME)]
 Внутри Claude Code (v2.1.275+), одним шагом:
 
 ```
-/plugin install mind-plus-plus --marketplace felipe-venturini/mind-plus-plus
+/plugin install alembra --marketplace felipe-venturini/alembra
 ```
 
 Или в терминале:
 
 ```bash
-claude plugins marketplace add https://github.com/felipe-venturini/mind-plus-plus.git
-claude plugins install mind-plus-plus@felipe-venturini
+claude plugins marketplace add https://github.com/felipe-venturini/alembra.git
+claude plugins install alembra@felipe-venturini
 ```
 
 Перезапустите Claude Code (`/quit` и откройте снова).
@@ -146,43 +148,43 @@ claude plugins install mind-plus-plus@felipe-venturini
 Вставьте в терминал:
 
 ```bash
-codex plugin marketplace add felipe-venturini/mind-plus-plus
-codex plugin add mind-plus-plus@felipe-venturini
+codex plugin marketplace add felipe-venturini/alembra
+codex plugin add alembra@felipe-venturini
 ```
 
 Или, добавив маркетплейс, установите плагин командой `/plugins` внутри Codex.
 
-**Настольное приложение Codex (ChatGPT / Codex):** приложение использует ту же конфигурацию плагинов (`~/.codex`), что и командная строка. Один раз выполните две команды выше в терминале, перезапустите приложение, и Mind++ появится в разделе **Плагины**. Пользуйтесь навыками обычной речью или через упоминание `@mind-plus-plus`.
+**Настольное приложение Codex (ChatGPT / Codex):** приложение использует ту же конфигурацию плагинов (`~/.codex`), что и командная строка. Один раз выполните две команды выше в терминале, перезапустите приложение, и Alembra появится в разделе **Плагины**. Пользуйтесь навыками обычной речью или через упоминание `@alembra`.
 
 <a id="codex-agents"></a>
 ##### Установите 68 агентов-специалистов в Codex (рекомендуется)
 
-Плагины Codex устанавливают навыки, но не агентов, поэтому Mind++ поставляет своих агентов в нативном формате Codex в [`integrations/codex/agents/`](https://github.com/felipe-venturini/mind-plus-plus/tree/main/integrations/codex/agents). Выберите способ:
+Плагины Codex устанавливают навыки, но не агентов, поэтому Alembra поставляет своих агентов в нативном формате Codex в [`integrations/codex/agents/`](https://github.com/felipe-venturini/alembra/tree/main/integrations/codex/agents). Выберите способ:
 
 - **Автоматически:** в своём хранилище скажите Codex **«настрой мой второй мозг»** и согласитесь установить агентов. Настройка скопирует их в `.codex/agents/` хранилища.
 - **Вручную, только для этого хранилища** (macOS / Linux):
   ```bash
-  cd ~/Documents/Mind++
+  cd ~/Documents/Alembra
   mkdir -p .codex/agents
-  cp ~/.codex/plugins/cache/felipe-venturini/mind-plus-plus/*/integrations/codex/agents/*.toml .codex/agents/
+  cp ~/.codex/plugins/cache/felipe-venturini/alembra/*/integrations/codex/agents/*.toml .codex/agents/
   ```
 - **Вручную, для всех проектов:** скопируйте те же файлы в `~/.codex/agents/`.
 - **Windows (PowerShell):**
   ```powershell
   New-Item -ItemType Directory -Force "$HOME\.codex\agents" | Out-Null
-  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\mind-plus-plus\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
+  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\alembra\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
   ```
 
-Нет кэша плагина? Выполните `git clone https://github.com/felipe-venturini/mind-plus-plus.git` и скопируйте из `mind-plus-plus/integrations/codex/agents/`. Перезапустите Codex и спросите *«каких агентов Mind++ ты можешь использовать?»* — вы должны увидеть имена вроде `vault-researcher`. Без этих файлов Mind++ всё равно работает в Codex с универсальными субагентами.
+Нет кэша плагина? Выполните `git clone https://github.com/felipe-venturini/alembra.git` и скопируйте из `alembra/integrations/codex/agents/`. Перезапустите Codex и спросите *«каких агентов Alembra ты можешь использовать?»* — вы должны увидеть имена вроде `vault-researcher`. Без этих файлов Alembra всё равно работает в Codex с универсальными субагентами.
 
 <a id="other-agents"></a>
 #### Cursor, Copilot, Gemini CLI и другие агенты
 
-Любой агент, совместимый с [Agent Skills](https://agentskills.io), использует навыки Mind++ напрямую:
+Любой агент, совместимый с [Agent Skills](https://agentskills.io), использует навыки Alembra напрямую:
 
 ```bash
-git clone https://github.com/felipe-venturini/mind-plus-plus.git
-cp -R mind-plus-plus/skills/* ~/.agents/skills/
+git clone https://github.com/felipe-venturini/alembra.git
+cp -R alembra/skills/* ~/.agents/skills/
 ```
 
 Где находится папка навыков, смотрите в документации вашего агента.
@@ -190,7 +192,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 ### 4. Откройте агента в папке хранилища
 
 - **Настольные приложения (Claude, ChatGPT/Codex):** выберите папку из шага 2 как папку проекта.
-- **Командная строка (`claude`, `codex`):** перейдите в папку (`cd ~/Documents/Mind++`) и запустите там `claude` или `codex`.
+- **Командная строка (`claude`, `codex`):** перейдите в папку (`cd ~/Documents/Alembra`) и запустите там `claude` или `codex`.
 
 ### 5. Запустите настройку
 
@@ -216,7 +218,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 
 | Skill | Для чего | Пример |
 |------|------|------|
-| `setup-mind-plus-plus` | Создаёт хранилище с нуля (или обновляет существующее) | «настрой мой второй мозг» |
+| `setup-alembra` | Создаёт хранилище с нуля (или обновляет существующее) | «настрой мой второй мозг» |
 | `user-profile` | Сохраняет ваш профессиональный и личный профиль | «обнови мой профиль» |
 | `new-meeting` | Превращает расшифровки или заметки в протоколы с задачами | «у меня была встреча с X» |
 | `meeting-prep` | Готовит к встрече: последние протоколы, задачи, темы | «подготовь встречу с X» |
@@ -262,7 +264,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 
 ## Как устроено хранилище
 
-Mind++ создаёт и поддерживает эту структуру; агент знает, где что лежит.
+Alembra создаёт и поддерживает эту структуру; агент знает, где что лежит.
 
 ```
 AGENTS.md               ← инструкции хранилища, их читает любой агент
@@ -286,6 +288,21 @@ archive/                ← завершённое: переносится сю�
 ---
 
 <a id="upgrading"></a>
+<a id="alembra-2"></a>
+
+## Переход с Mind++ (1.x) на Alembra 2.0
+
+В v2.0.0 Mind++ переименован в **Alembra**. Это тот же плагин: те же навыки, агенты и формат хранилища. **Ваши заметки менять не нужно.** Папка `Mind++`, заголовок `# Mind++ — vault instructions` и запланированные задачи `mind-plus-plus-*` продолжают работать.
+
+- **Claude Code и приложение Claude (из маркетплейса):** маркетплейс сообщает, что `mind-plus-plus` теперь `alembra`, и при следующем обновлении установка и настройки переезжают сами. Чтобы не ждать: `claude plugin marketplace update felipe-venturini`, затем `/reload-plugins` или перезапуск.
+- **Приложение Claude (файл `.plugin`):** установите [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest) и удалите Mind++, чтобы навыки не дублировались.
+- **Codex:** `mind-plus-plus@felipe-venturini` остаётся на 1.3.0, потому что Codex не отслеживает переименования: он работает, но больше не обновляется. Чтобы получить 2.0 и новее: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`.
+- **Другие агенты (git clone):** репозиторий переехал в `felipe-venturini/alembra`, GitHub перенаправляет старый адрес. `git remote set-url origin https://github.com/felipe-venturini/alembra.git`
+- Команды с пространством имён меняются: `/alembra:daily-brief` вместо `/mind-plus-plus:daily-brief`. Запросы на естественном языке работают как раньше. Навык настройки теперь `setup-alembra`; `setup-mind-plus-plus` остаётся псевдонимом в 2.x.
+- Видите `Plugin "mind-plus-plus" not found in marketplace`? Ваш Claude Code старше поддержки переименований: обновите его или выполните `claude plugin uninstall mind-plus-plus@felipe-venturini` и `claude plugin install alembra@felipe-venturini`.
+
+---
+
 ## Обновление с 1.2.x (CLAUDE.md → AGENTS.md)
 
 **Ничего не сломается.** Хранилища, созданные до v1.3.0, держат инструкции в `CLAUDE.md`, и все навыки продолжают его читать. Чтобы Codex и другие агенты тоже могли работать с вашим хранилищем, обновите плагин и снова скажите **«настрой мой второй мозг»**. Настройка *предложит* (но не заставит) скопировать ваш `CLAUDE.md` в новый `AGENTS.md`, оставить `CLAUDE.md` мостом `@AGENTS.md` и сохранить резервную копию в `archive/CLAUDE.pre-1.3.0.md`.
@@ -294,7 +311,7 @@ archive/                ← завершённое: переносится сю�
 
 ## Конфиденциальность
 
-Всё остаётся на вашем компьютере. Mind++ никуда не отправляет ваши данные. Участвуют только выбранный вами поставщик модели и подключённые вами коннекторы (например, Gmail или Google Календарь), и они необязательны. Ваш профиль хранится в скрытой папке `.auto-memory/` хранилища.
+Всё остаётся на вашем компьютере. Alembra никуда не отправляет ваши данные. Участвуют только выбранный вами поставщик модели и подключённые вами коннекторы (например, Gmail или Google Календарь), и они необязательны. Ваш профиль хранится в скрытой папке `.auto-memory/` хранилища.
 
 ---
 
@@ -310,9 +327,9 @@ archive/                ← завершённое: переносится сю�
 
 **Работает на русском?** Да. Укажите язык при настройке, и агент будет писать на нём. Названия папок остаются английскими для переносимости.
 
-**Я уже пользуюсь Mind++ с Claude. Обновление сломает хранилище?** Нет. См. [Обновление с 1.2.x](#upgrading).
+**Я уже пользуюсь Alembra с Claude. Обновление сломает хранилище?** Нет. См. [Обновление с 1.2.x](#upgrading).
 
-Другие вопросы — в [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/FAQ).
+Другие вопросы — в [Wiki](https://github.com/felipe-venturini/alembra/wiki/FAQ).
 
 ---
 
@@ -326,22 +343,22 @@ archive/                ← завершённое: переносится сю�
 
 - Демо-видео и скриншоты хранилища в Obsidian
 - Живые данные для BI-специалистов (коннекторы `~~analytics`)
-- Больше областей специалистов и переводов: [предложите свою](https://github.com/felipe-venturini/mind-plus-plus/issues/new/choose)
+- Больше областей специалистов и переводов: [предложите свою](https://github.com/felipe-venturini/alembra/issues/new/choose)
 
-Что уже вышло, смотрите в [открытых issue](https://github.com/felipe-venturini/mind-plus-plus/issues) и в [CHANGELOG](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CHANGELOG.md).
+Что уже вышло, смотрите в [открытых issue](https://github.com/felipe-venturini/alembra/issues) и в [CHANGELOG](https://github.com/felipe-venturini/alembra/blob/main/CHANGELOG.md).
 
 ---
 
 ## Участие в проекте
 
-Mind++ — проект с открытым кодом (MIT). Ошибки и идеи → [создайте issue](https://github.com/felipe-venturini/mind-plus-plus/issues). Код → [CONTRIBUTING.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CONTRIBUTING.md). Если Mind++ вам полезен, ⭐ на GitHub поможет другим его найти.
+Alembra — проект с открытым кодом (MIT). Ошибки и идеи → [создайте issue](https://github.com/felipe-venturini/alembra/issues). Код → [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md). Если Alembra вам полезен, ⭐ на GitHub поможет другим его найти.
 
-<a href="https://github.com/felipe-venturini/mind-plus-plus/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/mind-plus-plus" alt="Contributors"></a>
+<a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 
-[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/mind-plus-plus&type=Date)](https://star-history.com/#felipe-venturini/mind-plus-plus&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/alembra&type=Date)](https://star-history.com/#felipe-venturini/alembra&Date)
 
 ---
 
 ## Лицензия
 
-MIT: можно свободно использовать, изменять, распространять и применять в коммерческих целях. См. [LICENSE](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE).
+MIT: можно свободно использовать, изменять, распространять и применять в коммерческих целях. См. [LICENSE](https://github.com/felipe-venturini/alembra/blob/main/LICENSE).

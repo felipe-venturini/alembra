@@ -1,4 +1,4 @@
-<!-- Thanks for contributing to Mind++! Keep this concise. -->
+<!-- Thanks for contributing to Alembra! Keep this concise. -->
 
 ## What does this PR do?
 

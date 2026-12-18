@@ -1,24 +1,26 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/mind-plus-plus/main/.claude-plugin/icon.png" alt="Mind++ logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
-# Mind++ — دماغ ثانٍ بالذكاء الاصطناعي لـ Obsidian (Claude Code وCodex وأي وكيل يدعم AGENTS.md)
+# Alembra — دماغ ثانٍ بالذكاء الاصطناعي لـ Obsidian (Claude Code وCodex وأي وكيل يدعم AGENTS.md)
 
 **حوّل وكيل الذكاء الاصطناعي لديك إلى دماغ ثانٍ استباقي: محاضر الاجتماعات والمهام والإحاطات اليومية والقرارات، محفوظة كملفات Markdown بسيطة في خزنة Obsidian الخاصة بك.**
 
-[![Latest release](https://img.shields.io/github/v/release/felipe-venturini/mind-plus-plus?label=release)](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/felipe-venturini/alembra?label=release)](https://github.com/felipe-venturini/alembra/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/alembra/blob/main/LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-code-cli)
 [![Codex](https://img.shields.io/badge/Codex-plugin-10a37f)](#codex)
 [![AGENTS.md](https://img.shields.io/badge/AGENTS.md-compatible-4f46e5)](https://agents.md)
 
 > 🌍 متوفر بـ: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
-> 📖 **الوثائق والأدلة** → [GitHub Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki) · 🌐 **الموقع** → [felipe-venturini.github.io/mind-plus-plus](https://felipe-venturini.github.io/mind-plus-plus)
+> 📖 **الوثائق والأدلة** → [GitHub Wiki](https://github.com/felipe-venturini/alembra/wiki) · 🌐 **الموقع** → [felipe-venturini.github.io/alembra](https://felipe-venturini.github.io/alembra)
 
-**Mind++ إضافة مجانية ومفتوحة المصدر تجعل Obsidian دماغًا ثانيًا بالذكاء الاصطناعي.** تعمل مع [Claude](https://claude.ai/download) (تطبيق سطح المكتب وClaude Code)، ومع [OpenAI Codex](https://developers.openai.com/codex)، ومع أي وكيل يقرأ [`AGENTS.md`](https://agents.md) و[Agent Skills](https://agentskills.io) مثل Cursor وGitHub Copilot وGemini CLI وغيرها. تحوّل الاجتماعات إلى ملاحظات منظمة، وتتابع التزاماتك لكل عميل ومشروع، وتقدّم لك إحاطة كل صباح ومراجعة كل أسبوع، وتسجّل القرارات بصيغة ADR، وتحيل أسئلة العمل إلى 68 متخصصًا يعملون للقراءة فقط. كل شيء يبقى بصيغة Markdown في خزنة [Obsidian](https://obsidian.md) تملكها أنت: بلا قاعدة بيانات، وبلا ارتهان لمزوّد، ولا ترسل الإضافة بياناتك إلى أي مكان.
+> 🔁 **أصبح اسم Mind++ الآن Alembra.** الإضافة نفسها باسم جديد (v2.0.0). هل تستخدم Mind++ بالفعل؟ خزنتك لا تحتاج أي تغيير والتثبيت ينتقل تلقائيًا؛ راجع [الترقية من Mind++](#alembra-2).
 
-**تنزيل → [أحدث إصدار](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)** · **التثبيت على → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [وكلاء آخرون](#other-agents)**
+**Alembra إضافة مجانية ومفتوحة المصدر تجعل Obsidian دماغًا ثانيًا بالذكاء الاصطناعي.** تعمل مع [Claude](https://claude.ai/download) (تطبيق سطح المكتب وClaude Code)، ومع [OpenAI Codex](https://developers.openai.com/codex)، ومع أي وكيل يقرأ [`AGENTS.md`](https://agents.md) و[Agent Skills](https://agentskills.io) مثل Cursor وGitHub Copilot وGemini CLI وغيرها. تحوّل الاجتماعات إلى ملاحظات منظمة، وتتابع التزاماتك لكل عميل ومشروع، وتقدّم لك إحاطة كل صباح ومراجعة كل أسبوع، وتسجّل القرارات بصيغة ADR، وتحيل أسئلة العمل إلى 68 متخصصًا يعملون للقراءة فقط. كل شيء يبقى بصيغة Markdown في خزنة [Obsidian](https://obsidian.md) تملكها أنت: بلا قاعدة بيانات، وبلا ارتهان لمزوّد، ولا ترسل الإضافة بياناتك إلى أي مكان.
+
+**تنزيل → [أحدث إصدار](https://github.com/felipe-venturini/alembra/releases/latest)** · **التثبيت على → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [وكلاء آخرون](#other-agents)**
 
 ---
 
@@ -26,15 +28,15 @@
 
 **Obsidian** تطبيق مجاني ([obsidian.md](https://obsidian.md)) يقرأ مجلدًا من الملفات النصية `.md` (Markdown) على حاسوبك ويعرضه كدفتر جميل مترابط. ولأن كل شيء نص بسيط، **تبقى ملاحظاتك ملكك إلى الأبد**: بلا اشتراك، وبلا مزوّد قد يختفي.
 
-**وكيل الذكاء الاصطناعي** (Claude عبر [claude.ai/download](https://claude.ai/download) أو سطر الأوامر `claude`، أو Codex عبر تطبيق ChatGPT لسطح المكتب أو سطر الأوامر `codex`، أو غيرهما) يستطيع قراءة الملفات وكتابتها على حاسوبك. بعد تثبيت Mind++ يتعلّم الوكيل طريقة محددة لتنظيم ملاحظاتك في ذلك المجلد: عندما تقول "كان عندي اجتماع مع أحمد"، يكتب المحضر ويستخرج المهام ويحدّث قائمة مهامك.
+**وكيل الذكاء الاصطناعي** (Claude عبر [claude.ai/download](https://claude.ai/download) أو سطر الأوامر `claude`، أو Codex عبر تطبيق ChatGPT لسطح المكتب أو سطر الأوامر `codex`، أو غيرهما) يستطيع قراءة الملفات وكتابتها على حاسوبك. بعد تثبيت Alembra يتعلّم الوكيل طريقة محددة لتنظيم ملاحظاتك في ذلك المجلد: عندما تقول "كان عندي اجتماع مع أحمد"، يكتب المحضر ويستخرج المهام ويحدّث قائمة مهامك.
 
-**لا تحتاج أن تكون مطوّرًا.** لا تحتاج إلى معرفة Git أو YAML. يتولى Mind++ البنية، وأنت تتحدث مع وكيلك فقط.
+**لا تحتاج أن تكون مطوّرًا.** لا تحتاج إلى معرفة Git أو YAML. يتولى Alembra البنية، وأنت تتحدث مع وكيلك فقط.
 
 > 💡 **ما هي "الطرفية"؟** هي التطبيق الذي تُكتب فيه الأوامر: **Terminal** على macOS و**PowerShell** على Windows. عندما ترى كتلة شيفرة في الأسفل، انسخها والصقها في الطرفية ثم اضغط Enter. إذا كنت تستخدم تطبيقات سطح المكتب فقط (Claude أو ChatGPT)، فلن تحتاجها إلا نادرًا.
 
 ---
 
-## لماذا Mind++؟
+## لماذا Alembra؟
 
 - **بلا ارتهان لمزوّد**: بياناتك ملفات `.md` تُقرأ في أي محرر
 - **بلا ارتهان لنموذج**: الخزنة نفسها تعمل مع Claude وCodex وأي وكيل متوافق مع `AGENTS.md`
@@ -61,7 +63,7 @@
 
 ## شاهده أثناء العمل
 
-تلصق نصًا مفرّغًا (أو تقول فقط *"كان عندي اجتماع مع ACME حول إطلاق الربع الأول: وافقوا على الميزانية، وسترسل Ana الخطة المعدّلة يوم الجمعة"*). يكتب Mind++ ثلاثة أشياء:
+تلصق نصًا مفرّغًا (أو تقول فقط *"كان عندي اجتماع مع ACME حول إطلاق الربع الأول: وافقوا على الميزانية، وسترسل Ana الخطة المعدّلة يوم الجمعة"*). يكتب Alembra ثلاثة أشياء:
 
 **1. محضر الاجتماع** — `clients/acme/meetings/2026-12-17 Q1 launch kickoff.md`
 
@@ -99,28 +101,28 @@ participants: [Me, Ana Souza (ACME)]
 |------|------|------|
 | **وكيل ذكاء اصطناعي (مطلوب)** | يشغّل الإضافة؛ اختر واحدًا | [Claude](https://claude.ai/download) · [Claude Code](https://code.claude.com/docs) · [Codex](https://developers.openai.com/codex) |
 | **Obsidian** | متصفح مرئي لملاحظاتك (موصى به بشدة) | [obsidian.md](https://obsidian.md) |
-| **المزامنة (اختياري)** | نسخ احتياطي ووصول من أي مكان: [Obsidian Git](https://github.com/Vinzent03/obsidian-git) أو Google Drive أو iCloud أو OneDrive أو Dropbox | [Sync Strategies](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) |
+| **المزامنة (اختياري)** | نسخ احتياطي ووصول من أي مكان: [Obsidian Git](https://github.com/Vinzent03/obsidian-git) أو Google Drive أو iCloud أو OneDrive أو Dropbox | [Sync Strategies](https://github.com/felipe-venturini/alembra/wiki/Sync-Strategies) |
 
 ### 2. اختر مكان خزنتك
 
 اختر مجلدًا على حاسوبك. ستُحفظ فيه كل الملاحظات والاجتماعات والقرارات.
 
-- **الأسهل**: أنشئ مجلدًا مثل `~/Documents/Mind++`
-- **مع نسخ احتياطي سحابي تلقائي**: أنشئه داخل مجلد متزامن (`~/Google Drive/Mind++` أو `~/OneDrive/Mind++` أو `~/Dropbox/Mind++` أو iCloud Drive)
+- **الأسهل**: أنشئ مجلدًا مثل `~/Documents/Alembra`
+- **مع نسخ احتياطي سحابي تلقائي**: أنشئه داخل مجلد متزامن (`~/Google Drive/Alembra` أو `~/OneDrive/Alembra` أو `~/Dropbox/Alembra` أو iCloud Drive)
 - **للمستخدم المتقدم**: استخدم [Obsidian Git](https://github.com/Vinzent03/obsidian-git) لإدارة إصدارات الخزنة في مستودع GitHub خاص
 
-### 3. ثبّت إضافة Mind++
+### 3. ثبّت إضافة Alembra
 
 <a id="claude-desktop-app"></a>
 #### تطبيق Claude لسطح المكتب
 
 **الخيار 1: من الملف**
 
-1. نزّل الملف [`mind-plus-plus.plugin`](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
+1. نزّل الملف [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest)
 2. افتح Claude ← **الإعدادات** ← **الإضافات**
 3. اسحب ملف `.plugin` إلى اللوحة (أو انقر **التثبيت من ملف**)
 
-**الخيار 2: من السوق (يتلقى التحديثات):** في Claude ← **الإعدادات** ← **الإضافات**، أضف سوقًا بهذا الرابط `https://github.com/felipe-venturini/mind-plus-plus`
+**الخيار 2: من السوق (يتلقى التحديثات):** في Claude ← **الإعدادات** ← **الإضافات**، أضف سوقًا بهذا الرابط `https://github.com/felipe-venturini/alembra`
 
 <a id="claude-code-cli"></a>
 #### Claude Code (CLI)
@@ -128,14 +130,14 @@ participants: [Me, Ana Souza (ACME)]
 داخل Claude Code (الإصدار 2.1.275 أو أحدث)، بخطوة واحدة:
 
 ```
-/plugin install mind-plus-plus --marketplace felipe-venturini/mind-plus-plus
+/plugin install alembra --marketplace felipe-venturini/alembra
 ```
 
 أو من الطرفية:
 
 ```bash
-claude plugins marketplace add https://github.com/felipe-venturini/mind-plus-plus.git
-claude plugins install mind-plus-plus@felipe-venturini
+claude plugins marketplace add https://github.com/felipe-venturini/alembra.git
+claude plugins install alembra@felipe-venturini
 ```
 
 أعد تشغيل Claude Code (`/quit` ثم افتحه مجددًا).
@@ -146,43 +148,43 @@ claude plugins install mind-plus-plus@felipe-venturini
 الصق في الطرفية:
 
 ```bash
-codex plugin marketplace add felipe-venturini/mind-plus-plus
-codex plugin add mind-plus-plus@felipe-venturini
+codex plugin marketplace add felipe-venturini/alembra
+codex plugin add alembra@felipe-venturini
 ```
 
 أو، بعد إضافة السوق، ثبّتها بالأمر `/plugins` داخل Codex.
 
-**تطبيق Codex لسطح المكتب (ChatGPT / Codex):** يشارك التطبيق إعدادات الإضافات (`~/.codex`) مع سطر الأوامر. شغّل الأمرين أعلاه مرة واحدة في الطرفية، وأعد تشغيل التطبيق، فيظهر Mind++ في **الإضافات**. استخدم المهارات بلغة طبيعية أو بإشارة `@mind-plus-plus`.
+**تطبيق Codex لسطح المكتب (ChatGPT / Codex):** يشارك التطبيق إعدادات الإضافات (`~/.codex`) مع سطر الأوامر. شغّل الأمرين أعلاه مرة واحدة في الطرفية، وأعد تشغيل التطبيق، فيظهر Alembra في **الإضافات**. استخدم المهارات بلغة طبيعية أو بإشارة `@alembra`.
 
 <a id="codex-agents"></a>
 ##### ثبّت الوكلاء المتخصصين الـ 68 في Codex (موصى به)
 
-إضافات Codex تثبّت المهارات لا الوكلاء، لذلك يوفّر Mind++ وكلاءه بصيغة Codex الأصلية في [`integrations/codex/agents/`](https://github.com/felipe-venturini/mind-plus-plus/tree/main/integrations/codex/agents). اختر طريقة:
+إضافات Codex تثبّت المهارات لا الوكلاء، لذلك يوفّر Alembra وكلاءه بصيغة Codex الأصلية في [`integrations/codex/agents/`](https://github.com/felipe-venturini/alembra/tree/main/integrations/codex/agents). اختر طريقة:
 
 - **تلقائيًا:** داخل خزنتك، قل لـ Codex **"جهّز دماغي الثاني"** ووافق على عرض تثبيت الوكلاء. ينسخها الإعداد إلى `.codex/agents/` في الخزنة.
 - **يدويًا، لهذه الخزنة فقط** (macOS / Linux):
   ```bash
-  cd ~/Documents/Mind++
+  cd ~/Documents/Alembra
   mkdir -p .codex/agents
-  cp ~/.codex/plugins/cache/felipe-venturini/mind-plus-plus/*/integrations/codex/agents/*.toml .codex/agents/
+  cp ~/.codex/plugins/cache/felipe-venturini/alembra/*/integrations/codex/agents/*.toml .codex/agents/
   ```
 - **يدويًا، لكل المشاريع:** انسخ الملفات نفسها إلى `~/.codex/agents/`.
 - **Windows (PowerShell):**
   ```powershell
   New-Item -ItemType Directory -Force "$HOME\.codex\agents" | Out-Null
-  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\mind-plus-plus\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
+  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\alembra\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
   ```
 
-لا توجد ذاكرة تخزين مؤقت للإضافة؟ شغّل `git clone https://github.com/felipe-venturini/mind-plus-plus.git` وانسخ من `mind-plus-plus/integrations/codex/agents/`. أعد تشغيل Codex واسأل *"ما وكلاء Mind++ الذين يمكنك استخدامهم؟"*: يجب أن ترى أسماء مثل `vault-researcher`. ومن دون هذه الملفات يظل Mind++ يعمل في Codex بوكلاء فرعيين عامّين.
+لا توجد ذاكرة تخزين مؤقت للإضافة؟ شغّل `git clone https://github.com/felipe-venturini/alembra.git` وانسخ من `alembra/integrations/codex/agents/`. أعد تشغيل Codex واسأل *"ما وكلاء Alembra الذين يمكنك استخدامهم؟"*: يجب أن ترى أسماء مثل `vault-researcher`. ومن دون هذه الملفات يظل Alembra يعمل في Codex بوكلاء فرعيين عامّين.
 
 <a id="other-agents"></a>
 #### Cursor وCopilot وGemini CLI ووكلاء آخرون
 
-أي وكيل متوافق مع [Agent Skills](https://agentskills.io) يستخدم مهارات Mind++ مباشرة:
+أي وكيل متوافق مع [Agent Skills](https://agentskills.io) يستخدم مهارات Alembra مباشرة:
 
 ```bash
-git clone https://github.com/felipe-venturini/mind-plus-plus.git
-cp -R mind-plus-plus/skills/* ~/.agents/skills/
+git clone https://github.com/felipe-venturini/alembra.git
+cp -R alembra/skills/* ~/.agents/skills/
 ```
 
 راجع وثائق وكيلك لمعرفة مجلد المهارات الخاص به.
@@ -190,7 +192,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 ### 4. افتح وكيلك في مجلد الخزنة
 
 - **تطبيقات سطح المكتب (Claude وChatGPT/Codex):** اختر مجلد الخطوة 2 مجلدًا للمشروع.
-- **سطر الأوامر (`claude` و`codex`):** ادخل المجلد (`cd ~/Documents/Mind++`) وشغّل `claude` أو `codex` من هناك.
+- **سطر الأوامر (`claude` و`codex`):** ادخل المجلد (`cd ~/Documents/Alembra`) وشغّل `claude` أو `codex` من هناك.
 
 ### 5. شغّل الإعداد
 
@@ -216,7 +218,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 
 | Skill | وظيفتها | مثال |
 |------|------|------|
-| `setup-mind-plus-plus` | ينشئ خزنتك من الصفر (أو يحدّث خزنة قائمة) | "جهّز دماغي الثاني" |
+| `setup-alembra` | ينشئ خزنتك من الصفر (أو يحدّث خزنة قائمة) | "جهّز دماغي الثاني" |
 | `user-profile` | يحفظ ملفك المهني والشخصي | "حدّث ملفي الشخصي" |
 | `new-meeting` | يحوّل النصوص المفرّغة أو الملاحظات إلى محاضر بمهام | "كان عندي اجتماع مع X" |
 | `meeting-prep` | يحضّر لاجتماع: آخر المحاضر والمهام والمواضيع | "حضّر اجتماعي مع X" |
@@ -262,7 +264,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 
 ## كيف تُنظَّم خزنتك
 
-ينشئ Mind++ هذه البنية ويحافظ عليها؛ ويعرف وكيلك أين يذهب كل شيء.
+ينشئ Alembra هذه البنية ويحافظ عليها؛ ويعرف وكيلك أين يذهب كل شيء.
 
 ```
 AGENTS.md               ← تعليمات الخزنة، يقرؤها أي وكيل
@@ -286,6 +288,21 @@ archive/                ← ما انتهى: يُنقل إلى هنا ولا ي�
 ---
 
 <a id="upgrading"></a>
+<a id="alembra-2"></a>
+
+## الترقية من Mind++ (1.x) إلى Alembra 2.0
+
+تغيّر اسم Mind++ إلى **Alembra** في الإصدار v2.0.0. إنها الإضافة نفسها: المهارات نفسها والوكلاء أنفسهم وتنسيق الخزنة نفسه. **ملاحظاتك لا تحتاج أي تغيير.** المجلد المسمى `Mind++` والعنوان `# Mind++ — vault instructions` والمهام المجدولة `mind-plus-plus-*` تواصل العمل كما هي.
+
+- **Claude Code وتطبيق Claude (من السوق):** يُبلغ السوق أن `mind-plus-plus` أصبح `alembra`، فينتقل التثبيت والإعدادات تلقائيًا عند التحديث التالي. للتعجيل: `claude plugin marketplace update felipe-venturini`، ثم `/reload-plugins` أو أعد التشغيل.
+- **تطبيق Claude (من ملف `.plugin`):** ثبّت [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest) ثم أزل Mind++ حتى لا تظهر المهارات مرتين.
+- **Codex:** يبقى `mind-plus-plus@felipe-venturini` على الإصدار 1.3.0 لأن Codex لا يتتبع إعادة التسمية: يواصل العمل لكن دون تحديثات جديدة. للحصول على 2.0 وما بعده: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`.
+- **وكلاء آخرون (git clone):** انتقل المستودع إلى `felipe-venturini/alembra` ويعيد GitHub توجيه العنوان القديم. `git remote set-url origin https://github.com/felipe-venturini/alembra.git`
+- تتغير الأوامر ذات النطاق: `/alembra:daily-brief` بدلًا من `/mind-plus-plus:daily-brief`. الطلبات باللغة الطبيعية تبقى كما هي. أصبحت مهارة الإعداد `setup-alembra`، ويبقى `setup-mind-plus-plus` اسمًا بديلًا طوال 2.x.
+- تظهر لك الرسالة `Plugin "mind-plus-plus" not found in marketplace`؟ إصدار Claude Code لديك أقدم من دعم إعادة التسمية: حدّثه، أو شغّل `claude plugin uninstall mind-plus-plus@felipe-venturini` ثم `claude plugin install alembra@felipe-venturini`.
+
+---
+
 ## الترقية من 1.2.x (CLAUDE.md ← AGENTS.md)
 
 **لن يتعطل شيء.** الخزائن التي أُنشئت قبل الإصدار 1.3.0 تحفظ تعليماتها في `CLAUDE.md`، وكل المهارات تواصل قراءته. لكي يستخدم Codex والوكلاء الآخرون خزنتك أيضًا، حدّث الإضافة وقل مجددًا **"جهّز دماغي الثاني"**. *يعرض* الإعداد (دون أن يفرض أبدًا) نسخ `CLAUDE.md` إلى ملف `AGENTS.md` جديد، وإبقاء `CLAUDE.md` جسرًا `@AGENTS.md`، وحفظ نسخة احتياطية في `archive/CLAUDE.pre-1.3.0.md`.
@@ -294,7 +311,7 @@ archive/                ← ما انتهى: يُنقل إلى هنا ولا ي�
 
 ## الخصوصية
 
-كل شيء يبقى على حاسوبك. لا يرسل Mind++ بياناتك إلى أي مكان. لا يشارك إلا مزوّد النموذج الذي اخترته والموصلات التي تفعّلها (مثل Gmail أو Google Calendar)، وهي اختيارية. يُحفظ ملفك الشخصي في المجلد المخفي `.auto-memory/` داخل الخزنة.
+كل شيء يبقى على حاسوبك. لا يرسل Alembra بياناتك إلى أي مكان. لا يشارك إلا مزوّد النموذج الذي اخترته والموصلات التي تفعّلها (مثل Gmail أو Google Calendar)، وهي اختيارية. يُحفظ ملفك الشخصي في المجلد المخفي `.auto-memory/` داخل الخزنة.
 
 ---
 
@@ -310,9 +327,9 @@ archive/                ← ما انتهى: يُنقل إلى هنا ولا ي�
 
 **هل يعمل بالعربية؟** نعم. حدّد لغتك أثناء الإعداد وسيكتب الوكيل بها. تبقى أسماء المجلدات بالإنجليزية لسهولة النقل.
 
-**أستخدم Mind++ مع Claude بالفعل. هل تُفسد الترقية خزنتي؟** لا. انظر [الترقية من 1.2.x](#upgrading).
+**أستخدم Alembra مع Claude بالفعل. هل تُفسد الترقية خزنتي؟** لا. انظر [الترقية من 1.2.x](#upgrading).
 
-مزيد من الأسئلة في [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/FAQ).
+مزيد من الأسئلة في [Wiki](https://github.com/felipe-venturini/alembra/wiki/FAQ).
 
 ---
 
@@ -326,22 +343,22 @@ archive/                ← ما انتهى: يُنقل إلى هنا ولا ي�
 
 - فيديو توضيحي ولقطات شاشة للخزنة في Obsidian
 - بيانات مباشرة لمتخصصي ذكاء الأعمال (موصلات `~~analytics`)
-- مجالات متخصصين وترجمات إضافية: [اقترح واحدًا](https://github.com/felipe-venturini/mind-plus-plus/issues/new/choose)
+- مجالات متخصصين وترجمات إضافية: [اقترح واحدًا](https://github.com/felipe-venturini/alembra/issues/new/choose)
 
-لمعرفة ما صدر بالفعل، راجع [الـ issues المفتوحة](https://github.com/felipe-venturini/mind-plus-plus/issues) و[CHANGELOG](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CHANGELOG.md).
+لمعرفة ما صدر بالفعل، راجع [الـ issues المفتوحة](https://github.com/felipe-venturini/alembra/issues) و[CHANGELOG](https://github.com/felipe-venturini/alembra/blob/main/CHANGELOG.md).
 
 ---
 
 ## المساهمة
 
-Mind++ مفتوح المصدر (MIT). الأخطاء والأفكار ← [افتح issue](https://github.com/felipe-venturini/mind-plus-plus/issues). الشيفرة ← [CONTRIBUTING.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CONTRIBUTING.md). إذا أفادك Mind++، فإن ⭐ على GitHub تساعد الآخرين على العثور عليه.
+Alembra مفتوح المصدر (MIT). الأخطاء والأفكار ← [افتح issue](https://github.com/felipe-venturini/alembra/issues). الشيفرة ← [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md). إذا أفادك Alembra، فإن ⭐ على GitHub تساعد الآخرين على العثور عليه.
 
-<a href="https://github.com/felipe-venturini/mind-plus-plus/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/mind-plus-plus" alt="Contributors"></a>
+<a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 
-[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/mind-plus-plus&type=Date)](https://star-history.com/#felipe-venturini/mind-plus-plus&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/alembra&type=Date)](https://star-history.com/#felipe-venturini/alembra&Date)
 
 ---
 
 ## الترخيص
 
-MIT: حر للاستخدام والتعديل والتوزيع والاستخدام التجاري. انظر [LICENSE](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE).
+MIT: حر للاستخدام والتعديل والتوزيع والاستخدام التجاري. انظر [LICENSE](https://github.com/felipe-venturini/alembra/blob/main/LICENSE).

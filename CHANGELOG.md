@@ -1,15 +1,57 @@
 # Changelog
 
-All notable changes to Mind++ are documented in this file.
+All notable changes to Alembra (called Mind++ before v2.0.0) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-18
+
+**Mind++ is now Alembra.** Same plugin, same skills and agents, same vault format —
+only the name changed. Your notes need no changes. Existing installs are migrated
+instead of broken; see [Upgrading from Mind++](README.md#upgrading-from-mind-1x-to-alembra-20).
+
+Why a major version: the plugin id changes from `mind-plus-plus@felipe-venturini` to
+`alembra@felipe-venturini`, and fully qualified slash commands change from
+`/mind-plus-plus:<skill>` to `/alembra:<skill>`. Scripts or scheduled prompts that
+spell out the old id or namespace need a one-line edit, which under Semantic
+Versioning is a breaking change even though installs migrate automatically.
+
 ### Changed
 
-- Releases are automatic: merging a version bump into `main` creates the tag and the GitHub release with the `.plugin` bundle. No manual tag push needed.
+- **BREAKING (with migration): plugin renamed `mind-plus-plus` → `alembra`.**
+  - Claude Code / Claude desktop (marketplace installs): `.claude-plugin/marketplace.json`
+    now has `"renames": {"mind-plus-plus": "alembra"}`. On the next marketplace
+    update, Claude Code switches the install and rewrites `enabledPlugins` to
+    `alembra@felipe-venturini` by itself. Verified with Claude Code 2.1.352. Older
+    Claude Code versions that do not know `renames` report
+    `Plugin "mind-plus-plus" not found`: update Claude Code, or reinstall as `alembra`.
+  - Codex: Codex has no renames and requires the manifest name to match the
+    marketplace entry, so `.agents/plugins/marketplace.json` keeps a legacy
+    `mind-plus-plus` entry pinned to the v1.3.0 tag. Existing Codex installs keep
+    working on 1.3.0 instead of failing to update (verified with Codex CLI 0.179);
+    to get 2.0 and later, switch with
+    `codex plugin remove mind-plus-plus@felipe-venturini` and
+    `codex plugin add alembra@felipe-venturini`.
+  - Claude desktop `.plugin` file: the release ships `alembra.plugin` and, for old
+    links, the same bundle as `mind-plus-plus.plugin`.
+- **Repository renamed `felipe-venturini/mind-plus-plus` → `felipe-venturini/alembra`.**
+  GitHub redirects the old URL, `git` remotes and `marketplace add felipe-venturini/mind-plus-plus`.
+  The website moves to `felipe-venturini.github.io/alembra`.
+- Skill `setup-mind-plus-plus` renamed `setup-alembra`. `setup-mind-plus-plus`
+  stays as an alias for all of 2.x. Every other skill and agent `name:` is unchanged.
+- New icon, README (all 11 languages), website, `llms.txt`, manifests, skills and
+  agents use the new name. The marketplace name `felipe-venturini` is unchanged.
+- Releases are automatic: merging a version bump into `main` creates the tag and
+  the GitHub release with the `.plugin` bundle. No manual tag push needed.
+
+### Unchanged for your vault
+
+- Vaults created as Mind++ (a `Mind++` folder, a `# Mind++ — vault instructions`
+  heading, `mind-plus-plus-*` scheduled tasks) keep working. Setup may offer to
+  rename the heading, never without asking.
 
 ## [1.3.0] - 2026-12-17
 
@@ -276,10 +318,12 @@ have `CLAUDE.md` keep working.
 - Multi-language README, GitHub Pages, and canonical GitHub Wiki source
   (Home, Installation Guide, FAQ, Sync Strategies).
 
-[1.2.5]: https://github.com/felipe-venturini/mind-plus-plus/compare/v1.2.4...v1.2.5
-[1.2.4]: https://github.com/felipe-venturini/mind-plus-plus/compare/v1.2.3...v1.2.4
-[1.2.3]: https://github.com/felipe-venturini/mind-plus-plus/compare/v1.2.2...v1.2.3
-[1.2.2]: https://github.com/felipe-venturini/mind-plus-plus/compare/v1.2.1...v1.2.2
-[1.2.1]: https://github.com/felipe-venturini/mind-plus-plus/compare/v1.1.0...v1.2.1
-[1.1.0]: https://github.com/felipe-venturini/mind-plus-plus/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/felipe-venturini/mind-plus-plus/releases/tag/v1.0.0
+[2.0.0]: https://github.com/felipe-venturini/alembra/compare/v1.3.0...v2.0.0
+[1.3.0]: https://github.com/felipe-venturini/alembra/compare/v1.2.5...v1.3.0
+[1.2.5]: https://github.com/felipe-venturini/alembra/compare/v1.2.4...v1.2.5
+[1.2.4]: https://github.com/felipe-venturini/alembra/compare/v1.2.3...v1.2.4
+[1.2.3]: https://github.com/felipe-venturini/alembra/compare/v1.2.2...v1.2.3
+[1.2.2]: https://github.com/felipe-venturini/alembra/compare/v1.2.1...v1.2.2
+[1.2.1]: https://github.com/felipe-venturini/alembra/compare/v1.1.0...v1.2.1
+[1.1.0]: https://github.com/felipe-venturini/alembra/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/felipe-venturini/alembra/releases/tag/v1.0.0

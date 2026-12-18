@@ -1,7 +1,7 @@
-title: "Mind++ — AI second brain for Obsidian"
+title: "Alembra — AI second brain for Obsidian"
 tagline: "Works with Claude Code, Codex and any AGENTS.md agent"
 description: >-
-  Mind++ is a free, open-source AI second-brain plugin for Obsidian. It works with
+  Alembra is a free, open-source AI second-brain plugin for Obsidian. It works with
   Claude, Claude Code, OpenAI Codex and any AGENTS.md / Agent Skills agent to capture
   meeting notes, track tasks, deliver daily briefs and weekly reviews, and record
   decisions — all as plain Markdown you own.
@@ -31,14 +31,14 @@ include:
   - README.ur.md
   - llms.txt
 url: "https://felipe-venturini.github.io"
-baseurl: "/mind-plus-plus"
+baseurl: "/alembra"
 show_downloads: true
 social:
   name: Felipe Venturini
   links:
     - https://github.com/felipe-venturini
-    - https://github.com/felipe-venturini/mind-plus-plus
+    - https://github.com/felipe-venturini/alembra
 github:
   is_project_page: true
-  repository_url: https://github.com/felipe-venturini/mind-plus-plus
-  zip_url: https://github.com/felipe-venturini/mind-plus-plus/releases/latest/download/mind-plus-plus.plugin
+  repository_url: https://github.com/felipe-venturini/alembra
+  zip_url: https://github.com/felipe-venturini/alembra/releases/latest/download/alembra.plugin

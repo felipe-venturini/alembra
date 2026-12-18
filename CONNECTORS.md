@@ -33,7 +33,7 @@ reading local vault files only. Connectors unlock the full pipeline experience.
 
 ## Setup
 
-Connect the services you use in your agent, then run the `setup-mind-plus-plus`
+Connect the services you use in your agent, then run the `setup-alembra`
 skill ("set up my second brain"):
 
 | Host | Where to connect services |

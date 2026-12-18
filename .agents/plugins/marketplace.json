@@ -5,10 +5,23 @@
   },
   "plugins": [
     {
-      "name": "mind-plus-plus",
+      "name": "alembra",
       "source": {
         "source": "local",
         "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "mind-plus-plus",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/felipe-venturini/mind-plus-plus.git",
+        "ref": "v1.3.0"
       },
       "policy": {
         "installation": "AVAILABLE",

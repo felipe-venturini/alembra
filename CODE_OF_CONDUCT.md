@@ -60,7 +60,7 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement by
-[opening an issue](https://github.com/felipe-venturini/mind-plus-plus/issues).
+[opening an issue](https://github.com/felipe-venturini/alembra/issues).
 For sensitive reports, use the repository's **Security → Report a vulnerability**
 private channel rather than a public issue.
 

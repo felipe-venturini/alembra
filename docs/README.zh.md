@@ -1,24 +1,26 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/mind-plus-plus/main/.claude-plugin/icon.png" alt="Mind++ logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
-# Mind++ — Obsidian 的 AI 第二大脑（Claude Code、Codex 及任何支持 AGENTS.md 的智能体）
+# Alembra — Obsidian 的 AI 第二大脑（Claude Code、Codex 及任何支持 AGENTS.md 的智能体）
 
 **把你的 AI 智能体变成主动的第二大脑：会议纪要、任务、每日简报和决策，以纯 Markdown 保存在你自己的 Obsidian 库中。**
 
-[![Latest release](https://img.shields.io/github/v/release/felipe-venturini/mind-plus-plus?label=release)](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/felipe-venturini/alembra?label=release)](https://github.com/felipe-venturini/alembra/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/felipe-venturini/alembra/blob/main/LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#claude-code-cli)
 [![Codex](https://img.shields.io/badge/Codex-plugin-10a37f)](#codex)
 [![AGENTS.md](https://img.shields.io/badge/AGENTS.md-compatible-4f46e5)](https://agents.md)
 
 > 🌍 其他语言: [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Русский](README.ru.md) · [اردو](README.ur.md)
 >
-> 📖 **文档与指南** → [GitHub Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki) · 🌐 **网站** → [felipe-venturini.github.io/mind-plus-plus](https://felipe-venturini.github.io/mind-plus-plus)
+> 📖 **文档与指南** → [GitHub Wiki](https://github.com/felipe-venturini/alembra/wiki) · 🌐 **网站** → [felipe-venturini.github.io/alembra](https://felipe-venturini.github.io/alembra)
 
-**Mind++ 是一个免费、开源的 Obsidian AI 第二大脑插件。** 它适用于 [Claude](https://claude.ai/download)（桌面应用和 Claude Code）、[OpenAI Codex](https://developers.openai.com/codex)，以及任何读取 [`AGENTS.md`](https://agents.md) 和 [Agent Skills](https://agentskills.io) 的智能体，例如 Cursor、GitHub Copilot、Gemini CLI 等。它把会议整理成结构化笔记，按客户和项目跟踪你的承诺，每天早上给你简报、每周给你回顾，把决策记录为 ADR，并把业务问题交给 68 个只读专家处理。所有内容都以 Markdown 形式保存在属于你的 [Obsidian](https://obsidian.md) 库中：没有数据库，没有厂商锁定，插件也不会把你的数据发送到任何地方。
+> 🔁 **Mind++ 现已更名为 Alembra。** 同一个插件，新名字（v2.0.0）。已经在用 Mind++？你的库无需任何改动，安装会自动迁移；参见[从 Mind++ 升级](#alembra-2)。
 
-**下载 → [最新版本](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)** · **安装到 → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [其他智能体](#other-agents)**
+**Alembra 是一个免费、开源的 Obsidian AI 第二大脑插件。** 它适用于 [Claude](https://claude.ai/download)（桌面应用和 Claude Code）、[OpenAI Codex](https://developers.openai.com/codex)，以及任何读取 [`AGENTS.md`](https://agents.md) 和 [Agent Skills](https://agentskills.io) 的智能体，例如 Cursor、GitHub Copilot、Gemini CLI 等。它把会议整理成结构化笔记，按客户和项目跟踪你的承诺，每天早上给你简报、每周给你回顾，把决策记录为 ADR，并把业务问题交给 68 个只读专家处理。所有内容都以 Markdown 形式保存在属于你的 [Obsidian](https://obsidian.md) 库中：没有数据库，没有厂商锁定，插件也不会把你的数据发送到任何地方。
+
+**下载 → [最新版本](https://github.com/felipe-venturini/alembra/releases/latest)** · **安装到 → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [其他智能体](#other-agents)**
 
 ---
 
@@ -26,15 +28,15 @@
 
 **Obsidian** 是一款免费应用（[obsidian.md](https://obsidian.md)），它读取你电脑上一个装有 `.md`（Markdown）文本文件的文件夹，并把它显示成美观、相互链接的笔记本。因为一切都是纯文本，**你的笔记永远属于你**：没有订阅费，也不怕厂商倒闭。
 
-**AI 智能体**（Claude：[claude.ai/download](https://claude.ai/download) 或命令行 `claude`；Codex：ChatGPT 桌面应用或命令行 `codex`；或其他智能体）可以读写你电脑上的文件。安装 Mind++ 后，智能体会学会一套在这个文件夹里整理笔记的方法：当你说“我和张三开了个会”，它会写好会议纪要、提取任务并更新你的待办清单。
+**AI 智能体**（Claude：[claude.ai/download](https://claude.ai/download) 或命令行 `claude`；Codex：ChatGPT 桌面应用或命令行 `codex`；或其他智能体）可以读写你电脑上的文件。安装 Alembra 后，智能体会学会一套在这个文件夹里整理笔记的方法：当你说“我和张三开了个会”，它会写好会议纪要、提取任务并更新你的待办清单。
 
-**你不需要是开发者。** 不需要懂 Git，也不需要懂 YAML。Mind++ 负责结构，你只需和智能体对话。
+**你不需要是开发者。** 不需要懂 Git，也不需要懂 YAML。Alembra 负责结构，你只需和智能体对话。
 
 > 💡 **什么是“终端”？** 就是输入命令的应用：macOS 上叫 **终端（Terminal）**，Windows 上叫 **PowerShell**。看到下面的代码块时，复制它，粘贴到终端里，然后按回车。如果你只用桌面应用（Claude 或 ChatGPT），几乎用不到它。
 
 ---
 
-## 为什么选择 Mind++？
+## 为什么选择 Alembra？
 
 - **没有厂商锁定**：你的数据是 `.md` 文件，任何编辑器都能打开
 - **没有模型锁定**：同一个库可用于 Claude、Codex 以及任何兼容 `AGENTS.md` 的智能体
@@ -61,7 +63,7 @@
 
 ## 实际效果
 
-你粘贴一段转录稿（或者只说一句 *“我和 ACME 开了个会，讨论第一季度发布：预算批了，Ana 周五前发修订计划”*）。Mind++ 会写三样东西：
+你粘贴一段转录稿（或者只说一句 *“我和 ACME 开了个会，讨论第一季度发布：预算批了，Ana 周五前发修订计划”*）。Alembra 会写三样东西：
 
 **1. 会议纪要** — `clients/acme/meetings/2026-12-17 Q1 launch kickoff.md`
 
@@ -99,28 +101,28 @@ participants: [Me, Ana Souza (ACME)]
 |------|------|------|
 | **AI 智能体（必需）** | 运行插件，任选其一 | [Claude](https://claude.ai/download) · [Claude Code](https://code.claude.com/docs) · [Codex](https://developers.openai.com/codex) |
 | **Obsidian** | 以可视化方式浏览你的笔记（强烈推荐） | [obsidian.md](https://obsidian.md) |
-| **同步（可选）** | 备份并随处访问：[Obsidian Git](https://github.com/Vinzent03/obsidian-git)、Google Drive、iCloud、OneDrive 或 Dropbox | [Sync Strategies](https://github.com/felipe-venturini/mind-plus-plus/wiki/Sync-Strategies) |
+| **同步（可选）** | 备份并随处访问：[Obsidian Git](https://github.com/Vinzent03/obsidian-git)、Google Drive、iCloud、OneDrive 或 Dropbox | [Sync Strategies](https://github.com/felipe-venturini/alembra/wiki/Sync-Strategies) |
 
 ### 2. 选择库的位置
 
 在电脑上选一个文件夹。所有笔记、会议和决策都会保存在这里。
 
-- **最简单**：创建一个文件夹，例如 `~/Documents/Mind++`
-- **自动云备份**：把它建在同步文件夹里（`~/Google Drive/Mind++`、`~/OneDrive/Mind++`、`~/Dropbox/Mind++` 或 iCloud Drive）
+- **最简单**：创建一个文件夹，例如 `~/Documents/Alembra`
+- **自动云备份**：把它建在同步文件夹里（`~/Google Drive/Alembra`、`~/OneDrive/Alembra`、`~/Dropbox/Alembra` 或 iCloud Drive）
 - **进阶用户**：用 [Obsidian Git](https://github.com/Vinzent03/obsidian-git) 把库版本化到私有 GitHub 仓库
 
-### 3. 安装 Mind++ 插件
+### 3. 安装 Alembra 插件
 
 <a id="claude-desktop-app"></a>
 #### Claude 桌面应用
 
 **方式 1：通过文件安装**
 
-1. 下载文件 [`mind-plus-plus.plugin`](https://github.com/felipe-venturini/mind-plus-plus/releases/latest)
+1. 下载文件 [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest)
 2. 打开 Claude → **设置** → **插件**
 3. 把 `.plugin` 文件拖进面板（或点击 **从文件安装**）
 
-**方式 2：通过插件市场（可接收更新）：** 在 Claude → **设置** → **插件** 中，用下面的网址添加插件市场 `https://github.com/felipe-venturini/mind-plus-plus`
+**方式 2：通过插件市场（可接收更新）：** 在 Claude → **设置** → **插件** 中，用下面的网址添加插件市场 `https://github.com/felipe-venturini/alembra`
 
 <a id="claude-code-cli"></a>
 #### Claude Code (CLI)
@@ -128,14 +130,14 @@ participants: [Me, Ana Souza (ACME)]
 在 Claude Code（v2.1.275+）中，一步完成：
 
 ```
-/plugin install mind-plus-plus --marketplace felipe-venturini/mind-plus-plus
+/plugin install alembra --marketplace felipe-venturini/alembra
 ```
 
 或在终端中：
 
 ```bash
-claude plugins marketplace add https://github.com/felipe-venturini/mind-plus-plus.git
-claude plugins install mind-plus-plus@felipe-venturini
+claude plugins marketplace add https://github.com/felipe-venturini/alembra.git
+claude plugins install alembra@felipe-venturini
 ```
 
 重启 Claude Code（输入 `/quit` 后重新打开）。
@@ -146,43 +148,43 @@ claude plugins install mind-plus-plus@felipe-venturini
 粘贴到终端：
 
 ```bash
-codex plugin marketplace add felipe-venturini/mind-plus-plus
-codex plugin add mind-plus-plus@felipe-venturini
+codex plugin marketplace add felipe-venturini/alembra
+codex plugin add alembra@felipe-venturini
 ```
 
 或者，添加插件市场后，在 Codex 中用 `/plugins` 安装。
 
-**Codex 桌面应用（ChatGPT / Codex）：** 桌面应用与命令行共用插件配置（`~/.codex`）。在终端里运行一次上面的两条命令，重启应用，Mind++ 就会出现在 **插件** 中。可以用自然语言或 `@mind-plus-plus` 提及来使用这些技能。
+**Codex 桌面应用（ChatGPT / Codex）：** 桌面应用与命令行共用插件配置（`~/.codex`）。在终端里运行一次上面的两条命令，重启应用，Alembra 就会出现在 **插件** 中。可以用自然语言或 `@alembra` 提及来使用这些技能。
 
 <a id="codex-agents"></a>
 ##### 在 Codex 中安装 68 个专家智能体（推荐）
 
-Codex 插件只安装技能，不安装智能体，所以 Mind++ 在 [`integrations/codex/agents/`](https://github.com/felipe-venturini/mind-plus-plus/tree/main/integrations/codex/agents) 中提供了 Codex 原生格式的智能体。任选一种方式：
+Codex 插件只安装技能，不安装智能体，所以 Alembra 在 [`integrations/codex/agents/`](https://github.com/felipe-venturini/alembra/tree/main/integrations/codex/agents) 中提供了 Codex 原生格式的智能体。任选一种方式：
 
 - **自动：** 在你的库中对 Codex 说 **“设置我的第二大脑”**，并接受安装智能体的提议。设置程序会把它们复制到库的 `.codex/agents/`。
 - **手动，仅当前库** (macOS / Linux):
   ```bash
-  cd ~/Documents/Mind++
+  cd ~/Documents/Alembra
   mkdir -p .codex/agents
-  cp ~/.codex/plugins/cache/felipe-venturini/mind-plus-plus/*/integrations/codex/agents/*.toml .codex/agents/
+  cp ~/.codex/plugins/cache/felipe-venturini/alembra/*/integrations/codex/agents/*.toml .codex/agents/
   ```
 - **手动，所有项目：** 把同样的文件复制到 `~/.codex/agents/`。
 - **Windows (PowerShell):**
   ```powershell
   New-Item -ItemType Directory -Force "$HOME\.codex\agents" | Out-Null
-  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\mind-plus-plus\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
+  Copy-Item "$HOME\.codex\plugins\cache\felipe-venturini\alembra\*\integrations\codex\agents\*.toml" "$HOME\.codex\agents\"
   ```
 
-没有插件缓存？运行 `git clone https://github.com/felipe-venturini/mind-plus-plus.git`，然后从 `mind-plus-plus/integrations/codex/agents/` 复制。重启 Codex 并问 *“你能使用哪些 Mind++ 智能体？”*，应该能看到 `vault-researcher` 之类的名字。即使没有这些文件，Mind++ 在 Codex 中也能用通用子智能体正常工作。
+没有插件缓存？运行 `git clone https://github.com/felipe-venturini/alembra.git`，然后从 `alembra/integrations/codex/agents/` 复制。重启 Codex 并问 *“你能使用哪些 Alembra 智能体？”*，应该能看到 `vault-researcher` 之类的名字。即使没有这些文件，Alembra 在 Codex 中也能用通用子智能体正常工作。
 
 <a id="other-agents"></a>
 #### Cursor、Copilot、Gemini CLI 及其他智能体
 
-任何兼容 [Agent Skills](https://agentskills.io) 的智能体都能直接使用 Mind++ 的技能：
+任何兼容 [Agent Skills](https://agentskills.io) 的智能体都能直接使用 Alembra 的技能：
 
 ```bash
-git clone https://github.com/felipe-venturini/mind-plus-plus.git
-cp -R mind-plus-plus/skills/* ~/.agents/skills/
+git clone https://github.com/felipe-venturini/alembra.git
+cp -R alembra/skills/* ~/.agents/skills/
 ```
 
 技能文件夹的位置请查看你所用智能体的文档。
@@ -190,7 +192,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 ### 4. 在库文件夹中打开智能体
 
 - **桌面应用（Claude、ChatGPT/Codex）：** 选择第 2 步的文件夹作为项目文件夹。
-- **命令行（`claude`、`codex`）：** 进入该文件夹（`cd ~/Documents/Mind++`），在那里运行 `claude` 或 `codex`。
+- **命令行（`claude`、`codex`）：** 进入该文件夹（`cd ~/Documents/Alembra`），在那里运行 `claude` 或 `codex`。
 
 ### 5. 运行设置
 
@@ -216,7 +218,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 
 | Skill | 作用 | 示例 |
 |------|------|------|
-| `setup-mind-plus-plus` | 从零搭建你的库（或升级已有的库） | “设置我的第二大脑” |
+| `setup-alembra` | 从零搭建你的库（或升级已有的库） | “设置我的第二大脑” |
 | `user-profile` | 保存你的职业和个人资料 | “更新我的资料” |
 | `new-meeting` | 把转录稿或笔记整理成带任务的纪要 | “我和 X 开了个会” |
 | `meeting-prep` | 准备会议：最近纪要、任务、议题 | “帮我准备和 X 的会议” |
@@ -262,7 +264,7 @@ cp -R mind-plus-plus/skills/* ~/.agents/skills/
 
 ## 你的库是怎样组织的
 
-Mind++ 会创建并维护这个结构，智能体知道每样东西该放在哪里。
+Alembra 会创建并维护这个结构，智能体知道每样东西该放在哪里。
 
 ```
 AGENTS.md               ← 库的指令，任何智能体都会读取
@@ -286,6 +288,21 @@ archive/                ← 已结束的内容：移到这里，永不删除
 ---
 
 <a id="upgrading"></a>
+<a id="alembra-2"></a>
+
+## 从 Mind++（1.x）升级到 Alembra 2.0
+
+Mind++ 在 v2.0.0 中更名为 **Alembra**。它是同一个插件：相同的技能、智能体和库格式。**你的笔记无需任何改动。** 名为 `Mind++` 的文件夹、`# Mind++ — vault instructions` 标题或名为 `mind-plus-plus-*` 的定时任务都会继续正常工作。
+
+- **Claude Code 和 Claude 应用（通过市场安装）：** 市场会告知 `mind-plus-plus` 已更名为 `alembra`，下次更新市场时安装和设置会自动迁移。想立即迁移：`claude plugin marketplace update felipe-venturini`，然后 `/reload-plugins` 或重启。
+- **Claude 应用（`.plugin` 文件安装）：** 安装 [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest)，再移除 Mind++，避免技能重复出现。
+- **Codex：** `mind-plus-plus@felipe-venturini` 会停留在 1.3.0，因为 Codex 不支持重命名：它继续可用，但不再更新。要获取 2.0 及以后的版本：`codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`。
+- **其他智能体（git clone）：** 仓库已迁至 `felipe-venturini/alembra`，GitHub 会重定向旧地址。`git remote set-url origin https://github.com/felipe-venturini/alembra.git`
+- 带命名空间的命令改为 `/alembra:daily-brief`（原为 `/mind-plus-plus:daily-brief`）。自然语言请求不变。设置技能现名为 `setup-alembra`；`setup-mind-plus-plus` 在 2.x 中保留为别名。
+- 看到 `Plugin "mind-plus-plus" not found in marketplace`？说明你的 Claude Code 版本早于重命名支持：请升级，或运行 `claude plugin uninstall mind-plus-plus@felipe-venturini` 和 `claude plugin install alembra@felipe-venturini`。
+
+---
+
 ## 从 1.2.x 升级（CLAUDE.md → AGENTS.md）
 
 **不会有任何东西损坏。** v1.3.0 之前创建的库把指令保存在 `CLAUDE.md` 中，所有技能都会继续读取它。若要让 Codex 和其他智能体也能使用你的库，请更新插件，再说一次 **“设置我的第二大脑”**。设置程序会*提议*（绝不强制）把你的 `CLAUDE.md` 复制为新的 `AGENTS.md`，把 `CLAUDE.md` 保留为 `@AGENTS.md` 桥接，并在 `archive/CLAUDE.pre-1.3.0.md` 保存一份备份。
@@ -294,7 +311,7 @@ archive/                ← 已结束的内容：移到这里，永不删除
 
 ## 隐私
 
-一切都留在你的电脑上。Mind++ 不会把你的数据发送到任何地方。只有你选择的模型提供商和你启用的连接器（例如 Gmail 或 Google 日历）会参与，而且它们都是可选的。你的个人资料保存在库中的隐藏文件夹 `.auto-memory/` 里。
+一切都留在你的电脑上。Alembra 不会把你的数据发送到任何地方。只有你选择的模型提供商和你启用的连接器（例如 Gmail 或 Google 日历）会参与，而且它们都是可选的。你的个人资料保存在库中的隐藏文件夹 `.auto-memory/` 里。
 
 ---
 
@@ -310,9 +327,9 @@ archive/                ← 已结束的内容：移到这里，永不删除
 
 **支持中文吗？** 支持。在设置时说明你的语言，智能体就会用它来写。为了可移植性，文件夹名称保持英文。
 
-**我已经在 Claude 上用 Mind++ 了，升级会破坏我的库吗？** 不会。参见 [从 1.2.x 升级](#upgrading)。
+**我已经在 Claude 上用 Alembra 了，升级会破坏我的库吗？** 不会。参见 [从 1.2.x 升级](#upgrading)。
 
-更多问题见 [Wiki](https://github.com/felipe-venturini/mind-plus-plus/wiki/FAQ)。
+更多问题见 [Wiki](https://github.com/felipe-venturini/alembra/wiki/FAQ)。
 
 ---
 
@@ -326,22 +343,22 @@ archive/                ← 已结束的内容：移到这里，永不删除
 
 - 演示视频和库在 Obsidian 中的截图
 - 为 BI 专家接入实时数据（`~~analytics` 连接器）
-- 更多专家领域和翻译：[提出建议](https://github.com/felipe-venturini/mind-plus-plus/issues/new/choose)
+- 更多专家领域和翻译：[提出建议](https://github.com/felipe-venturini/alembra/issues/new/choose)
 
-已发布的内容请看 [未关闭的 issue](https://github.com/felipe-venturini/mind-plus-plus/issues) 和 [CHANGELOG](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CHANGELOG.md)。
+已发布的内容请看 [未关闭的 issue](https://github.com/felipe-venturini/alembra/issues) 和 [CHANGELOG](https://github.com/felipe-venturini/alembra/blob/main/CHANGELOG.md)。
 
 ---
 
 ## 参与贡献
 
-Mind++ 是开源项目（MIT）。问题和建议 → [提交 issue](https://github.com/felipe-venturini/mind-plus-plus/issues)。代码 → [CONTRIBUTING.md](https://github.com/felipe-venturini/mind-plus-plus/blob/main/CONTRIBUTING.md)。如果 Mind++ 对你有帮助，在 GitHub 上点一个 ⭐ 能让更多人发现它。
+Alembra 是开源项目（MIT）。问题和建议 → [提交 issue](https://github.com/felipe-venturini/alembra/issues)。代码 → [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md)。如果 Alembra 对你有帮助，在 GitHub 上点一个 ⭐ 能让更多人发现它。
 
-<a href="https://github.com/felipe-venturini/mind-plus-plus/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/mind-plus-plus" alt="Contributors"></a>
+<a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 
-[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/mind-plus-plus&type=Date)](https://star-history.com/#felipe-venturini/mind-plus-plus&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/alembra&type=Date)](https://star-history.com/#felipe-venturini/alembra&Date)
 
 ---
 
 ## 许可证
 
-MIT：可自由使用、修改、分发和商用。参见 [LICENSE](https://github.com/felipe-venturini/mind-plus-plus/blob/main/LICENSE)。
+MIT：可自由使用、修改、分发和商用。参见 [LICENSE](https://github.com/felipe-venturini/alembra/blob/main/LICENSE)。
