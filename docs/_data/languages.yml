@@ -1,0 +1,78 @@
+# Site languages. `code` = folder and data file name; `guide` = full README page.
+- code: en
+  name: English
+  hreflang: en
+  dir: ltr
+  url: /
+  guide: README.html
+  suggest: "View this page in English"
+- code: pt-BR
+  name: Português (BR)
+  hreflang: pt-BR
+  dir: ltr
+  url: /pt-BR/
+  guide: README.pt-BR.html
+  suggest: "Ver esta página em português"
+- code: es
+  name: Español
+  hreflang: es
+  dir: ltr
+  url: /es/
+  guide: README.es.html
+  suggest: "Ver esta página en español"
+- code: fr
+  name: Français
+  hreflang: fr
+  dir: ltr
+  url: /fr/
+  guide: README.fr.html
+  suggest: "Voir cette page en français"
+- code: de
+  name: Deutsch
+  hreflang: de
+  dir: ltr
+  url: /de/
+  guide: README.de.html
+  suggest: "Diese Seite auf Deutsch ansehen"
+- code: zh
+  name: 中文
+  hreflang: zh
+  dir: ltr
+  url: /zh/
+  guide: README.zh.html
+  suggest: "查看中文版页面"
+- code: hi
+  name: हिन्दी
+  hreflang: hi
+  dir: ltr
+  url: /hi/
+  guide: README.hi.html
+  suggest: "यह पेज हिन्दी में देखें"
+- code: ar
+  name: العربية
+  hreflang: ar
+  dir: rtl
+  url: /ar/
+  guide: README.ar.html
+  suggest: "اعرض هذه الصفحة بالعربية"
+- code: bn
+  name: বাংলা
+  hreflang: bn
+  dir: ltr
+  url: /bn/
+  guide: README.bn.html
+  suggest: "এই পাতাটি বাংলায় দেখুন"
+- code: ru
+  name: Русский
+  hreflang: ru
+  dir: ltr
+  url: /ru/
+  guide: README.ru.html
+  suggest: "Открыть страницу на русском"
+- code: ur
+  name: اردو
+  hreflang: ur
+  dir: rtl
+  url: /ur/
+  guide: README.ur.html
+  suggest: "یہ صفحہ اردو میں دیکھیں"

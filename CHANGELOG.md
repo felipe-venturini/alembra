@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **New visual identity**: logo (a violet “A” with a copper drop, the distilled note)
+  replaces the generic icon in `.claude-plugin/icon.png`, so the Claude and Codex plugin
+  lists, the README and the website all show it. Source SVG and a 1280×640 social preview
+  image live in `docs/assets/img/`.
+- **Redesigned website** for non-technical readers: a new landing page in all 11
+  languages (`/alembra/<code>/`), with a language menu, a suggestion banner in the
+  visitor's language (never an automatic redirect), `hreflang` links, per-language
+  `SoftwareApplication` + `FAQPage` structured data and Open Graph images. The full
+  guides (README translations) use the same design. Strings live in
+  `docs/_data/i18n/<code>.yml`.
+
+### Changed
+
+- The website JSON-LD version now comes from `alembra_version` in `docs/_config.yml`
+  (was `docs/index.md`); the validator checks it, and that every language has a landing
+  page and a translation file.
+
 ## [2.0.0] - 2026-12-18
 
 **Mind++ is now Alembra.** Same plugin, same skills and agents, same vault format —

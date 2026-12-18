@@ -1,0 +1,276 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign cur = site.data.languages | where: "code", page.lang | first -%}
+{%- assign home = cur.url | relative_url -%}
+{%- assign repo = "https://github.com/felipe-venturini/alembra" -%}
+{%- assign dl = "https://github.com/felipe-venturini/alembra/releases/latest/download/alembra.plugin" -%}
+<!DOCTYPE html>
+<html lang="{{ cur.hreflang }}" dir="{{ cur.dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.meta_title }}</title>
+<meta name="description" content="{{ t.meta_description }}">
+<link rel="canonical" href="{{ cur.url | absolute_url }}">
+{%- for l in site.data.languages %}
+<link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ l.url | absolute_url }}">
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alembra">
+<meta property="og:title" content="{{ t.meta_title }}">
+<meta property="og:description" content="{{ t.meta_description }}">
+<meta property="og:url" content="{{ cur.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/social-preview.png' | absolute_url }}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:locale" content="{{ cur.hreflang | replace: '-', '_' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ t.meta_title }}">
+<meta name="twitter:description" content="{{ t.meta_description }}">
+<meta name="twitter:image" content="{{ '/assets/img/social-preview.png' | absolute_url }}">
+<meta name="theme-color" content="#FFF6EC">
+<link rel="icon" href="{{ '/assets/img/logo.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Alembra",
+      "alternateName": ["Mind++", "mind-plus-plus"],
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "macOS, Windows, Linux",
+      "description": {{ t.meta_description | jsonify }},
+      "inLanguage": "{{ cur.hreflang }}",
+      "url": "{{ cur.url | absolute_url }}",
+      "image": "{{ '/assets/img/social-preview.png' | absolute_url }}",
+      "downloadUrl": "{{ repo }}/releases/latest",
+      "softwareVersion": "{{ site.alembra_version }}",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Felipe Venturini", "url": "https://github.com/felipe-venturini" },
+      "codeRepository": "{{ repo }}",
+      "keywords": "second brain, Obsidian, AI agent, Claude Code plugin, Codex plugin, AGENTS.md, Agent Skills, PKM, meeting notes, productivity"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "{{ cur.hreflang }}",
+      "mainEntity": [
+        {%- for f in t.faq %}
+        { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+
+<div class="suggest" id="suggest" hidden>
+  <a id="suggest-link" href="#"></a>
+  <button type="button" id="suggest-close" aria-label="×">×</button>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{ home }}"><img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="36" height="36"><span>Alembra</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">{{ t.nav_how }}</a>
+      <a href="#features">{{ t.nav_features }}</a>
+      <a href="#faq">{{ t.nav_faq }}</a>
+      <a href="{{ cur.guide | relative_url }}">{{ t.nav_guide }}</a>
+    </nav>
+    <div class="top-actions">
+      <details class="lang">
+        <summary aria-label="{{ t.lang_label }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span>{{ cur.name }}</span></summary>
+        <ul>
+          {%- for l in site.data.languages %}
+          <li><a href="{{ l.url | relative_url }}" hreflang="{{ l.hreflang }}" lang="{{ l.hreflang }}" data-lang="{{ l.code }}"{% if l.code == page.lang %} aria-current="true"{% endif %}>{{ l.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </details>
+      <a class="btn btn-sm" href="#start">{{ t.nav_start }}</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="pill">✦ {{ t.hero_badge }}</span>
+      <h1>{{ t.hero_title }}</h1>
+      <p class="lead">{{ t.hero_sub }}</p>
+      <div class="ctas">
+        <a class="btn" href="#start">{{ t.hero_cta }} <span aria-hidden="true" class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#how">{{ t.hero_cta2 }}</a>
+      </div>
+      <p class="trust-line">{{ t.hero_trust }}</p>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="bubble"><span class="who">{{ t.demo_you }}</span><span class="typed">{{ t.demo_said }}</span></div>
+      <div class="still">
+        <svg viewBox="0 0 120 120" width="88" height="88"><defs><linearGradient id="dv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B5CFF"/><stop offset="1" stop-color="#4B2FD6"/></linearGradient><linearGradient id="dc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB86B"/><stop offset="1" stop-color="#E0652E"/></linearGradient></defs><path d="M28 100 L60 22 L92 100" fill="none" stroke="url(#dv)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path class="drop" d="M60 58 C60 58 49 72 49 80 A11 11 0 0 0 71 80 C71 72 60 58 60 58Z" fill="url(#dc)"/></svg>
+      </div>
+      <div class="cards">
+        <div class="card c1"><span class="ci">📝</span><div><b>{{ t.demo_note_t }}</b><small>{{ t.demo_note_d }}</small></div></div>
+        <div class="card c2"><span class="ci">✅</span><div><b>{{ t.demo_task_t }}</b><small>{{ t.demo_task_d }}</small></div></div>
+        <div class="card c3"><span class="ci">📌</span><div><b>{{ t.demo_dec_t }}</b><small>{{ t.demo_dec_d }}</small></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap works">
+    <span>{{ t.works_with }}</span>
+    <ul><li>Claude</li><li>Claude Code</li><li>ChatGPT · Codex</li><li>Cursor</li><li>GitHub Copilot</li><li>Gemini CLI</li><li class="obs">Obsidian</li></ul>
+  </div>
+</section>
+
+<section id="how" class="sec">
+  <div class="wrap">
+    <h2>{{ t.how_title }}</h2>
+    <p class="sub">{{ t.how_sub }}</p>
+    <ol class="steps">
+      {%- for s in t.how %}
+      <li class="reveal"><span class="num">{{ forloop.index }}</span><h3>{{ s.t }}</h3><p>{{ s.d }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="features" class="sec sec-tint">
+  <div class="wrap">
+    <h2>{{ t.feat_title }}</h2>
+    <p class="sub">{{ t.feat_sub }}</p>
+    <div class="grid">
+      {%- for f in t.features %}
+      <article class="feat reveal"><span class="fi" aria-hidden="true">{{ f.i }}</span><h3>{{ f.t }}</h3><p>{{ f.d }}</p></article>
+      {%- endfor %}
+    </div>
+    <p class="spec reveal"><span aria-hidden="true">🧠</span> {{ t.specialists }}</p>
+  </div>
+</section>
+
+<section class="sec say">
+  <div class="wrap">
+    <h2>{{ t.say_title }}</h2>
+    <p class="sub">{{ t.say_sub }}</p>
+    <ul class="phrases">
+      {%- for p in t.phrases %}
+      <li class="reveal">“{{ p }}”</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <h2>{{ t.trust_title }}</h2>
+    <div class="grid three">
+      {%- for f in t.trust %}
+      <article class="tcard reveal"><span class="fi" aria-hidden="true">{{ f.i }}</span><h3>{{ f.t }}</h3><p>{{ f.d }}</p></article>
+      {%- endfor %}
+    </div>
+    <div class="name reveal">
+      <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="72" height="72">
+      <div><h3>{{ t.name_title }}</h3><p>{{ t.name_text }}</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="sec">
+  <div class="wrap">
+    <h2>{{ t.start_title }}</h2>
+    <p class="sub">{{ t.start_sub }}</p>
+    <div class="start">
+      <div class="need">
+        <h3>{{ t.need_title }}</h3>
+        <ul>{% for n in t.need %}<li>{{ n }}</li>{% endfor %}</ul>
+      </div>
+      <div class="install">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="p-claude" id="t-claude">{{ t.tab_claude }}</button>
+          <button role="tab" aria-selected="false" aria-controls="p-code" id="t-code" tabindex="-1">{{ t.tab_code }}</button>
+          <button role="tab" aria-selected="false" aria-controls="p-codex" id="t-codex" tabindex="-1">{{ t.tab_codex }}</button>
+          <button role="tab" aria-selected="false" aria-controls="p-other" id="t-other" tabindex="-1">{{ t.tab_other }}</button>
+        </div>
+        <div class="panel" role="tabpanel" id="p-claude" aria-labelledby="t-claude">
+          <ol class="mini">{% for s in t.claude_steps %}<li>{{ s }}</li>{% endfor %}</ol>
+          <a class="btn" href="{{ dl }}">⬇ {{ t.download_btn }}</a>
+        </div>
+        <div class="panel" role="tabpanel" id="p-code" aria-labelledby="t-code" hidden>
+          <p>{{ t.code_text }}</p>
+          <div class="code" dir="ltr"><pre><code>/plugin install alembra --marketplace felipe-venturini/alembra</code></pre><button type="button" class="copy" data-copied="{{ t.copied }}">{{ t.copy }}</button></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-codex" aria-labelledby="t-codex" hidden>
+          <p>{{ t.codex_text }}</p>
+          <div class="code" dir="ltr"><pre><code>codex plugin marketplace add felipe-venturini/alembra
+codex plugin add alembra@felipe-venturini</code></pre><button type="button" class="copy" data-copied="{{ t.copied }}">{{ t.copy }}</button></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-other" aria-labelledby="t-other" hidden>
+          <p>{{ t.other_text }}</p>
+          <a class="btn btn-ghost" href="{{ cur.guide | relative_url }}">{{ t.nav_guide }} →</a>
+        </div>
+        <div class="then">
+          <span>{{ t.then_title }}</span>
+          <strong>{{ t.then_phrase }}</strong>
+          <p>{{ t.then_text }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sec sec-tint">
+  <div class="wrap narrow">
+    <h2>{{ t.faq_title }}</h2>
+    {%- for f in t.faq %}
+    <details class="qa"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="84" height="84">
+    <h2>{{ t.final_title }}</h2>
+    <p>{{ t.final_sub }}</p>
+    <a class="btn" href="#start">{{ t.hero_cta }} <span aria-hidden="true" class="arr">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="{{ home }}"><img src="{{ '/assets/img/logo.svg' | relative_url }}" alt="" width="28" height="28"><span>Alembra</span></a>
+      <p>{{ t.footer_tagline }} <span class="muted">{{ t.footer_formerly }}.</span></p>
+    </div>
+    <ul>
+      <li><a href="{{ cur.guide | relative_url }}">{{ t.footer_guide }}</a></li>
+      <li><a href="{{ repo }}">GitHub</a></li>
+      <li><a href="{{ repo }}/blob/main/CHANGELOG.md">{{ t.footer_changelog }}</a></li>
+      <li><a href="{{ repo }}/blob/main/LICENSE">{{ t.footer_license }}</a></li>
+      <li><a href="{{ '/llms.txt' | relative_url }}">llms.txt</a></li>
+    </ul>
+    <ul class="langs">
+      {%- for l in site.data.languages %}
+      <li><a href="{{ l.url | relative_url }}" hreflang="{{ l.hreflang }}" lang="{{ l.hreflang }}" data-lang="{{ l.code }}">{{ l.name }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</footer>
+
+<script>window.ALEMBRA={lang:"{{ page.lang }}",langs:{{ site.data.languages | jsonify }},base:"{{ site.baseurl }}"};</script>
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>

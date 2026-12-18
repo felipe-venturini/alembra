@@ -11,4 +11,5 @@ labels: translation
 
 **Notes**
 <!-- For a new language: add docs/README.<code>.md following docs/README.md, and
-     add it to the `include:` list in docs/_config.yml. See CONTRIBUTING.md. -->
+     add it to the `include:` list in docs/_config.yml, plus the website landing page
+     (docs/_data/i18n/<code>.yml, docs/<code>/index.html, docs/_data/languages.yml). See CONTRIBUTING.md. -->

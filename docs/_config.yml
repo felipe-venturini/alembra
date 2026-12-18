@@ -7,8 +7,10 @@ description: >-
   decisions — all as plain Markdown you own.
 author: Felipe Venturini
 lang: en
+alembra_version: "2.0.0"
+image: /assets/img/social-preview.png
+logo: /assets/img/logo.svg
 locale: en_US
-theme: jekyll-theme-cayman
 plugins:
   - jekyll-relative-links
   - jekyll-redirect-from
