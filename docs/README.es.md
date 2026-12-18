@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/plugins/alembra/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
 # Alembra — segundo cerebro con IA para Obsidian (Claude Code, Codex y cualquier agente AGENTS.md)
@@ -55,7 +55,7 @@
 | **Claude desktop** | Plugin (13 skills + 68 subagentes) | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | Plugin vía marketplace (skills + subagentes) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | Plugin vía marketplace (skills) + 68 agentes nativos de Codex | [`codex plugin add`](#codex) |
-| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`skills/`](#other-agents) |
+| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 El vault se configura con un archivo **`AGENTS.md`**, el estándar abierto que leen la mayoría de los agentes, más un `CLAUDE.md` de una línea que lo importa para que Claude cargue las mismas instrucciones.
 
@@ -184,7 +184,7 @@ Cualquier agente compatible con [Agent Skills](https://agentskills.io) usa las s
 
 ```bash
 git clone https://github.com/felipe-venturini/alembra.git
-cp -R alembra/skills/* ~/.agents/skills/
+cp -R alembra/plugins/alembra/skills/* ~/.agents/skills/
 ```
 
 Consulta en la documentación de tu agente cuál es su carpeta de skills.

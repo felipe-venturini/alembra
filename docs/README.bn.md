@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/plugins/alembra/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
 # Alembra — Obsidian-এর জন্য AI সেকেন্ড ব্রেইন (Claude Code, Codex এবং যেকোনো AGENTS.md এজেন্ট)
@@ -55,7 +55,7 @@
 | **Claude desktop** | প্লাগইন (13টি স্কিল + 68টি সাব-এজেন্ট) | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | মার্কেটপ্লেস থেকে প্লাগইন (স্কিল + সাব-এজেন্ট) | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | মার্কেটপ্লেস থেকে প্লাগইন (স্কিল) + 68টি নেটিভ Codex এজেন্ট | [`codex plugin add`](#codex) |
-| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`skills/`](#other-agents) |
+| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 vault সেট করা হয় একটি **`AGENTS.md`** ফাইল দিয়ে, যা বেশিরভাগ এজেন্টের পড়া উন্মুক্ত মান; সঙ্গে থাকে এক লাইনের একটি `CLAUDE.md`, যা সেটি ইমপোর্ট করে যাতে Claude-ও একই নির্দেশনা লোড করে।
 
@@ -184,7 +184,7 @@ Codex প্লাগইন স্কিল ইনস্টল করে, কি
 
 ```bash
 git clone https://github.com/felipe-venturini/alembra.git
-cp -R alembra/skills/* ~/.agents/skills/
+cp -R alembra/plugins/alembra/skills/* ~/.agents/skills/
 ```
 
 স্কিল ফোল্ডার কোথায়, তা আপনার এজেন্টের ডকুমেন্টেশনে দেখুন।

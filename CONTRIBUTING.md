@@ -23,7 +23,7 @@ Include:
 2. Create a branch: `git checkout -b feature/your-feature-name`
 3. Make your changes (see guidelines below)
 4. Run `python3 .github/scripts/validate.py` (needs `pip install pyyaml`) and, if you have
-   Claude Code, `claude plugin validate --strict .` — CI runs both
+   Claude Code, `claude plugin validate --strict .` and `claude plugin validate --strict plugins/alembra` — CI runs all of them
 5. Open a pull request with a clear description
 
 ### Add a translation
@@ -32,8 +32,8 @@ Add a `docs/README.{language-code}.md` file (e.g., `docs/README.fr.md` for Frenc
 
 ### Contribute a new skill
 
-New skills should follow the format in existing `skills/*/SKILL.md` files.
-Each skill is a **flat** folder directly under `skills/` (one folder per skill):
+New skills should follow the format in existing `plugins/alembra/skills/*/SKILL.md` files.
+Each skill is a **flat** folder directly under `plugins/alembra/skills/` (one folder per skill):
 
 ```
 skills/
@@ -50,12 +50,12 @@ description: "Third-person description with specific trigger phrases the user wo
 ---
 ```
 
-**Then register it** in `.claude-plugin/plugin.json` under `"skills"` — list the
+**Then register it** in `plugins/alembra/.claude-plugin/plugin.json` under `"skills"` — list the
 skill's folder path explicitly (e.g. `"./skills/your-skill-name/"`).
 Listing the folder directly makes the `name:` frontmatter the authoritative
 invocation name. An unlisted skill is silently not loaded by Claude. Codex
-(`.codex-plugin/plugin.json` → `"skills": "./skills/"`) and Agent Plugins hosts
-(`plugin.json`) discover `skills/` automatically. The validator fails if a skill
+(`.codex-plugin/plugin.json` → `"skills": "./plugins/alembra/skills/"`) and Agent Plugins hosts
+(`plugins/alembra/plugin.json`) discover `plugins/alembra/skills/` automatically. The validator fails if a skill
 is not registered.
 
 **Guidelines for skill content:**
@@ -85,46 +85,38 @@ is not registered.
 
 ```
 alembra/
-├── AGENTS.md                    # Rules for AI agents & contributors (no root CLAUDE.md: see AGENTS.md)
-├── plugin.json                  # Portable Agent Plugins 1.0 manifest (+ OpenAI extension)
+├── AGENTS.md                    # Rules for AI agents & contributors
 ├── llms.txt                     # LLM-friendly project summary (mirrored in docs/)
 ├── .claude-plugin/
-│   ├── plugin.json              # Claude manifest
-│   └── marketplace.json         # Claude (and legacy Codex) marketplace
+│   └── marketplace.json         # Claude marketplace (source: ./plugins/alembra)
 ├── .codex-plugin/
-│   └── plugin.json              # Codex compatibility manifest
+│   └── plugin.json              # Codex manifest (plugin = repo root, skills in ./plugins/alembra/skills/)
 ├── .agents/plugins/
 │   └── marketplace.json         # Codex marketplace
-├── skills/                      # FLAT — one folder per skill directly under skills/
-│   ├── setup-alembra/
-│   ├── user-profile/
-│   ├── new-meeting/
-│   ├── meeting-prep/
-│   ├── capture-idea/
-│   ├── new-decision/
-│   ├── knowledge-search/
-│   ├── stakeholder-update/
-│   ├── daily-brief/
-│   ├── weekly-review/
-│   ├── process-inbox/
-│   ├── process-meeting-emails/
-│   │   ├── SKILL.md
-│   │   └── references/          # (optional)
-│   └── specialist/              # Orchestrator: routes requests to specialist agents
+├── plugins/alembra/                # THE PLUGIN — also the folder submitted to the Claude directory.
+│   │                            # Only .md/.txt/.json/.yaml/images here, ≤ 500 KiB of text.
+│   ├── plugin.json              # Portable Agent Plugins 1.0 manifest (+ OpenAI extension)
+│   ├── .claude-plugin/
+│   │   ├── plugin.json          # Claude manifest
+│   │   └── icon.png
+│   ├── skills/                  # FLAT — one folder per skill directly under skills/
+│   │   ├── setup-alembra/
+│   │   ├── new-meeting/
+│   │   ├── …
+│   │   └── specialist/          # Orchestrator: routes requests to specialist agents
+│   └── agents/                  # FLAT — auto-discovered; files named {domain}__{discipline}__{role}.md
+│       ├── core__vault_researcher.md    # name: vault-researcher — deep multi-file research
+│       ├── core__vault_auditor.md       # name: vault-auditor — vault health check
+│       ├── core__specialist_judge.md    # name: specialist-judge — universal arbiter
+│       ├── marketing__bi__data_analyst.md
+│       ├── …                            # 65 business specialists across the 7 domains
+│       └── admin__facilities__receptionist.md
 ├── integrations/codex/agents/   # GENERATED Codex custom agents (TOML) — do not edit
-├── agents/                      # FLAT — auto-discovered; files named {domain}__{discipline}__{role}.md
-│   ├── core__vault_researcher.md    # name: vault-researcher — deep multi-file research
-│   ├── core__vault_auditor.md       # name: vault-auditor — vault health check
-│   ├── core__specialist_judge.md    # name: specialist-judge — universal arbiter
-│   ├── marketing__bi__data_analyst.md
-│   ├── marketing__media__paid_traffic_analyst.md
-│   ├── …                            # 65 business specialists across the 7 domains
-│   └── admin__facilities__receptionist.md
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   ├── scripts/validate.py      # Manifest / skill / agent validator (run by CI)
-│   ├── scripts/build_codex_agents.py  # agents/*.md → integrations/codex/agents/*.toml
+│   ├── scripts/build_codex_agents.py  # plugins/alembra/agents/*.md → integrations/codex/agents/*.toml
 │   └── workflows/validate.yml
 ├── CONNECTORS.md
 ├── CONTRIBUTING.md
@@ -146,7 +138,7 @@ alembra/
 
 ## Domain organization
 
-Both `skills/` and `agents/` are **flat** on disk so the plugin reads as a
+Both `plugins/alembra/skills/` and `plugins/alembra/agents/` are **flat** on disk so the plugin reads as a
 single, coherent unit:
 
 - **`skills/`** is the shared interaction layer — one folder per skill directly
@@ -156,9 +148,8 @@ single, coherent unit:
 - **`agents/`** holds every specialist as a **flat** `.md` file (Claude Code
   auto-discovers `agents/*.md`; other hosts reach them through the `specialist`
   skill's portable dispatch; discovery is not recursive, so agents must not be
-  nested). The domain axis lives in the **filename** and the **frontmatter**, not
-  in folders: files are named `{domain}__{discipline}__{role}.md` and carry
-  `domain:`/`discipline:` fields. `core__*` files are cross-cutting agents
+  nested). The domain axis lives in the **filename**, not in folders or frontmatter:
+  files are named `{domain}__{discipline}__{role}.md`. `core__*` files are cross-cutting agents
   (`vault-researcher`, `vault-auditor`, `specialist-judge`) that belong to no
   business domain; the other files cover the seven business domains
   (`marketing`, `tech`, `finance`, `hr`, `dp`, `legal`, `admin`).
@@ -177,7 +168,7 @@ database style, e.g. `marketing__bi__data_analyst.md`,
 fully-qualified `<domain>-<discipline>-<role>` (e.g. `marketing-bi-data-analyst`)
 — that `name:`, not the filename, is what Claude Code and the `specialist` skill
 dispatch on, so keep it stable: renaming it silently breaks every reference.
-Routing keys off the `domain:` frontmatter field: you invoke `/specialist <domain>
+Routing keys off the `<domain>__` file-name prefix: you invoke `/specialist <domain>
 …` and the judge triages disciplines and roles.
 
 > **Why flat?** The Claude plugin uploader treats `agents` manifest entries as
@@ -189,17 +180,18 @@ Routing keys off the `domain:` frontmatter field: you invoke `/specialist <domai
 (plus `core` for cross-cutting agents). All seven business domains are populated.
 
 **Adding a new agent — one step:** drop the `.md` file at
-`agents/<domain>__<discipline>__<role>.md` with a fully-qualified `name:` and
-`domain:`/`discipline:` frontmatter fields, then regenerate the Codex copy with
+`plugins/alembra/agents/<domain>__<discipline>__<role>.md` with a fully-qualified
+`name:`, a one-line `description:`, `tools:` and `model:` (no other frontmatter
+keys: the Claude directory refuses them), then regenerate the Codex copy with
 `python3 .github/scripts/build_codex_agents.py`. Claude Code auto-discovers it (no
-`plugin.json` edit needed) and the `specialist` skill routes to it by `domain`.
+`plugin.json` edit needed) and the `specialist` skill routes to it by the `<domain>__` file-name prefix.
 
 ---
 
 ## Releasing (maintainers)
 
-1. Bump `version` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and
-   `plugin.json` (the validator fails if they differ) and in `docs/_config.yml` (`alembra_version`, used by the website JSON-LD).
+1. Bump `version` in `plugins/alembra/.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and
+   `plugins/alembra/plugin.json` (the validator fails if they differ) and in `docs/_config.yml` (`alembra_version`, used by the website JSON-LD).
 2. Move `[Unreleased]` notes in `CHANGELOG.md` under the new version.
 3. Merge the PR into `main`. That's it: the **Release** workflow sees a version with no
    release yet, validates, builds `alembra.plugin` (`.claude-plugin`, `agents`,

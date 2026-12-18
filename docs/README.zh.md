@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/.claude-plugin/icon.png" alt="Alembra logo" width="120">
+  <img src="https://raw.githubusercontent.com/felipe-venturini/alembra/main/plugins/alembra/.claude-plugin/icon.png" alt="Alembra logo" width="120">
 </p>
 
 # Alembra — Obsidian 的 AI 第二大脑（Claude Code、Codex 及任何支持 AGENTS.md 的智能体）
@@ -55,7 +55,7 @@
 | **Claude desktop** | 插件（13 个技能 + 68 个子智能体） | [`.plugin`](#claude-desktop-app) |
 | **Claude Code** (CLI, IDE, web) | 通过插件市场安装（技能 + 子智能体） | [`claude plugins install`](#claude-code-cli) |
 | **OpenAI Codex** (CLI, IDE, ChatGPT desktop) | 通过插件市场安装（技能）+ 68 个 Codex 原生智能体 | [`codex plugin add`](#codex) |
-| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`skills/`](#other-agents) |
+| **Cursor, GitHub Copilot, Gemini CLI…** | Agent Skills + `AGENTS.md` | [`plugins/alembra/skills/`](#other-agents) |
 
 库通过一个 **`AGENTS.md`** 文件进行配置，这是大多数智能体都会读取的开放标准；另有一个只有一行的 `CLAUDE.md` 导入它，让 Claude 加载同样的指令。
 
@@ -184,7 +184,7 @@ Codex 插件只安装技能，不安装智能体，所以 Alembra 在 [`integrat
 
 ```bash
 git clone https://github.com/felipe-venturini/alembra.git
-cp -R alembra/skills/* ~/.agents/skills/
+cp -R alembra/plugins/alembra/skills/* ~/.agents/skills/
 ```
 
 技能文件夹的位置请查看你所用智能体的文档。
