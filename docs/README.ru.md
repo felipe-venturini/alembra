@@ -296,7 +296,7 @@ archive/                ← завершённое: переносится сю�
 
 - **Claude Code и приложение Claude (из маркетплейса):** маркетплейс сообщает, что `mind-plus-plus` теперь `alembra`, и при следующем обновлении установка и настройки переезжают сами. Чтобы не ждать: `claude plugin marketplace update felipe-venturini`, затем `/reload-plugins` или перезапуск.
 - **Приложение Claude (файл `.plugin`):** установите [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest) и удалите Mind++, чтобы навыки не дублировались.
-- **Codex:** `mind-plus-plus@felipe-venturini` продолжает работать и получать обновления в 2.x. Переключиться, когда удобно: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`.
+- **Codex:** `mind-plus-plus@felipe-venturini` остаётся на 1.3.0, потому что Codex не отслеживает переименования: он работает, но больше не обновляется. Чтобы получить 2.0 и новее: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`.
 - **Другие агенты (git clone):** репозиторий переехал в `felipe-venturini/alembra`, GitHub перенаправляет старый адрес. `git remote set-url origin https://github.com/felipe-venturini/alembra.git`
 - Команды с пространством имён меняются: `/alembra:daily-brief` вместо `/mind-plus-plus:daily-brief`. Запросы на естественном языке работают как раньше. Навык настройки теперь `setup-alembra`; `setup-mind-plus-plus` остаётся псевдонимом в 2.x.
 - Видите `Plugin "mind-plus-plus" not found in marketplace`? Ваш Claude Code старше поддержки переименований: обновите его или выполните `claude plugin uninstall mind-plus-plus@felipe-venturini` и `claude plugin install alembra@felipe-venturini`.

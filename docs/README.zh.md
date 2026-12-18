@@ -296,7 +296,7 @@ Mind++ 在 v2.0.0 中更名为 **Alembra**。它是同一个插件：相同的�
 
 - **Claude Code 和 Claude 应用（通过市场安装）：** 市场会告知 `mind-plus-plus` 已更名为 `alembra`，下次更新市场时安装和设置会自动迁移。想立即迁移：`claude plugin marketplace update felipe-venturini`，然后 `/reload-plugins` 或重启。
 - **Claude 应用（`.plugin` 文件安装）：** 安装 [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest)，再移除 Mind++，避免技能重复出现。
-- **Codex：** `mind-plus-plus@felipe-venturini` 在 2.x 期间继续可用并持续更新。方便时切换：`codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`。
+- **Codex：** `mind-plus-plus@felipe-venturini` 会停留在 1.3.0，因为 Codex 不支持重命名：它继续可用，但不再更新。要获取 2.0 及以后的版本：`codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`。
 - **其他智能体（git clone）：** 仓库已迁至 `felipe-venturini/alembra`，GitHub 会重定向旧地址。`git remote set-url origin https://github.com/felipe-venturini/alembra.git`
 - 带命名空间的命令改为 `/alembra:daily-brief`（原为 `/mind-plus-plus:daily-brief`）。自然语言请求不变。设置技能现名为 `setup-alembra`；`setup-mind-plus-plus` 在 2.x 中保留为别名。
 - 看到 `Plugin "mind-plus-plus" not found in marketplace`？说明你的 Claude Code 版本早于重命名支持：请升级，或运行 `claude plugin uninstall mind-plus-plus@felipe-venturini` 和 `claude plugin install alembra@felipe-venturini`。

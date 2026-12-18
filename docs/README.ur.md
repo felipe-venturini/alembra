@@ -296,7 +296,7 @@ v2.0.0 میں Mind++ کا نام بدل کر **Alembra** رکھ دیا گیا۔ 
 
 - **Claude Code اور Claude ایپ (مارکیٹ پلیس سے):** مارکیٹ پلیس بتاتا ہے کہ `mind-plus-plus` اب `alembra` ہے، اور اگلی اپ ڈیٹ پر انسٹالیشن اور سیٹنگز خود منتقل ہو جاتی ہیں۔ فوراً کرنے کے لیے: `claude plugin marketplace update felipe-venturini`، پھر `/reload-plugins` یا ری اسٹارٹ۔
 - **Claude ایپ (`.plugin` فائل سے):** [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest) انسٹال کریں، پھر Mind++ ہٹا دیں تاکہ اسکلز دو بار نظر نہ آئیں۔
-- **Codex:** `mind-plus-plus@felipe-venturini` پورے 2.x میں کام کرتا رہے گا اور اپ ڈیٹس ملتی رہیں گی۔ جب سہولت ہو، بدلیں: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`۔
+- **Codex:** `mind-plus-plus@felipe-venturini` 1.3.0 پر ہی رہے گا، کیونکہ Codex نام کی تبدیلی کو فالو نہیں کرتا: یہ کام کرتا رہے گا مگر مزید اپ ڈیٹس نہیں ملیں گی۔ 2.0 اور اس کے بعد کے لیے: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`۔
 - **دیگر ایجنٹس (git clone):** ریپوزیٹری اب `felipe-venturini/alembra` ہے اور GitHub پرانا پتہ ری ڈائریکٹ کرتا ہے۔ `git remote set-url origin https://github.com/felipe-venturini/alembra.git`
 - نیم اسپیس والے کمانڈز بدلتے ہیں: `/mind-plus-plus:daily-brief` کی جگہ `/alembra:daily-brief`۔ عام زبان کی درخواستیں پہلے کی طرح کام کرتی ہیں۔ سیٹ اپ اسکل اب `setup-alembra` ہے؛ `setup-mind-plus-plus` پورے 2.x میں متبادل نام کے طور پر رہے گا۔
 - `Plugin "mind-plus-plus" not found in marketplace` نظر آ رہا ہے؟ آپ کا Claude Code نام بدلنے کی سپورٹ سے پرانا ہے: اسے اپ ڈیٹ کریں، یا `claude plugin uninstall mind-plus-plus@felipe-venturini` اور `claude plugin install alembra@felipe-venturini` چلائیں۔

@@ -286,7 +286,7 @@ O Mind++ passou a se chamar **Alembra** na v2.0.0. É o mesmo plugin, com as mes
 
 - **Claude Code e app do Claude (pelo marketplace):** o marketplace avisa que `mind-plus-plus` agora é `alembra`, e a instalação e as configurações migram sozinhas na próxima atualização. Para adiantar: `claude plugin marketplace update felipe-venturini`, depois `/reload-plugins` ou reinicie.
 - **App do Claude (arquivo `.plugin`):** instale o [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest) e remova o Mind++ para as skills não aparecerem duas vezes.
-- **Codex:** `mind-plus-plus@felipe-venturini` continua funcionando e recebendo atualizações na 2.x. Para trocar quando quiser: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`.
+- **Codex:** `mind-plus-plus@felipe-venturini` fica na 1.3.0, porque o Codex não acompanha renomeações: continua funcionando, mas sem novas atualizações. Para receber a 2.0 em diante: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`.
 - **Outros agentes (git clone):** o repositório mudou para `felipe-venturini/alembra` e o GitHub redireciona o endereço antigo. `git remote set-url origin https://github.com/felipe-venturini/alembra.git`
 - Comandos com namespace mudam: `/alembra:daily-brief` em vez de `/mind-plus-plus:daily-brief`. Pedidos em linguagem natural continuam iguais. A skill de setup agora é `setup-alembra`; `setup-mind-plus-plus` segue como alias na 2.x.
 - Apareceu `Plugin "mind-plus-plus" not found in marketplace`? Seu Claude Code é anterior ao suporte a renomeação: atualize-o, ou rode `claude plugin uninstall mind-plus-plus@felipe-venturini` e `claude plugin install alembra@felipe-venturini`.

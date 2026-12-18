@@ -324,7 +324,7 @@ Mind++ was renamed **Alembra** in v2.0.0. It is the same plugin: same skills, sa
 | **Claude Code** (CLI) | The marketplace tells Claude Code that `mind-plus-plus` is now `alembra`. On the next marketplace update it switches your install and settings to `alembra@felipe-venturini` by itself. | Run `claude plugin marketplace update felipe-venturini` (or wait for auto-update), then `/reload-plugins` or restart. |
 | **Claude desktop app**, from the marketplace | Same as Claude Code. | Update the marketplace under **Settings → Plugins**. If Alembra doesn't appear, remove Mind++ and install **alembra** from the same marketplace. |
 | **Claude desktop app**, from a `.plugin` file | Files don't update by themselves. | Install [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest), then remove Mind++ so skills don't show up twice. |
-| **Codex** | `mind-plus-plus@felipe-venturini` keeps working and keeps getting updates during 2.x. | When convenient: `codex plugin remove mind-plus-plus@felipe-venturini` and `codex plugin add alembra@felipe-venturini`. |
+| **Codex** | Codex can't follow renames, so `mind-plus-plus@felipe-venturini` stays on 1.3.0: it keeps working but gets no more updates. | To get 2.0 and later: `codex plugin remove mind-plus-plus@felipe-venturini` and `codex plugin add alembra@felipe-venturini`. |
 | **Other agents** (git clone) | The repository moved to `felipe-venturini/alembra`; GitHub redirects the old URL. | `git remote set-url origin https://github.com/felipe-venturini/alembra.git` |
 
 Good to know:

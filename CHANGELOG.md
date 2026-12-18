@@ -28,9 +28,11 @@ Versioning is a breaking change even though installs migrate automatically.
     `alembra@felipe-venturini` by itself. Verified with Claude Code 2.1.352. Older
     Claude Code versions that do not know `renames` report
     `Plugin "mind-plus-plus" not found`: update Claude Code, or reinstall as `alembra`.
-  - Codex: Codex has no renames, so `.agents/plugins/marketplace.json` keeps a legacy
-    `mind-plus-plus` entry pointing at the same files. Existing Codex installs keep
-    working and keep updating during 2.x; switch with
+  - Codex: Codex has no renames and requires the manifest name to match the
+    marketplace entry, so `.agents/plugins/marketplace.json` keeps a legacy
+    `mind-plus-plus` entry pinned to the v1.3.0 tag. Existing Codex installs keep
+    working on 1.3.0 instead of failing to update (verified with Codex CLI 0.179);
+    to get 2.0 and later, switch with
     `codex plugin remove mind-plus-plus@felipe-venturini` and
     `codex plugin add alembra@felipe-venturini`.
   - Claude desktop `.plugin` file: the release ships `alembra.plugin` and, for old

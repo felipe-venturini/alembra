@@ -296,7 +296,7 @@ archive/                ← ما انتهى: يُنقل إلى هنا ولا ي�
 
 - **Claude Code وتطبيق Claude (من السوق):** يُبلغ السوق أن `mind-plus-plus` أصبح `alembra`، فينتقل التثبيت والإعدادات تلقائيًا عند التحديث التالي. للتعجيل: `claude plugin marketplace update felipe-venturini`، ثم `/reload-plugins` أو أعد التشغيل.
 - **تطبيق Claude (من ملف `.plugin`):** ثبّت [`alembra.plugin`](https://github.com/felipe-venturini/alembra/releases/latest) ثم أزل Mind++ حتى لا تظهر المهارات مرتين.
-- **Codex:** يستمر `mind-plus-plus@felipe-venturini` في العمل وتلقي التحديثات طوال 2.x. للانتقال متى شئت: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`.
+- **Codex:** يبقى `mind-plus-plus@felipe-venturini` على الإصدار 1.3.0 لأن Codex لا يتتبع إعادة التسمية: يواصل العمل لكن دون تحديثات جديدة. للحصول على 2.0 وما بعده: `codex plugin remove mind-plus-plus@felipe-venturini` + `codex plugin add alembra@felipe-venturini`.
 - **وكلاء آخرون (git clone):** انتقل المستودع إلى `felipe-venturini/alembra` ويعيد GitHub توجيه العنوان القديم. `git remote set-url origin https://github.com/felipe-venturini/alembra.git`
 - تتغير الأوامر ذات النطاق: `/alembra:daily-brief` بدلًا من `/mind-plus-plus:daily-brief`. الطلبات باللغة الطبيعية تبقى كما هي. أصبحت مهارة الإعداد `setup-alembra`، ويبقى `setup-mind-plus-plus` اسمًا بديلًا طوال 2.x.
 - تظهر لك الرسالة `Plugin "mind-plus-plus" not found in marketplace`؟ إصدار Claude Code لديك أقدم من دعم إعادة التسمية: حدّثه، أو شغّل `claude plugin uninstall mind-plus-plus@felipe-venturini` ثم `claude plugin install alembra@felipe-venturini`.

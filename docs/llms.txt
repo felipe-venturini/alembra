@@ -4,7 +4,7 @@
 
 Key facts:
 
-- Plugin name: `alembra`; marketplace name: `felipe-venturini`. Former plugin name `mind-plus-plus` and repository `felipe-venturini/mind-plus-plus` redirect to these (Claude Code migrates installs automatically; in Codex the old id keeps working during 2.x).
+- Plugin name: `alembra`; marketplace name: `felipe-venturini`. Former plugin name `mind-plus-plus` and repository `felipe-venturini/mind-plus-plus` redirect to these (Claude Code migrates installs automatically; in Codex the old id stays on 1.3.0, so reinstall as `alembra` to update).
 - Install in Claude Code: `claude plugins marketplace add https://github.com/felipe-venturini/alembra.git` then `claude plugins install alembra@felipe-venturini`.
 - Install in Codex: `codex plugin marketplace add felipe-venturini/alembra` then `codex plugin add alembra@felipe-venturini`.
 - Claude desktop app: install the `alembra.plugin` file from the latest GitHub release.

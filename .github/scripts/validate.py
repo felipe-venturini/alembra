@@ -116,8 +116,10 @@ if amarket:
     entries = {p.get("name"): p for p in amarket.get("plugins", [])}
     if LEGACY_NAME not in entries:
         err(f".agents/plugins/marketplace.json: keep the legacy '{LEGACY_NAME}' entry (Codex has no renames)")
-    elif PLUGIN_NAME in entries and entries[LEGACY_NAME].get("source") != entries[PLUGIN_NAME].get("source"):
-        err(f".agents/plugins/marketplace.json: legacy '{LEGACY_NAME}' entry must use the same source as '{PLUGIN_NAME}'")
+    elif (entries[LEGACY_NAME].get("source") or {}).get("ref") != "v1.3.0":
+        # Codex rejects a manifest whose name differs from the entry, so the legacy
+        # entry must point at the last release still named mind-plus-plus.
+        err(f".agents/plugins/marketplace.json: legacy '{LEGACY_NAME}' entry must be pinned to ref v1.3.0")
 if not (ROOT / "skills" / f"setup-{LEGACY_NAME}" / "SKILL.md").exists():
     err(f"skills/setup-{LEGACY_NAME}/: keep the legacy alias of setup-{PLUGIN_NAME} during 2.x")
 

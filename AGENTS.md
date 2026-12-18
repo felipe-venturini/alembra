@@ -32,8 +32,9 @@ Alembra is a pure Markdown + JSON plugin: **13 skills** (`skills/<name>/SKILL.md
    rename so far (Mind++ → Alembra, v2.0.0) is carried by compatibility shims that
    must stay for the whole 2.x series: the `renames` map in
    `.claude-plugin/marketplace.json` (append-only, never delete an entry), the
-   legacy `mind-plus-plus` entry in `.agents/plugins/marketplace.json` (Codex has
-   no renames), and the `setup-mind-plus-plus` alias skill. CI checks all three.
+   legacy `mind-plus-plus` entry in `.agents/plugins/marketplace.json`, pinned to
+   tag `v1.3.0` (Codex has no renames and rejects a manifest whose name differs from
+   the entry), and the `setup-mind-plus-plus` alias skill. CI checks all three.
 2. **Keep versions in sync.** `version` must match in `.claude-plugin/plugin.json`,
    `.codex-plugin/plugin.json` and `plugin.json`; add a `CHANGELOG.md` entry.
 3. **Register new skills** in `.claude-plugin/plugin.json` → `skills`. Codex and
