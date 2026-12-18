@@ -22,6 +22,12 @@
 
 **डाउनलोड करें → [नवीनतम रिलीज़](https://github.com/felipe-venturini/alembra/releases/latest)** · **इसके लिए इंस्टॉल करें → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [दूसरे एजेंट](#other-agents)**
 
+| **2,800+** | **100+** | **0** | **600,000+** |
+|:---:|:---:|:---:|:---:|
+| इंस्टॉल | संगठन | अनइंस्टॉल अब तक | लोड, शून्य त्रुटि |
+
+<sub>Claude प्लगइन एनालिटिक्स, 20 सितंबर – 16 दिसंबर 2026।</sub>
+
 ---
 
 ## पहली बार इस्तेमाल कर रहे हैं? यहाँ से शुरू करें।
@@ -352,6 +358,8 @@ v2.0.0 में Mind++ का नाम बदलकर **Alembra** कर द�
 ## योगदान दें
 
 Alembra ओपन सोर्स (MIT) है। बग और आइडिया → [issue खोलें](https://github.com/felipe-venturini/alembra/issues)। कोड → [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md)। अगर Alembra आपके काम आया, तो GitHub पर एक ⭐ दूसरों को इसे ढूँढने में मदद करता है।
+
+🙌 **पहली बार योगदान कर रहे हैं?** [good first issue](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) या [help wanted](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) लेबल वाला कोई issue चुनिए। अनुवाद या नया विशेषज्ञ जोड़ना बढ़िया पहला pull request है, और दोनों के लिए कोड लिखने की ज़रूरत नहीं।
 
 <a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 

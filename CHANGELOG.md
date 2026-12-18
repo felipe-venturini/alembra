@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Adoption numbers** on the website (all 11 languages), in the README and every
+  translation, and in `llms.txt`: 2,800+ installs, 100+ organizations, 0 uninstalls and
+  600,000+ loads with zero errors (Claude plugin analytics, Sep 20 – Dec 16, 2026). The
+  website JSON-LD carries the install count (`alembra_installs` in `docs/_config.yml`).
+- **Call to contribute**: a new "Built in the open" section on the website with ways to
+  help that need no code, plus links to *good first issue* and *help wanted* issues on the
+  website and in every README.
+
 ## [2.0.2] - 2026-12-18
 
 Fills in the Claude directory listing.

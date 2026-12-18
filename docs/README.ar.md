@@ -22,6 +22,12 @@
 
 **تنزيل → [أحدث إصدار](https://github.com/felipe-venturini/alembra/releases/latest)** · **التثبيت على → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [وكلاء آخرون](#other-agents)**
 
+| **+2,800** | **+100** | **0** | **+600,000** |
+|:---:|:---:|:---:|:---:|
+| تثبيت | مؤسسة | إلغاء تثبيت حتى الآن | تحميل دون أي خطأ |
+
+<sub>إحصاءات إضافات Claude، من 20 سبتمبر إلى 16 ديسمبر 2026.</sub>
+
 ---
 
 ## لم تستخدم شيئًا كهذا من قبل؟ ابدأ هنا.
@@ -352,6 +358,8 @@ archive/                ← ما انتهى: يُنقل إلى هنا ولا ي�
 ## المساهمة
 
 Alembra مفتوح المصدر (MIT). الأخطاء والأفكار ← [افتح issue](https://github.com/felipe-venturini/alembra/issues). الشيفرة ← [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md). إذا أفادك Alembra، فإن ⭐ على GitHub تساعد الآخرين على العثور عليه.
+
+🙌 **أول مساهمة لك؟** اختر issue عليها وسم [good first issue](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) أو [help wanted](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). الترجمة أو إضافة متخصص جديد بداية ممتازة لأول pull request، ولا يتطلّب أيٌّ منهما كتابة كود.
 
 <a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 

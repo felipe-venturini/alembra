@@ -11,6 +11,7 @@ Key facts:
 - Other agents: copy `plugins/alembra/skills/*` into the agent's Agent Skills folder.
 - First run: tell the agent "set up my second brain". It writes the vault's `AGENTS.md` plus a one-line `CLAUDE.md` bridge (`@AGENTS.md`).
 - Vaults created before v1.3.0 keep working with `CLAUDE.md`; migration to `AGENTS.md` is offered, never forced.
+- Adoption (Claude plugin analytics, Sep 20 – Dec 16, 2026): 2,800+ installs, 100+ organizations, 0 uninstalls, 600,000+ plugin loads with 0 errors.
 - Alembra sends no data anywhere by itself; only the model provider and connectors the user enables are involved.
 
 ## Docs

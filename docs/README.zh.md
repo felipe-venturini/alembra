@@ -22,6 +22,12 @@
 
 **下载 → [最新版本](https://github.com/felipe-venturini/alembra/releases/latest)** · **安装到 → [Claude desktop](#claude-desktop-app) · [Claude Code](#claude-code-cli) · [Codex](#codex) · [其他智能体](#other-agents)**
 
+| **2,800+** | **100+** | **0** | **600,000+** |
+|:---:|:---:|:---:|:---:|
+| 次安装 | 个组织 | 次卸载（截至目前） | 次加载，零错误 |
+
+<sub>数据来自 Claude 插件分析，2026 年 9 月 20 日至 12 月 16 日。</sub>
+
 ---
 
 ## 第一次接触？从这里开始。
@@ -352,6 +358,8 @@ Mind++ 在 v2.0.0 中更名为 **Alembra**。它是同一个插件：相同的�
 ## 参与贡献
 
 Alembra 是开源项目（MIT）。问题和建议 → [提交 issue](https://github.com/felipe-venturini/alembra/issues)。代码 → [CONTRIBUTING.md](https://github.com/felipe-venturini/alembra/blob/main/CONTRIBUTING.md)。如果 Alembra 对你有帮助，在 GitHub 上点一个 ⭐ 能让更多人发现它。
+
+🙌 **第一次贡献？** 从标记为 [good first issue](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) 或 [help wanted](https://github.com/felipe-venturini/alembra/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) 的 issue 开始。翻译或新增一位专家都是很好的第一个 pull request，而且都不需要写代码。
 
 <a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 
