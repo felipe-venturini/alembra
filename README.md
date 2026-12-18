@@ -49,6 +49,7 @@
 - [FAQ](#frequently-asked-questions)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
+- [Support Alembra](#support-alembra)
 
 ---
 
@@ -445,6 +446,15 @@ If Alembra is useful to you, a ⭐ on GitHub helps other people find it.
 <a href="https://github.com/felipe-venturini/alembra/graphs/contributors"><img src="https://contrib.rocks/image?repo=felipe-venturini/alembra" alt="Contributors"></a>
 
 [![Star History Chart](https://api.star-history.com/svg?repos=felipe-venturini/alembra&type=Date)](https://star-history.com/#felipe-venturini/alembra&Date)
+
+---
+
+## Support Alembra
+
+Alembra is free and maintained in spare time. If it helps you, you can support it:
+
+- **GitHub Sponsors** → [github.com/sponsors/felipe-venturini](https://github.com/sponsors/felipe-venturini)
+- **PIX** (Brazil) → key `7b48f914-f976-4da7-9f12-e14e27f520aa`
 
 ---
 

@@ -397,6 +397,15 @@ Se o Alembra te ajuda, uma ⭐ no GitHub ajuda outras pessoas a encontrá-lo.
 
 ---
 
+## Apoie o Alembra
+
+O Alembra é gratuito e mantido no tempo livre. Se ele te ajuda, você pode apoiar:
+
+- **GitHub Sponsors** → [github.com/sponsors/felipe-venturini](https://github.com/sponsors/felipe-venturini)
+- **PIX** → chave `7b48f914-f976-4da7-9f12-e14e27f520aa`
+
+---
+
 ## Licença
 
 MIT — livre para usar, modificar, distribuir e comercializar. Veja [LICENSE](https://github.com/felipe-venturini/alembra/blob/main/LICENSE).
