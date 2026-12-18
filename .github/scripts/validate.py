@@ -91,9 +91,14 @@ version = versions[".claude-plugin/plugin.json"]
 if version and f"## [{version}]" not in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"):
     err(f"CHANGELOG.md: no entry for version {version}")
 
-index = ROOT / "docs" / "index.md"
-if version and index.exists() and f'"softwareVersion": "{version}"' not in index.read_text(encoding="utf-8"):
-    err(f"docs/index.md: JSON-LD softwareVersion is not {version}")
+site_config = ROOT / "docs" / "_config.yml"
+if version and f'alembra_version: "{version}"' not in site_config.read_text(encoding="utf-8"):
+    err(f"docs/_config.yml: alembra_version (website JSON-LD) is not {version}")
+for code in ("pt-BR", "es", "fr", "de", "zh", "hi", "ar", "bn", "ru", "ur"):
+    if not (ROOT / "docs" / code / "index.html").exists():
+        err(f"docs/{code}/index.html: missing landing page")
+    if not (ROOT / "docs" / "_data" / "i18n" / f"{code}.yml").exists():
+        err(f"docs/_data/i18n/{code}.yml: missing landing translation")
 if (ROOT / "llms.txt").read_text(encoding="utf-8") != (ROOT / "docs" / "llms.txt").read_text(encoding="utf-8"):
     err("docs/llms.txt must be an exact copy of llms.txt")
 

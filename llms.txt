@@ -16,7 +16,7 @@ Key facts:
 ## Docs
 
 - [README](https://github.com/felipe-venturini/alembra/blob/main/README.md): overview, installation for every host, skills, agents, vault layout, FAQ
-- [Website](https://felipe-venturini.github.io/alembra/): same content plus 10 translations
+- [Website](https://felipe-venturini.github.io/alembra/): plain-language overview in 11 languages (en, pt-BR, es, fr, de, zh, hi, ar, bn, ru, ur at /alembra/<code>/) plus the full guide (README) in each language
 - [Wiki](https://github.com/felipe-venturini/alembra/wiki): installation guide, sync strategies, FAQ
 - [CONNECTORS.md](https://github.com/felipe-venturini/alembra/blob/main/CONNECTORS.md): optional email, calendar and cloud-storage connectors
 - [CHANGELOG.md](https://github.com/felipe-venturini/alembra/blob/main/CHANGELOG.md): release history

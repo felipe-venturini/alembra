@@ -28,7 +28,7 @@ Include:
 
 ### Add a translation
 
-Add a `docs/README.{language-code}.md` file (e.g., `docs/README.fr.md` for French) following the structure of the existing `docs/README.md`, and add it to the `include:` list in `docs/_config.yml`. Translations live only under `docs/` (they power the website at felipe-venturini.github.io/alembra); the repo root keeps only the English `README.md`. Then open a PR.
+Add a `docs/README.{language-code}.md` file (e.g., `docs/README.fr.md` for French) following the structure of the existing `docs/README.md`, add it to the `include:` list in `docs/_config.yml`, and add the website landing page: copy `docs/_data/i18n/en.yml` to `docs/_data/i18n/{code}.yml` and translate it, create `docs/{code}/index.html` (copy `docs/pt-BR/index.html` and change `lang` and `permalink`), and add the language to `docs/_data/languages.yml`. Translations live only under `docs/` (they power the website at felipe-venturini.github.io/alembra); the repo root keeps only the English `README.md`. Then open a PR.
 
 ### Contribute a new skill
 
@@ -199,7 +199,7 @@ Routing keys off the `domain:` frontmatter field: you invoke `/specialist <domai
 ## Releasing (maintainers)
 
 1. Bump `version` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and
-   `plugin.json` (the validator fails if they differ) and in `docs/index.md`'s JSON-LD.
+   `plugin.json` (the validator fails if they differ) and in `docs/_config.yml` (`alembra_version`, used by the website JSON-LD).
 2. Move `[Unreleased]` notes in `CHANGELOG.md` under the new version.
 3. Merge the PR into `main`. That's it: the **Release** workflow sees a version with no
    release yet, validates, builds `alembra.plugin` (`.claude-plugin`, `agents`,
